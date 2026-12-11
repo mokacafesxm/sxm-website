@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Samouraï — Preview SXM Website</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Le Samouraï — votre futur site">
+<meta property="og:description" content="Preview réalisée par SXM Website. Ouvrez-la sur votre téléphone.">
+<meta property="og:site_name" content="SXM Website">
+<link rel="icon" href="/logo.png">
+<script>if(window.top===window.self&&window.innerWidth>760&&!/[?&]full\b/.test(location.search))location.replace('/preview/le-samurai/frame.html');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F2;color:#1A1A1A;font-family:'Zen Kaku Gothic New',sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+a{color:#C1121F}
+.s-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 18px 4px;scroll-padding-left:18px}
+.s-row::-webkit-scrollbar{display:none}
+.s-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 40px 2px 0;-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
+.s-chips::-webkit-scrollbar{display:none}
+.s-wave{background-color:#1A1A1A;background-image:radial-gradient(circle at 50% 100%,transparent 9px,rgba(250,247,242,.07) 10px,rgba(250,247,242,.07) 11px,transparent 12px,transparent 15px,rgba(250,247,242,.07) 16px,rgba(250,247,242,.07) 17px,transparent 18px);background-size:36px 18px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.lan{position:absolute;top:0;width:56px;margin-left:-28px;transform-origin:50% 0;animation:ldrop 1.2s cubic-bezier(.3,1.35,.5,1) both}
+.lan-in{transform-origin:50% 0;animation:lsway 3.4s ease-in-out infinite}
+.lan .str{display:block;width:2px;margin:0 auto;background:#2A2A2A}
+.lan .cap{width:30px;height:7px;margin:0 auto;background:#1A1A1A;border-radius:2px}
+.lan .bdy{width:56px;height:74px;margin:0 auto;border-radius:46%/50%;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(180deg,rgba(0,0,0,.13) 0 1px,transparent 1px 8px),radial-gradient(ellipse at 38% 32%,#FF5A5A 0%,#D6121F 55%,#A00D17 100%);box-shadow:0 6px 24px rgba(214,18,31,.35),inset 0 -6px 10px rgba(0,0,0,.18)}
+.lan .bdy span{font-family:'Shippori Mincho';font-weight:800;font-size:13px;line-height:1.05;color:#1A1A1A;text-align:center}
+.lan .tas{width:8px;height:18px;margin:0 auto;background:linear-gradient(180deg,#1A1A1A 0 3px,#C1121F 3px);border-radius:0 0 3px 3px}
+@keyframes ldrop{0%{transform:translateY(-220px)}100%{transform:none}}
+@keyframes lsway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.lan,.lan-in{animation:none}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes stamp{0%{opacity:0;transform:scale(1.6) rotate(-14deg)}60%{opacity:1;transform:scale(.94) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(193,18,31,.45)}50%{box-shadow:0 0 0 7px rgba(193,18,31,0)}}
+@media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+</style>
+
+</head>
+<body>
+<div id="app"></div><template id="tpl">
+
+<div style="max-width:480px;margin:0 auto;position:relative;min-height:100vh;background:#FAF7F2">
+
+  <!-- Hero -->
+  <section id="top" data-screen-label="Hero" style="position:relative;background:#FFFFFF;padding:0 22px 30px;text-align:center;overflow:hidden">
+    <div style="position:absolute;top:12px;right:12px;z-index:5;display:flex;border:1.5px solid #C1121F;border-radius:99px;padding:2px;background:#fff">
+      <sc-for list="{{ langs }}" as="lg" hint-placeholder-count="2">
+        <button onClick="{{ lg.pick }}" aria-pressed="{{ lg.on }}" aria-label="{{ lg.aria }}" style="font-family:'Zen Kaku Gothic New';font-weight:700;font-size:12px;letter-spacing:.08em;min-width:40px;min-height:32px;border:none;border-radius:99px;cursor:pointer;background:{{ lg.bg }};color:{{ lg.fg }}">{{ lg.label }}</button>
+      </sc-for>
+    </div>
+    <div aria-hidden="true" style="position:relative;height:178px;margin:0 -22px">
+      <div class="lan" style="left:17%;animation-delay:.1s"><div class="lan-in" style="animation-duration:3.6s;animation-delay:.1s"><span class="str" style="height:74px"></span><div class="cap"></div><div class="bdy"><span>営<br>業<br>中</span></div><div class="cap"></div><div class="tas"></div></div></div>
+      <div class="lan" style="left:50%;animation-delay:0s"><div class="lan-in" style="animation-duration:3.1s;animation-delay:0s"><span class="str" style="height:26px"></span><div class="cap"></div><div class="bdy"><span>営<br>業<br>中</span></div><div class="cap"></div><div class="tas"></div></div></div>
+      <div class="lan" style="left:83%;animation-delay:.22s"><div class="lan-in" style="animation-duration:3.9s;animation-delay:.22s"><span class="str" style="height:86px"></span><div class="cap"></div><div class="bdy"><span>営<br>業<br>中</span></div><div class="cap"></div><div class="tas"></div></div></div>
+    </div>
+    <img src="/preview/le-samurai/logo.jpg" alt="Restaurant Le Samuraï — Sushi, Wok, Grill" style="width:230px;height:auto;display:block;margin:-34px auto 0;position:relative;mix-blend-mode:multiply;animation:heroIn .9s ease .5s both">
+    <h1 style="margin:14px 0 0;font-family:'Shippori Mincho';font-weight:800;font-size:32px;line-height:1.12;animation:heroIn .8s ease .25s both">{{ L.h1a }}<br><span style="color:#C1121F">{{ L.h1b }}</span></h1>
+    <p style="margin:12px auto 0;max-width:320px;font-size:15px;line-height:1.55;color:rgba(26,26,26,.7);animation:heroIn .7s ease .4s both">{{ L.heroP }}</p>
+    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px;animation:heroIn .7s ease .55s both">
+      <span style="padding:8px 12px;border-radius:99px;background:#FAF1F1;font-size:13px;font-weight:700"><span style="color:#C1121F">★ 4,7</span> Google · 61 {{ L.reviews }}</span>
+      <span style="padding:8px 12px;border-radius:99px;background:#FAF1F1;font-size:13px;font-weight:700">{{ L.open }}</span>
+    </div>
+    <div aria-hidden="true" style="position:absolute;right:22px;bottom:18px;width:46px;height:46px;border:2.5px solid #C1121F;color:#C1121F;display:flex;align-items:center;justify-content:center;font-family:'Shippori Mincho';font-weight:800;font-size:28px;border-radius:6px;animation:stamp .6s cubic-bezier(.2,.8,.2,1) .9s both">侍</div>
+  </section>
+
+  <!-- Néon + lanternes -->
+  <section data-screen-label="Ambiance" class="s-wave" style="padding:18px 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+    <img class="rv" src="/preview/le-samurai/neon.jpg" alt="Néon I love sushi" style="width:100%;height:250px;object-fit:cover;object-position:30% 45%;display:block;border-radius:10px">
+    <img class="rv" src="/preview/le-samurai/lantern.jpg" alt="Lanternes rouges au plafond" style="width:100%;height:250px;object-fit:cover;object-position:40% 30%;display:block;border-radius:10px;transform-origin:50% 0;animation:sway 5s ease-in-out infinite">
+  </section>
+
+  <!-- Rolls signatures -->
+  <section id="signatures" data-screen-label="Signatures" style="padding:38px 0 34px">
+    <div class="rv" style="padding:0 18px">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:12px;letter-spacing:.26em;color:#C1121F"><span style="width:22px;height:2px;background:#C1121F"></span>{{ L.sigKicker }}</div>
+      <h2 style="margin:8px 0 0;font-family:'Shippori Mincho';font-weight:800;font-size:30px;line-height:1.1">{{ L.sigH }}</h2>
+    </div>
+    <div class="rv" style="display:grid;grid-template-columns:1.2fr 1fr;gap:8px;padding:0 18px;margin-top:18px">
+      <img src="/preview/le-samurai/slate.jpg" alt="Rolls tempura dressés sur ardoise" style="width:100%;height:230px;object-fit:cover;display:block;border-radius:14px">
+      <img src="/preview/le-samurai/flower.jpg" alt="Rolls croustillants aux fleurs comestibles" style="width:100%;height:230px;object-fit:cover;object-position:40% 70%;display:block;border-radius:14px">
+    </div>
+    <div class="s-row rv" style="margin-top:14px">
+      <sc-for list="{{ rolls }}" as="r" hint-placeholder-count="5">
+        <div style="flex:none;width:230px;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(26,26,26,.07);border-top:3px solid #C1121F">
+          <div style="padding:14px 14px 16px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><span style="font-family:'Shippori Mincho';font-weight:800;font-size:20px">{{ r.name }}</span><span style="font-weight:700;color:#C1121F;white-space:nowrap">{{ r.price }}</span></div>
+            <div style="margin-top:6px;font-size:13px;line-height:1.5;color:rgba(26,26,26,.68)">{{ r.desc }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Sushi, maki, nigiri -->
+  <section data-screen-label="Lexique" style="padding:0 18px 36px">
+    <div class="rv" style="padding:20px 18px;border-radius:18px;background:#fff;border:1px solid rgba(193,18,31,.18)">
+      <div style="font-family:'Shippori Mincho';font-weight:800;font-size:22px;line-height:1.2">Sushi, maki, nigiri… <span style="color:#C1121F">{{ L.lexH }}</span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px">
+        <sc-for list="{{ lex }}" as="x" hint-placeholder-count="3">
+          <button onClick="{{ x.pick }}" aria-pressed="{{ x.on }}" style="min-height:42px;border-radius:10px;border:1.5px solid {{ x.bd }};background:{{ x.bg }};color:{{ x.fg }};font-family:'Zen Kaku Gothic New';font-weight:700;font-size:14px;cursor:pointer">{{ x.label }}</button>
+        </sc-for>
+      </div>
+      <p style="margin:14px 0 0;font-size:15px;line-height:1.55">{{ lexText }}</p>
+      <div style="margin-top:8px;font-size:12px;color:rgba(26,26,26,.5)">{{ L.lexNote }}</div>
+    </div>
+  </section>
+
+  <!-- Wok -->
+  <section id="wok" data-screen-label="Wok" style="padding:36px 18px;background:#1A1A1A;color:#FAF7F2">
+    <div class="rv">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:12px;letter-spacing:.26em;color:#FF5A5F"><span style="width:22px;height:2px;background:#FF5A5F"></span>{{ L.wokKicker }}</div>
+      <h2 style="margin:8px 0 0;font-family:'Shippori Mincho';font-weight:800;font-size:30px;line-height:1.1">{{ L.wokH }}</h2>
+    </div>
+    <img class="rv" src="/preview/le-samurai/wok.jpg" alt="Bols de wok au poulet teriyaki et nouilles" style="width:100%;height:230px;object-fit:cover;display:block;border-radius:16px;margin-top:18px">
+    <div class="rv" style="margin-top:16px;padding:16px;border-radius:16px;background:rgba(250,247,242,.06);border:1px solid rgba(250,247,242,.14)">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.2em;color:rgba(250,247,242,.6)">1 · {{ L.step1 }}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px">
+        <sc-for list="{{ bases }}" as="b" hint-placeholder-count="3">
+          <button onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="min-height:46px;border-radius:12px;border:1.5px solid {{ b.bd }};background:{{ b.bg }};color:{{ b.fg }};font-family:'Shippori Mincho';font-weight:800;font-size:15px;cursor:pointer">{{ b.label }}</button>
+        </sc-for>
+      </div>
+      <div style="margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.2em;color:rgba(250,247,242,.6)">2 · {{ L.step2 }}</div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px">
+        <sc-for list="{{ tops }}" as="t" hint-placeholder-count="4">
+          <button onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 12px;border-radius:12px;border:1.5px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }};font-family:'Zen Kaku Gothic New';font-weight:700;font-size:14px;cursor:pointer"><span>{{ t.label }}</span><span style="opacity:.85">{{ t.price }}</span></button>
+        </sc-for>
+      </div>
+      <div style="margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.2em;color:rgba(250,247,242,.6)">3 · {{ L.step3 }}</div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px">
+        <sc-for list="{{ extras }}" as="x" hint-placeholder-count="2">
+          <button onClick="{{ x.pick }}" aria-pressed="{{ x.on }}" style="min-height:44px;border-radius:12px;border:1.5px solid {{ x.bd }};background:{{ x.bg }};color:{{ x.fg }};font-family:'Zen Kaku Gothic New';font-weight:700;font-size:13px;cursor:pointer">{{ x.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(250,247,242,.25)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button onClick="{{ minus }}" aria-label="{{ L.less }}" style="width:40px;height:40px;border-radius:50%;border:1.5px solid #FF5A5F;background:transparent;color:#FF5A5F;font-size:20px;cursor:pointer">−</button>
+          <span style="font-weight:700;font-size:20px;min-width:20px;text-align:center">{{ qty }}</span>
+          <button onClick="{{ plus }}" aria-label="{{ L.more }}" style="width:40px;height:40px;border-radius:50%;border:1.5px solid #FF5A5F;background:transparent;color:#FF5A5F;font-size:20px;cursor:pointer">+</button>
+        </div>
+        <div style="text-align:right"><div style="font-size:11px;letter-spacing:.2em;color:rgba(250,247,242,.6)">TOTAL</div><div style="font-family:'Shippori Mincho';font-weight:800;font-size:30px;color:#FF5A5F">{{ total }}</div></div>
+      </div>
+      <div style="margin-top:4px;font-size:13px;color:rgba(250,247,242,.7)">{{ summary }}</div>
+      <a href="tel:+590690447219" style="display:flex;align-items:center;justify-content:center;margin-top:14px;min-height:52px;border-radius:12px;background:#C1121F;color:#fff;text-decoration:none;font-weight:700;font-size:16px">{{ L.orderCall }}</a>
+    </div>
+    <div class="rv" style="display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding:14px;border-radius:14px;background:rgba(250,247,242,.06)">
+      <span><span style="font-family:'Shippori Mincho';font-weight:800;font-size:16px">{{ L.teriyaki }}</span><span style="display:block;font-size:12px;color:rgba(250,247,242,.6)">{{ L.donburi }}</span></span>
+      <span style="text-align:right;font-weight:700;font-size:14px">26 €<span style="display:block;font-size:12px;color:rgba(250,247,242,.6)">30,50 €</span></span>
+    </div>
+  </section>
+
+  <!-- Carte -->
+  <section id="carte" data-screen-label="Carte" style="padding:36px 18px">
+    <div class="rv">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:12px;letter-spacing:.26em;color:#C1121F"><span style="width:22px;height:2px;background:#C1121F"></span>{{ L.menuKicker }}</div>
+      <h2 style="margin:8px 0 0;font-family:'Shippori Mincho';font-weight:800;font-size:30px;line-height:1.1">{{ L.menuH }}</h2>
+    </div>
+    <div class="s-chips rv" style="margin-top:16px">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+        <button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-family:'Zen Kaku Gothic New';font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap">{{ c.label }}</button>
+      </sc-for>
+    </div>
+    <div class="rv" style="margin-top:6px">
+      <sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
+        <div style="padding:14px 0;border-bottom:1px solid rgba(26,26,26,.1)">
+          <div style="display:flex;align-items:baseline;gap:10px"><span style="font-family:'Shippori Mincho';font-weight:800;font-size:17px">{{ it.name }}</span><span style="flex:1"></span><span style="font-weight:700;color:#C1121F;white-space:nowrap">{{ it.price }}</span></div>
+          <div style="margin-top:3px;font-size:13px;line-height:1.45;color:rgba(26,26,26,.6)">{{ it.desc }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <p style="margin:14px 0 0;font-size:12px;color:rgba(26,26,26,.5)">{{ L.menuNote }}</p>
+  </section>
+
+  <!-- Le lieu -->
+  <section id="lieu" data-screen-label="Le lieu" style="padding:0 18px 34px">
+    <figure class="rv" style="position:relative;margin:0;border-radius:18px;overflow:hidden">
+      <img src="/preview/le-samurai/room.jpg" alt="La salle du Samuraï, lanternes et néon" style="width:100%;height:380px;object-fit:cover;display:block">
+      <figcaption style="position:absolute;left:0;right:0;bottom:0;padding:56px 18px 18px;background:linear-gradient(180deg,rgba(26,26,26,0),rgba(26,26,26,.88));color:#FAF7F2">
+        <div style="font-family:'Shippori Mincho';font-weight:800;font-size:24px;line-height:1.15">{{ L.placeH }}</div>
+        <div style="margin-top:6px;font-size:14px;line-height:1.5;color:rgba(250,247,242,.85)">{{ L.placeP }}</div>
+      </figcaption>
+    </figure>
+    <div class="rv" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px">
+      <img src="/preview/le-samurai/tartare.jpg" alt="Assiette crue aux fleurs" style="width:100%;height:190px;object-fit:cover;display:block;border-radius:14px">
+      <img src="/preview/le-samurai/cocktail.jpg" alt="Cocktail glacé" style="width:100%;height:190px;object-fit:cover;display:block;border-radius:14px">
+    </div>
+  </section>
+
+  <!-- Infos -->
+  <section id="infos" data-screen-label="Infos" style="padding:0 18px 30px">
+    <div class="rv" style="padding:4px 16px;border-radius:18px;background:#fff;box-shadow:0 6px 20px rgba(26,26,26,.06)">
+      <div style="padding:14px 0;border-bottom:1px solid rgba(26,26,26,.08)"><div style="font-size:12px;font-weight:700;letter-spacing:.2em;color:#C1121F">{{ L.where }}</div><div style="margin-top:4px;font-weight:700;font-size:17px">34 Boulevard de Grand Case</div><div style="font-size:14px;color:rgba(26,26,26,.6)">{{ L.whereSub }}</div><a href="https://www.google.com/maps/search/?api=1&query=Le+Samurai+34+Boulevard+de+Grand+Case" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:14px;font-weight:700">{{ L.route }} →</a></div>
+      <div style="padding:14px 0;border-bottom:1px solid rgba(26,26,26,.08)"><div style="font-size:12px;font-weight:700;letter-spacing:.2em;color:#C1121F">{{ L.when }}</div><div style="margin-top:4px;font-weight:700;font-size:17px">{{ L.whenA }}</div><div style="font-size:14px;color:rgba(26,26,26,.6)">{{ L.whenB }}</div></div>
+      <div style="padding:14px 0"><div style="font-size:12px;font-weight:700;letter-spacing:.2em;color:#C1121F">{{ L.contact }}</div><a href="tel:+590690447219" style="display:block;margin-top:4px;font-weight:700;font-size:17px;color:#1A1A1A;text-decoration:none">+590 690 44 72 19</a><a href="https://instagram.com/lesamurai_sxm" target="_blank" rel="noopener" style="font-size:14px">@lesamurai_sxm</a></div>
+    </div>
+    <div style="text-align:center;margin-top:26px">
+      <img src="/preview/le-samurai/logo.jpg" alt="Le Samuraï" style="width:110px;height:auto;display:inline-block;mix-blend-mode:multiply">
+    </div>
+  </section>
+
+  <!-- Barre du bas -->
+  <div style="position:sticky;bottom:0;z-index:40;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(250,247,242,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(26,26,26,.08)">
+    <a href="tel:+590690447219" style="flex:2;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#C1121F;color:#fff;text-decoration:none;font-weight:700;font-size:16px;animation:ring 2.4s ease-in-out infinite">{{ L.bookBar }}</a>
+    <a href="https://www.delifood-sxm.com/d-fr/restaurant/le-samurai" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1.5px solid #1A1A1A;color:#1A1A1A;text-decoration:none;font-weight:700;font-size:15px">{{ L.deliv }}</a>
+  </div>
+</div>
+</template>
+<script>
+const React = { createRef: () => ({ current: null }) };
+class DCLogic { constructor(){ this.state = {}; this.props = window.__DC_PROPS || {}; } setState(n){ if (typeof n === 'function') n = n(this.state, this.props); if (n) Object.assign(this.state, n); scheduleRender(); } }
+let comp, binds = [], pending = false, vals = {}, mounted = false;
+function scheduleRender(){ if (pending) return; pending = true; Promise.resolve().then(() => { pending = false; render(); }); }
+const H = /\{\{\s*([^}]+?)\s*\}\}/g, SOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+function look(ctx, path){ path = path.trim(); if (path === 'false') return false; if (path === 'true') return true; if (path === 'null') return null; if (/^-?\d+(\.\d+)?$/.test(path)) return +path; const parts = path.split('.'); let v = ctx[parts[0]]; for (let i = 1; i < parts.length; i++) v = v == null ? v : v[parts[i]]; return v; }
+const fill = (t, ctx) => t.replace(H, (_, e) => { const x = look(ctx, e); return x == null || x === false ? '' : x; });
+function compile(node, ctxFn){
+  if (node.nodeType === 3) { const t = node.nodeValue; H.lastIndex = 0; if (H.test(t)) binds.push(() => { const v = fill(t, ctxFn()); if (node.nodeValue !== v) node.nodeValue = v; }); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.tagName.toLowerCase();
+  if (tag === 'template') return;
+  if (tag === 'sc-for') {
+    const listE = node.getAttribute('list').replace(/[{}\s]/g, ''), as = node.getAttribute('as') || 'item', idx = node.getAttribute('index');
+    const tpl = Array.from(node.childNodes).map(n => n.cloneNode(true));
+    const anchor = document.createComment('for'); node.replaceWith(anchor);
+    const made = [];
+    binds.push(() => {
+      const list = look(ctxFn(), listE) || [];
+      while (made.length < list.length) {
+        const i = made.length, nodes = tpl.map(n => n.cloneNode(true));
+        const local = () => { const c = ctxFn(); const o = Object.assign(Object.create(null), c); o[as] = (look(c, listE) || [])[i]; if (idx) o[idx] = i; return o; };
+        let ref = made.length ? made[made.length - 1].nodes[made[made.length - 1].nodes.length - 1] : anchor;
+        nodes.forEach(n => { ref.after(n); ref = n; });
+        const start = binds.length; nodes.forEach(n => compile(n, local)); const mine = binds.splice(start);
+        made.push({ nodes, mine });
+      }
+      while (made.length > list.length) made.pop().nodes.forEach(n => n.remove());
+      made.forEach(m => m.mine.forEach(f => f()));
+    });
+    return;
+  }
+  if (tag === 'sc-if') {
+    const e = node.getAttribute('value').replace(/[{}\s]/g, '');
+    const kids = Array.from(node.childNodes); const anchor = document.createComment('if'); node.replaceWith(anchor);
+    const start = binds.length; kids.forEach(k => compile(k, ctxFn)); const mine = binds.splice(start); let on = false;
+    binds.push(() => { const v = !!look(ctxFn(), e); if (v && !on) { let r = anchor; kids.forEach(k => { r.after(k); r = k; }); } if (!v && on) kids.forEach(k => k.remove()); on = v; if (v) mine.forEach(f => f()); });
+    return;
+  }
+  for (const a of Array.from(node.attributes)) {
+    const name = a.name === 'data-dcsrc' ? 'src' : a.name, val = a.value;
+    if (name.startsWith('hint-')) { node.removeAttribute(name); continue; }
+    if (!val.includes('{{')) continue;
+    node.removeAttribute(a.name);
+    if (name === 'ref') { const r = comp[val.replace(/[{}\s]/g, '')]; if (r && typeof r === 'object') r.current = node; continue; }
+    if (/^on/i.test(name)) { let ev = name.slice(2).toLowerCase(); if (ev === 'change' && /^(input|textarea)$/.test(tag)) ev = 'input'; const e = val.replace(/[{}\s]/g, ''); node.addEventListener(ev, x => { const f = look(ctxFn(), e); if (typeof f === 'function') f(x); }); continue; }
+    const sole = val.match(SOLE);
+    binds.push(() => {
+      const ctx = ctxFn();
+      if (name === 'value' && /^(input|textarea|select)$/.test(tag)) { const v = sole ? look(ctx, sole[1]) : fill(val, ctx); const s = v == null ? '' : String(v); if (node.value !== s) node.value = s; return; }
+      if (sole && !name.startsWith('aria-') && !name.startsWith('data-')) { const v = look(ctx, sole[1]); if (v === false || v == null) { node.removeAttribute(name); return; } if (v === true) { node.setAttribute(name, ''); return; } node.setAttribute(name, String(v)); return; }
+      const v = sole ? String(look(ctx, sole[1])) : fill(val, ctx); if (node.getAttribute(name) !== v) node.setAttribute(name, v);
+    });
+  }
+  Array.from(node.childNodes).forEach(c => compile(c, ctxFn));
+}
+function render(){ vals = comp.renderVals(); binds.forEach(f => f()); if (mounted && comp.componentDidUpdate) comp.componentDidUpdate(); }
+window.addEventListener('DOMContentLoaded', () => {
+  comp = new Component(); const root = document.getElementById('app'), tpl = document.getElementById('tpl');
+  const frag = document.createElement('div'); frag.appendChild(tpl.content.cloneNode(true));
+  vals = comp.renderVals(); compile(frag, () => vals); binds.forEach(f => f());
+  while (frag.firstChild) root.appendChild(frag.firstChild);
+  mounted = true; comp.componentDidMount && comp.componentDidMount();
+});
+
+
+class Component extends DCLogic {
+  state = { lang: 'fr', cat: 'start', lex: 'nigiri', base: 'rice', top: 'chicken', extra: 'none', qty: 1 };
+  componentDidMount() {
+    try { const nl = (navigator.language || 'fr').toLowerCase(); if (!nl.startsWith('fr')) this.setState({ lang: 'en' }); } catch (e) {}
+    this.io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); this.io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }) : null;
+    this.watch = () => document.querySelectorAll('.rv:not(.in)').forEach(el => this.io ? this.io.observe(el) : el.classList.add('in'));
+    setTimeout(this.watch, 50);
+  }
+  componentDidUpdate() { if (this.watch) setTimeout(this.watch, 30); }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); }
+  renderVals() {
+    const en = this.state.lang === 'en';
+    try { document.documentElement.lang = en ? 'en' : 'fr'; } catch (e) {}
+    const L = en ? {
+      h1a: 'Sushi, wok & grill', h1b: 'in Grand Case.', heroP: 'Signature rolls, wok dishes and Japanese starters — on the boulevard, opposite the big public car park.',
+      reviews: 'reviews', open: 'Every evening · 6–10pm',
+      sigKicker: 'SIGNATURE ROLLS', sigH: 'Our 8-piece rolls',
+      lexH: 'what’s the difference?', lexNote: 'Sushi is the general name.',
+      wokKicker: 'FROM THE WOK', wokH: 'Pick your base, pick your topping', veg: 'Veggie', chicken: 'Chicken', beef: 'Beef', shrimp: 'Shrimp',
+      teriyaki: 'Chicken teriyaki', donburi: 'Salmon donburi', step1: 'THE BASE', step2: 'THE TOPPING', step3: 'EXTRA', less: 'One less', more: 'One more', orderCall: 'Call to order', noExtra: 'No extra', rice: 'Bowl of rice +6,80 €',
+      menuKicker: 'THE MENU', menuH: 'Everything, with prices', menuNote: 'Indicative prices in euros, taken from the delivery menu.',
+      placeH: 'Red lanterns & neon lights', placeP: 'A warm dining room and a small terrace, right on the Grand Case boulevard.',
+      where: 'WHERE', whereSub: 'Grand-Case · opposite the public car park', route: 'Directions', when: 'OPENING HOURS', whenA: 'Every evening · 6pm – 10pm', whenB: 'Dine in, takeaway & delivery',
+      contact: 'BOOKINGS & TAKEAWAY', bookBar: 'Book a table', deliv: 'Delivery'
+    } : {
+      h1a: 'Sushi, wok & grill', h1b: 'à Grand Case.', heroP: 'Rolls signatures, plats au wok et entrées japonaises — sur le boulevard, face au grand parking public.',
+      reviews: 'avis', open: 'Tous les soirs · 18h–22h',
+      sigKicker: 'ROLLS SIGNATURES', sigH: 'Nos rolls de 8 pièces',
+      lexH: 'quelle différence ?', lexNote: 'Le sushi est une appellation générale.',
+      wokKicker: 'AU WOK', wokH: 'Choisissez la base, choisissez la garniture', veg: 'Légumes', chicken: 'Poulet', beef: 'Bœuf', shrimp: 'Crevettes',
+      teriyaki: 'Poulet teriyaki', donburi: 'Donburi saumon', step1: 'LA BASE', step2: 'LA GARNITURE', step3: 'EN PLUS', less: 'Un de moins', more: 'Un de plus', orderCall: 'Appeler pour commander', noExtra: 'Rien de plus', rice: 'Bol de riz +6,80 €',
+      menuKicker: 'LA CARTE', menuH: 'Tout, avec les prix', menuNote: 'Prix indicatifs en euros, relevés sur la carte livraison.',
+      placeH: 'Lanternes rouges & néon', placeP: 'Une salle chaleureuse et une petite terrasse, sur le boulevard de Grand Case.',
+      where: 'OÙ', whereSub: 'Grand-Case · face au grand parking public', route: 'Itinéraire', when: 'HORAIRES', whenA: 'Tous les soirs · 18h – 22h', whenB: 'Sur place, à emporter & en livraison',
+      contact: 'RÉSERVATIONS & À EMPORTER', bookBar: 'Réserver une table', deliv: 'Livraison'
+    };
+    const eur = (n) => n.toFixed(2).replace('.', ',').replace(',00', '') + ' €';
+    const rolls = [
+      { name: 'SXM Roll', price: eur(24.9), img: '/preview/le-samurai/slate.jpg', pos: '50% 60%', desc: 'Tempura de mahi-mahi, avocat, concombre, tartare de mahi aux agrumes, sauce kimchi.' },
+      { name: 'Tempura Roll', price: eur(26), img: '/preview/le-samurai/flower.jpg', pos: '30% 70%', desc: 'Crevettes panées, avocat, saumon saisi, kanikama, sweet chili.' },
+      { name: 'Hot Saumon Roll', price: eur(26), img: '/preview/le-samurai/slate.jpg', pos: '10% 20%', desc: 'Saumon fumé, cheese, avocat, panko, spicy mayo, sauce anguille.' },
+      { name: 'Spicy Tuna Roll', price: eur(24.9), img: '/preview/le-samurai/flower.jpg', pos: '60% 40%', desc: 'Tartare de thon mariné, tobiko, spicy mayo, sauce anguille, guacamole.' },
+      { name: 'Hot Chicken Roll', price: eur(20.9), img: '/preview/le-samurai/slate.jpg', pos: '80% 80%', desc: 'Poulet katsu, avocat, concombre, sweet chili mayo.' }
+    ];
+    const lexDefs = en
+      ? { nigiri: ['Nigiri', 'A ball of vinegared rice topped with a slice of fish.'], maki: ['Maki / Roll', 'Rolled with nori around the rice and the filling.'], cali: ['California', 'A type of roll, often with the rice on the outside.'] }
+      : { nigiri: ['Nigiri', 'Boule de riz vinaigré + tranche de poisson.'], maki: ['Maki / Roll', 'Roulé avec du nori autour du riz et de la garniture.'], cali: ['California', 'Un type de roll, souvent avec le riz à l’extérieur.'] };
+    const lex = Object.keys(lexDefs).map(k => { const on = this.state.lex === k; return { label: lexDefs[k][0], on, bg: on ? '#C1121F' : '#fff', fg: on ? '#fff' : '#1A1A1A', bd: on ? '#C1121F' : 'rgba(26,26,26,.2)', pick: () => this.setState({ lex: k }) }; });
+    const wok = [
+      { name: en ? 'Fried rice' : 'Riz sauté', a: '22,60', b: '24,90', c: '26', d: '27,10' },
+      { name: 'Noodles', a: '22,60', b: '24,90', c: '26', d: '27,10' },
+      { name: 'Pad Thaï', a: '22,60', b: '24,90', c: '26', d: '27,10' }
+    ];
+    const M = {
+      start: [['Edamame au sel', '', 13.6], ['Edamame kimchi', '', 14.1], ['Crevettes panko (6 pcs)', '', 14.1], ['Hamachi crudo', 'Hamachi, crème de miso blanc, perles de truffe, shiitake', 24.9], ['Poulet karaage', 'Poulet croustillant, salade verte, sauce umami', 15.8], ['Yakitori bœuf cheese (2 pcs)', '', 13.6], ['Nems de poulet (5 pcs)', '', 15.8], ['Tataki de thon', 'Thon grillé, sésame, guacamole, salade verte', 19.2], ['Ceviche de thon', 'Thon jaune, avocat, algue wakame, coco', 22.6], ['Gyoza au poulet', '', 14.7]],
+      classic: [['Saumon avocat', '8 pièces', 20.3], ['Saumon cheese', '8 pièces', 21.5], ['Saumon avocat cheese', '8 pièces', 22.6], ['Saumon cheese concombre', '8 pièces', 22.6], ['Thon avocat', '8 pièces', 19.2], ['Thon avocat concombre', '8 pièces', 20.3], ['Thon cuit concombre', '8 pièces', 19.2], ['Kanikama avocat concombre', '8 pièces', 20.3]],
+      trays: [['Kimono', '8 crousti thon cuit avocat, 2 nigiri saumon, 2 nigiri thon, 2 yakitori poulet', 39.6], ['Triade', '8 california saumon cheese, 8 spring thon avocat concombre, 8 crousti thon cuit avocat', 50.9], ['Samuraï', '8 california saumon avocat, 8 spring saumon avocat, 6 nigiri saumon, 2 yakitori bœuf cheese', 62.2]],
+      drinks: [['Sodas', 'Coca-Cola, Fanta, Sprite, Ginger Ale, Ice Tea', 3.4], ['Eau Fiji / San Pellegrino 1 L', '', 6.8], ['Heineken 25 cl', '', 4.5], ['Corona 33 cl', '', 5.7]]
+    };
+    const catDefs = en ? [['start', 'Starters'], ['classic', 'Classic rolls'], ['trays', 'Platters'], ['drinks', 'Drinks']] : [['start', 'Entrées'], ['classic', 'Rolls classiques'], ['trays', 'Plateaux'], ['drinks', 'Boissons']];
+    const cat = this.state.cat;
+    const cats = catDefs.map(([k, l]) => { const on = cat === k; return { label: l, on, bg: on ? '#1A1A1A' : 'transparent', fg: on ? '#FAF7F2' : '#1A1A1A', bd: on ? '#1A1A1A' : 'rgba(26,26,26,.2)', pick: () => this.setState({ cat: k }) }; });
+    const items = M[cat].map(([name, desc, p]) => ({ name, desc, price: eur(p) }));
+    // Sélecteur wok : base + garniture (+ extra) = total
+    const TOP = { veg: 22.6, chicken: 24.9, beef: 26, shrimp: 27.1 };
+    const pick = (on) => ({ bg: on ? '#C1121F' : 'transparent', fg: '#FAF7F2', bd: on ? '#C1121F' : 'rgba(250,247,242,.25)' });
+    const baseL = { rice: en ? 'Fried rice' : 'Riz sauté', noodles: 'Noodles', pad: 'Pad Thaï' };
+    const topL = { veg: L.veg, chicken: L.chicken, beef: L.beef, shrimp: L.shrimp };
+    const bases = Object.keys(baseL).map(k => ({ label: baseL[k], on: this.state.base === k, ...pick(this.state.base === k), pick: () => this.setState({ base: k }) }));
+    const tops = Object.keys(TOP).map(k => ({ label: topL[k], price: eur(TOP[k]), on: this.state.top === k, ...pick(this.state.top === k), pick: () => this.setState({ top: k }) }));
+    const extras = [['none', L.noExtra], ['rice', L.rice]].map(([k, l]) => ({ label: l, on: this.state.extra === k, ...pick(this.state.extra === k), pick: () => this.setState({ extra: k }) }));
+    const q = this.state.qty;
+    const unit = TOP[this.state.top] + (this.state.extra === 'rice' ? 6.8 : 0);
+    const total = (Math.round(unit * q * 100) / 100).toFixed(2).replace('.', ',') + ' €';
+    const summary = `${q} × ${baseL[this.state.base]} ${topL[this.state.top].toLowerCase()}${this.state.extra === 'rice' ? (en ? ' + bowl of rice' : ' + bol de riz') : ''}`;
+    const langs = [['fr', 'FR', 'Français'], ['en', 'EN', 'English']].map(([k, l, a]) => ({ label: l, aria: a, on: this.state.lang === k, bg: this.state.lang === k ? '#C1121F' : 'transparent', fg: this.state.lang === k ? '#fff' : '#C1121F', pick: () => this.setState({ lang: k }) }));
+    return { L, langs, rolls, lex, lexText: lexDefs[this.state.lex][1], wok, cats, items, bases, tops, extras, qty: q, total, summary, minus: () => this.setState(st => ({ qty: Math.max(1, st.qty - 1) })), plus: () => this.setState(st => ({ qty: Math.min(20, st.qty + 1) })) };
+  }
+}
+
+</script>
+</body>
+</html>
