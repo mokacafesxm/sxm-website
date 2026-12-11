@@ -35,7 +35,7 @@ a{color:#2D52A8}a:hover{color:#E5533C}
 </div>
 </div>
 
-<div ref="{{ heroRef }}" style="position:relative;height:260vh;background:#3358B5">
+<div ref="{{ heroRef }}" style="position:relative;height:100vh;height:100svh;background:#3358B5">
 <section data-screen-label="Hero" style="position:sticky;top:0;height:100vh;background:#3358B5;overflow:hidden;display:flex;flex-direction:column">
   <header style="position:relative;z-index:7;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,48px)">
     <img src="/preview/memento/logo-round.png" alt="Memento" style="width:92px;height:92px;border-radius:50%;box-shadow:4px 4px 0 #1B2A5C;transform:rotate(-8deg);display:block">
@@ -336,68 +336,66 @@ class Component extends DCLogic {
     // Langue par défaut : celle du navigateur (français sinon anglais)
     try { const nl = (navigator.language || 'fr').toLowerCase(); if (!nl.startsWith('fr')) this.setState({ lang: 'en' }); } catch (e) {}
     this.onResize = () => { this.setState({ vw: window.innerWidth, vh: window.innerHeight }); this.onScroll(); };
-    this.onScroll = () => {
-      if (this.raf) return;
-      this.raf = requestAnimationFrame(() => {
-        this.raf = null;
-        const el = this.heroRef.current; if (!el) return;
-        const r = el.getBoundingClientRect();
-        const span = el.offsetHeight - window.innerHeight;
-        const p = Math.max(0, Math.min(1, -r.top / span));
-        if (Math.abs(p - this.state.p) > 0.0005) this.setState({ p });
-      });
-    };
-    this.stops = [0, 0.4, 0.68, 1];
-    this.stepTo = (dir) => {
-      const el = this.heroRef.current; if (!el || this.anim) return;
-      const span = el.offsetHeight - window.innerHeight, top = el.offsetTop;
-      const cur = (window.scrollY - top) / span;
-      let target = dir > 0 ? this.stops.find(x => x > cur + 0.02) : [...this.stops].reverse().find(x => x < cur - 0.02);
-      if (target == null) return false;
-      const from = window.scrollY, to = top + target * span, t0 = performance.now(), dur = 1100;
-      this.anim = true;
-      const tick = (now) => {
-        const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-        window.scrollTo(0, from + (to - from) * e);
-        if (k < 1) requestAnimationFrame(tick); else setTimeout(() => { this.anim = false; }, 280);
-      };
+    this.onScroll = () => {};
+    // Intro pilotée par gestes : un geste (swipe dans n'importe quel sens, tap, molette, flèche) = une étape, qui s'anime toute seule
+    const STOPS = [0, 0.4, 0.68, 1], KEY = 'p', D = 1100;
+    const G = this.gs = { step: 0, busy: false, lastWheel: 0, x: null, y: null, fired: false };
+    const heroEl = () => this.heroRef.current;
+    const pinned = () => { const el = heroEl(); if (!el) return false; const t = el.getBoundingClientRect().top; return t >= -2 && window.scrollY <= el.offsetTop + 2; };
+    const easeIO = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const tween = (to) => {
+      const from = this.state[KEY], t0 = performance.now(); G.busy = true;
+      const tick = (now) => { const k = Math.min(1, (now - t0) / D); this.setState({ [KEY]: from + (to - from) * easeIO(k) }); if (k < 1) requestAnimationFrame(tick); else setTimeout(() => { G.busy = false; }, 120); };
       requestAnimationFrame(tick);
-      return true;
     };
-    this.inHero = (dir) => {
-      const el = this.heroRef.current; if (!el) return false;
-      const end = el.offsetTop + el.offsetHeight - window.innerHeight;
-      return dir > 0 ? window.scrollY < end - 2 : window.scrollY <= end + 2 && window.scrollY > el.offsetTop + 2;
+    this.stepGo = (dir) => {
+      if (G.busy) return;
+      const n = G.step + dir;
+      if (n < 0) return;
+      if (n >= STOPS.length) {  // fin de l'intro : la page se libère et descend à la suite
+        const el = heroEl(); if (!el) return;
+        G.busy = true; window.scrollTo({ top: el.offsetTop + el.offsetHeight, behavior: 'smooth' });
+        setTimeout(() => { G.busy = false; }, 700); return;
+      }
+      G.step = n; tween(STOPS[n]);
     };
     this.onWheel = (e) => {
-      const dir = Math.sign(e.deltaY); if (!dir) return;
-      if (this.anim) { if (this.inHero(dir) || this.anim) e.preventDefault(); return; }
-      if (!this.inHero(dir)) return;
+      if (!pinned()) return;
+      const dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0; if (!dir) return;
+      if (dir < 0 && G.step === 0) return;
       e.preventDefault();
-      this.stepTo(dir);
+      const now = performance.now(), gap = now - G.lastWheel; G.lastWheel = now;
+      if (G.busy || gap < 180) return;  // l'inertie d'un gros scroll ne compte que pour un geste
+      this.stepGo(dir);
     };
-    this.onTouchStart = (e) => { this.ty = e.touches[0].clientY; };
+    this.onTouchStart = (e) => { G.x = e.touches[0].clientX; G.y = e.touches[0].clientY; G.fired = false; };
     this.onTouchMove = (e) => {
-      if (this.ty == null) return;
-      const d = this.ty - e.touches[0].clientY, dir = Math.sign(d);
-      if (this.anim) { e.preventDefault(); return; }
-      if (!dir || !this.inHero(dir)) return;
+      if (G.y == null || !pinned()) return;
+      const dx = G.x - e.touches[0].clientX, dy = G.y - e.touches[0].clientY;
+      const vertical = Math.abs(dy) >= Math.abs(dx), dir = vertical ? (dy > 0 ? 1 : -1) : 1;  // vers le haut = avance, vers le bas = recule, sur le côté = avance
+      if (vertical && dir < 0 && G.step === 0) return;
       e.preventDefault();
-      if (Math.abs(d) > 24) { this.ty = null; this.stepTo(dir); }
+      if (!G.fired && Math.hypot(dx, dy) > 28) { G.fired = true; this.stepGo(dir); }
     };
+    this.onTouchEnd = () => { G.y = null; };
+    this.onTap = (e) => { if (!pinned() || (e.target.closest && e.target.closest('a,button,input,select,textarea,label'))) return; this.stepGo(1); };
     this.onKey = (e) => {
-      const dir = ['ArrowDown', 'PageDown', ' '].includes(e.key) ? 1 : ['ArrowUp', 'PageUp'].includes(e.key) ? -1 : 0;
-      if (dir && !this.anim && this.inHero(dir)) { e.preventDefault(); this.stepTo(dir); }
+      if (!pinned()) return;
+      const dir = ['ArrowDown', 'PageDown', ' ', 'ArrowRight', 'Enter'].includes(e.key) ? 1 : ['ArrowUp', 'PageUp', 'ArrowLeft'].includes(e.key) ? -1 : 0;
+      if (!dir || (dir < 0 && G.step === 0)) return;
+      e.preventDefault(); this.stepGo(dir);
     };
     window.addEventListener('wheel', this.onWheel, { passive: false });
     window.addEventListener('touchstart', this.onTouchStart, { passive: true });
     window.addEventListener('touchmove', this.onTouchMove, { passive: false });
+    window.addEventListener('touchend', this.onTouchEnd, { passive: true });
     window.addEventListener('keydown', this.onKey);
+    if (heroEl()) heroEl().addEventListener('click', this.onTap);
     window.addEventListener('resize', this.onResize);
     window.addEventListener('scroll', this.onScroll, { passive: true });
     this.onScroll();
   }
-  componentWillUnmount() { window.removeEventListener('wheel', this.onWheel); window.removeEventListener('touchstart', this.onTouchStart); window.removeEventListener('touchmove', this.onTouchMove); window.removeEventListener('keydown', this.onKey); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); }
+  componentWillUnmount() { window.removeEventListener('wheel', this.onWheel); window.removeEventListener('touchstart', this.onTouchStart); window.removeEventListener('touchmove', this.onTouchMove); window.removeEventListener('touchend', this.onTouchEnd); window.removeEventListener('keydown', this.onKey); if (this.heroRef.current) this.heroRef.current.removeEventListener('click', this.onTap); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); }
   heroEnd() { const el = this.heroRef.current; return el ? el.offsetTop + el.offsetHeight - window.innerHeight : 0; }
   goTo(id, e) {
     if (e) e.preventDefault();
@@ -429,7 +427,7 @@ class Component extends DCLogic {
     const L = en ? {
       tagline: 'gourmet food truck · Saint Martin, FWI',
       heroP: 'Fine dining, on wheels. No white tablecloth, just the catch of the day.',
-      hint: 'scroll: 3 flicks and it\'s here',
+      hint: 'tap or swipe: 3 times and it\'s here',
       note: 'It changes with the catch. The board is always right.',
       croq: 'Mornay béchamel, ham, comté',
       chefA: 'What the chef saw.', chefB: 'What he made of it.',
@@ -448,7 +446,7 @@ class Component extends DCLogic {
     } : {
       tagline: 'food truck gastronomique · Saint Martin, FWI',
       heroP: 'Gastronomique, mais sur roues. Pas de nappe blanche, que du poisson du jour.',
-      hint: 'scrollez : 3 coups et il est là',
+      hint: 'touchez ou glissez : 3 fois et il est là',
       note: 'Ça change selon la pêche. Le tableau a toujours raison.',
       croq: 'Béchamel Mornay, jambon, comté',
       chefA: 'Ce que le chef a vu.', chefB: 'Ce qu\'il en a fait.',
