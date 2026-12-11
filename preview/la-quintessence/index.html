@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Quintessence — Preview SXM Website</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="La Quintessence — votre futur site">
+<meta property="og:description" content="Preview réalisée par SXM Website. Ouvrez-la sur votre téléphone.">
+<meta property="og:site_name" content="SXM Website">
+<link rel="icon" href="/logo.png">
+<script>if(window.top===window.self&&window.innerWidth>760&&!/[?&]full\b/.test(location.search))location.replace('/preview/la-quintessence/frame.html');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0B;color:#F5EFE6;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+a{color:#F5EFE6}
+.q-check{height:18px;background-color:#F5EFE6;background-image:linear-gradient(45deg,#D7262E 25%,transparent 25%,transparent 75%,#D7262E 75%),linear-gradient(45deg,#D7262E 25%,transparent 25%,transparent 75%,#D7262E 75%);background-size:18px 18px;background-position:0 0,9px 9px;animation:slide 12s linear infinite}
+.q-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 18px 4px;scroll-padding-left:18px}
+.q-row::-webkit-scrollbar{display:none}
+.q-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 40px 2px 0;-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
+.q-chips::-webkit-scrollbar{display:none}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes slide{to{background-position:180px 0,189px 9px}}
+@keyframes flick{0%,100%{opacity:1}91%{opacity:1}92%{opacity:.6}93%{opacity:1}95%{opacity:.75}96%{opacity:1}}
+@keyframes logoIn{from{opacity:0;transform:scale(.9) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(215,38,46,.5)}50%{box-shadow:0 0 0 7px rgba(215,38,46,0)}}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(215,38,46,.6)}50%{box-shadow:0 0 0 5px rgba(215,38,46,0)}}
+@media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.q-check{animation:none}}
+</style>
+
+</head>
+<body>
+<div id="app"></div><template id="tpl">
+
+<div style="max-width:480px;margin:0 auto;position:relative;min-height:100vh;background:#0B0B0B">
+
+  <!-- Hero -->
+  <section id="top" data-screen-label="Hero" style="position:relative;padding:58px 22px 30px;text-align:center;background:radial-gradient(ellipse 100% 60% at 50% 28%,#1C1C1C 0%,#0B0B0B 70%)">
+    <div style="position:absolute;top:12px;right:12px;display:flex;border:1.5px solid rgba(245,239,230,.6);border-radius:99px;padding:2px">
+      <sc-for list="{{ langs }}" as="lg" hint-placeholder-count="2">
+        <button onClick="{{ lg.pick }}" aria-pressed="{{ lg.on }}" aria-label="{{ lg.aria }}" style="font-family:'Inter';font-weight:700;font-size:12px;letter-spacing:.08em;min-width:40px;min-height:32px;border:none;border-radius:99px;cursor:pointer;background:{{ lg.bg }};color:{{ lg.fg }}">{{ lg.label }}</button>
+      </sc-for>
+    </div>
+    <img src="/preview/la-quintessence/logo.jpg" alt="La Quintessence — Pizza, Bar, SXM" style="width:210px;height:210px;border-radius:50%;display:block;margin:0 auto;animation:logoIn 1s cubic-bezier(.2,.7,.2,1) both">
+    <h1 style="margin:22px 0 0;font-family:'Fraunces';font-weight:900;font-size:36px;line-height:1.02;letter-spacing:-.01em;animation:heroIn .8s ease .4s both">I love you,<br>but <span style="color:#D7262E">don’t touch</span><br>my pizza.</h1>
+    <p style="margin:14px auto 0;max-width:320px;font-size:15px;line-height:1.5;color:rgba(245,239,230,.78);animation:heroIn .7s ease .6s both">{{ L.heroP }}</p>
+    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px;animation:heroIn .7s ease .75s both">
+      <span style="padding:8px 12px;border-radius:99px;border:1px solid rgba(245,239,230,.3);font-size:13px;font-weight:600"><span style="color:#D7262E">★ 4,8</span> Google · 119 {{ L.reviews }}</span>
+      <span style="padding:8px 12px;border-radius:99px;border:1px solid rgba(245,239,230,.3);font-size:13px;font-weight:600">{{ L.open }}</span>
+    </div>
+    <div aria-hidden="true" style="display:flex;justify-content:center;gap:6px;margin-top:20px"><span style="width:26px;height:3px;background:#1E8A3C"></span><span style="width:26px;height:3px;background:#F5EFE6"></span><span style="width:26px;height:3px;background:#D7262E"></span></div>
+  </section>
+
+  <div class="q-check" aria-hidden="true"></div>
+
+  <!-- Néon -->
+  <section data-screen-label="Neon" style="position:relative;background:#000">
+    <img src="/preview/la-quintessence/neon.jpg" alt="Néon rouge Don't touch my pizza, deux personnes trinquent" style="width:100%;height:auto;display:block;animation:flick 7s linear infinite">
+  </section>
+
+  <!-- Le tour de l'île -->
+  <section id="ile" data-screen-label="Pizzas de l'île" style="padding:40px 0 36px">
+    <div class="rv" style="padding:0 18px">
+      <div style="font-weight:700;font-size:12px;letter-spacing:.26em;color:#D7262E">{{ L.islandKicker }}</div>
+      <h2 style="margin:6px 0 0;font-family:'Fraunces';font-weight:900;font-size:32px;line-height:1.05">{{ L.islandH }}</h2>
+      <p style="margin:10px 0 0;font-size:15px;line-height:1.5;color:rgba(245,239,230,.75)">{{ L.islandP }}</p>
+    </div>
+    <div class="q-row rv" style="margin-top:18px">
+      <sc-for list="{{ island }}" as="p" hint-placeholder-count="6">
+        <div style="flex:none;width:236px;scroll-snap-align:start;padding:18px 16px;border-radius:16px;background:#151515;border:1px solid rgba(245,239,230,.12);display:flex;flex-direction:column;gap:8px;min-height:210px">
+          <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.18em;color:#1E8A3C"><span style="width:7px;height:7px;border-radius:50%;background:#D7262E"></span>{{ p.where }}</div>
+          <div style="font-family:'Cormorant Garamond';font-weight:700;font-size:28px;line-height:1">{{ p.name }}</div>
+          <div style="font-size:13px;line-height:1.45;color:rgba(245,239,230,.7)">{{ p.desc }}</div>
+          <div style="margin-top:auto;font-family:'Fraunces';font-weight:900;font-size:22px;color:#F5EFE6">{{ p.price }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Photos -->
+  <section data-screen-label="Galerie" style="padding:0 0 36px">
+    <div class="q-row rv">
+      <sc-for list="{{ shots }}" as="g" hint-placeholder-count="4">
+        <figure style="flex:none;width:250px;margin:0;scroll-snap-align:start;position:relative;border-radius:16px;overflow:hidden">
+          <img data-dcsrc="{{ g.src }}" alt="{{ g.alt }}" style="width:100%;height:320px;object-fit:cover;display:block">
+          <figcaption style="position:absolute;left:0;right:0;bottom:0;padding:36px 14px 12px;background:linear-gradient(180deg,rgba(11,11,11,0),rgba(11,11,11,.9));font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-size:19px">{{ g.cap }}</figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Carte -->
+  <section id="carte" data-screen-label="Carte" style="padding:36px 18px;background:#F5EFE6;color:#141414">
+    <div class="rv">
+      <div style="font-weight:700;font-size:12px;letter-spacing:.26em;color:#D7262E">{{ L.menuKicker }}</div>
+      <h2 style="margin:6px 0 0;font-family:'Fraunces';font-weight:900;font-size:32px;line-height:1.05">{{ L.menuH }}</h2>
+    </div>
+    <div class="q-chips rv" style="margin-top:16px">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+        <button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-family:'Inter';font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap">{{ c.label }}</button>
+      </sc-for>
+    </div>
+    <div class="rv" style="margin-top:8px">
+      <sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
+        <div style="padding:14px 0;border-bottom:1px dashed rgba(20,20,20,.2)">
+          <div style="display:flex;align-items:baseline;gap:10px">
+            <span style="font-family:'Cormorant Garamond';font-weight:700;font-size:22px;line-height:1.1">{{ it.name }}</span>
+            <span style="flex:1"></span>
+            <span style="font-weight:700;font-size:16px;color:#D7262E;white-space:nowrap">{{ it.price }}</span>
+          </div>
+          <div style="margin-top:4px;font-size:13px;line-height:1.45;color:rgba(20,20,20,.65)">{{ it.desc }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <p style="margin:16px 0 0;font-size:12px;color:rgba(20,20,20,.55)">{{ L.menuNote }}</p>
+  </section>
+
+  <div class="q-check" aria-hidden="true"></div>
+
+  <!-- Programme -->
+  <section id="programme" data-screen-label="Programme" style="padding:40px 18px 36px">
+    <div class="rv">
+      <div style="font-weight:700;font-size:12px;letter-spacing:.26em;color:#D7262E">{{ L.progKicker }}</div>
+      <h2 style="margin:6px 0 0;font-family:'Fraunces';font-weight:900;font-size:32px;line-height:1.05">{{ L.progH }}</h2>
+    </div>
+    <div class="q-row rv" style="margin:18px -18px 0;gap:0">
+      <sc-for list="{{ events }}" as="e" hint-placeholder-count="3">
+        <div style="flex:none;width:170px;scroll-snap-align:start;padding:14px 16px 4px 0;margin-right:14px;border-top:2px solid {{ e.line }};display:flex;flex-direction:column;gap:6px">
+          <span style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.16em;color:{{ e.dayC }}">{{ e.date }}<sc-if value="{{ e.next }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:5px;color:#D7262E;font-size:10px"><span style="width:6px;height:6px;border-radius:50%;background:#D7262E;animation:pulseDot 1.6s ease-in-out infinite"></span>{{ L.next }}</span></sc-if></span>
+          <span style="font-family:'Cormorant Garamond';font-weight:700;font-size:24px;line-height:1.05">{{ e.title }}</span>
+          <span style="font-size:13px;color:rgba(245,239,230,.6)">{{ e.sub }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Le lieu -->
+  <section id="lieu" data-screen-label="Le lieu" style="padding:0 18px 36px">
+    <figure class="rv" style="position:relative;margin:0;border-radius:18px;overflow:hidden">
+      <img src="/preview/la-quintessence/patio.jpg" alt="Le patio sous les guirlandes lumineuses" style="width:100%;height:440px;object-fit:cover;object-position:50% 35%;display:block">
+      <figcaption style="position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(180deg,rgba(11,11,11,0),rgba(11,11,11,.92))">
+        <div style="font-weight:700;font-size:12px;letter-spacing:.26em;color:#D7262E">{{ L.placeKicker }}</div>
+        <div style="margin-top:6px;font-family:'Fraunces';font-weight:900;font-size:28px;line-height:1.05">{{ L.placeH }}</div>
+        <div style="margin-top:6px;font-size:14px;line-height:1.45;color:rgba(245,239,230,.8)">{{ L.placeP }}</div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Livraison & infos -->
+  <section id="infos" data-screen-label="Infos" style="padding:0 18px 30px">
+    <div class="rv" style="padding:20px 18px;border-radius:18px;background:#D7262E">
+      <div style="font-family:'Fraunces';font-weight:900;font-size:26px;line-height:1.05">{{ L.delivH }}</div>
+      <p style="margin:6px 0 0;font-size:14px;line-height:1.45">{{ L.delivP }}</p>
+      <a href="https://www.delifood-sxm.com/d-fr/restaurant/la-quintessence" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;margin-top:14px;min-height:46px;padding:0 18px;border-radius:99px;background:#F5EFE6;color:#141414;text-decoration:none;font-weight:700;font-size:15px">{{ L.delivCta }} →</a>
+    </div>
+    <div class="rv" style="margin-top:14px;padding:4px 16px;border-radius:18px;background:#151515;border:1px solid rgba(245,239,230,.12)">
+      <div style="padding:14px 0;border-bottom:1px solid rgba(245,239,230,.12)"><div style="font-size:12px;font-weight:700;letter-spacing:.2em;color:#D7262E">{{ L.where }}</div><div style="margin-top:4px;font-weight:600;font-size:17px">101 Boulevard de Grand Case</div><div style="font-size:14px;color:rgba(245,239,230,.65)">Grand-Case, Saint-Martin</div><a href="https://www.google.com/maps/search/?api=1&query=La+Quintessence+Pizza+Bar+Grand+Case" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:#D7262E">{{ L.route }} →</a></div>
+      <div style="padding:14px 0;border-bottom:1px solid rgba(245,239,230,.12)"><div style="font-size:12px;font-weight:700;letter-spacing:.2em;color:#D7262E">{{ L.when }}</div><div style="margin-top:4px;font-weight:600;font-size:17px">{{ L.whenA }}</div></div>
+      <div style="padding:14px 0"><div style="font-size:12px;font-weight:700;letter-spacing:.2em;color:#D7262E">{{ L.contact }}</div><a href="tel:+590690668500" style="display:block;margin-top:4px;font-weight:600;font-size:17px;text-decoration:none">+590 690 66 85 00</a><a href="https://instagram.com/laquintessencesxm" target="_blank" rel="noopener" style="font-size:14px;color:rgba(245,239,230,.7)">@laquintessencesxm</a></div>
+    </div>
+    <div style="text-align:center;margin-top:28px">
+      <div style="font-family:'Cormorant Garamond';font-weight:700;font-size:26px;letter-spacing:.12em"><span style="font-style:italic;letter-spacing:0">La</span> QUINTESSENCE</div>
+      <div style="margin-top:4px;font-size:12px;letter-spacing:.3em"><span style="color:#1E8A3C">PIZZA</span> · BAR · <span style="color:#D7262E">SXM</span></div>
+    </div>
+  </section>
+
+  <!-- Barre du bas -->
+  <div style="position:sticky;bottom:0;z-index:40;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,11,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(245,239,230,.12)">
+    <a href="https://www.delifood-sxm.com/d-fr/restaurant/la-quintessence" target="_blank" rel="noopener" style="flex:2;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#D7262E;color:#fff;text-decoration:none;font-weight:700;font-size:16px;animation:ring 2.4s ease-in-out infinite">{{ L.orderBar }}</a>
+    <a href="tel:+590690668500" aria-label="{{ L.callAria }}" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1.5px solid rgba(245,239,230,.5);color:#F5EFE6;text-decoration:none;font-weight:700;font-size:15px">{{ L.call }}</a>
+  </div>
+</div>
+</template>
+<script>
+const React = { createRef: () => ({ current: null }) };
+class DCLogic { constructor(){ this.state = {}; this.props = window.__DC_PROPS || {}; } setState(n){ if (typeof n === 'function') n = n(this.state, this.props); if (n) Object.assign(this.state, n); scheduleRender(); } }
+let comp, binds = [], pending = false, vals = {}, mounted = false;
+function scheduleRender(){ if (pending) return; pending = true; Promise.resolve().then(() => { pending = false; render(); }); }
+const H = /\{\{\s*([^}]+?)\s*\}\}/g, SOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+function look(ctx, path){ path = path.trim(); if (path === 'false') return false; if (path === 'true') return true; if (path === 'null') return null; if (/^-?\d+(\.\d+)?$/.test(path)) return +path; const parts = path.split('.'); let v = ctx[parts[0]]; for (let i = 1; i < parts.length; i++) v = v == null ? v : v[parts[i]]; return v; }
+const fill = (t, ctx) => t.replace(H, (_, e) => { const x = look(ctx, e); return x == null || x === false ? '' : x; });
+function compile(node, ctxFn){
+  if (node.nodeType === 3) { const t = node.nodeValue; H.lastIndex = 0; if (H.test(t)) binds.push(() => { const v = fill(t, ctxFn()); if (node.nodeValue !== v) node.nodeValue = v; }); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.tagName.toLowerCase();
+  if (tag === 'template') return;
+  if (tag === 'sc-for') {
+    const listE = node.getAttribute('list').replace(/[{}\s]/g, ''), as = node.getAttribute('as') || 'item', idx = node.getAttribute('index');
+    const tpl = Array.from(node.childNodes).map(n => n.cloneNode(true));
+    const anchor = document.createComment('for'); node.replaceWith(anchor);
+    const made = [];
+    binds.push(() => {
+      const list = look(ctxFn(), listE) || [];
+      while (made.length < list.length) {
+        const i = made.length, nodes = tpl.map(n => n.cloneNode(true));
+        const local = () => { const c = ctxFn(); const o = Object.assign(Object.create(null), c); o[as] = (look(c, listE) || [])[i]; if (idx) o[idx] = i; return o; };
+        let ref = made.length ? made[made.length - 1].nodes[made[made.length - 1].nodes.length - 1] : anchor;
+        nodes.forEach(n => { ref.after(n); ref = n; });
+        const start = binds.length; nodes.forEach(n => compile(n, local)); const mine = binds.splice(start);
+        made.push({ nodes, mine });
+      }
+      while (made.length > list.length) made.pop().nodes.forEach(n => n.remove());
+      made.forEach(m => m.mine.forEach(f => f()));
+    });
+    return;
+  }
+  if (tag === 'sc-if') {
+    const e = node.getAttribute('value').replace(/[{}\s]/g, '');
+    const kids = Array.from(node.childNodes); const anchor = document.createComment('if'); node.replaceWith(anchor);
+    const start = binds.length; kids.forEach(k => compile(k, ctxFn)); const mine = binds.splice(start); let on = false;
+    binds.push(() => { const v = !!look(ctxFn(), e); if (v && !on) { let r = anchor; kids.forEach(k => { r.after(k); r = k; }); } if (!v && on) kids.forEach(k => k.remove()); on = v; if (v) mine.forEach(f => f()); });
+    return;
+  }
+  for (const a of Array.from(node.attributes)) {
+    const name = a.name === 'data-dcsrc' ? 'src' : a.name, val = a.value;
+    if (name.startsWith('hint-')) { node.removeAttribute(name); continue; }
+    if (!val.includes('{{')) continue;
+    node.removeAttribute(a.name);
+    if (name === 'ref') { const r = comp[val.replace(/[{}\s]/g, '')]; if (r && typeof r === 'object') r.current = node; continue; }
+    if (/^on/i.test(name)) { let ev = name.slice(2).toLowerCase(); if (ev === 'change' && /^(input|textarea)$/.test(tag)) ev = 'input'; const e = val.replace(/[{}\s]/g, ''); node.addEventListener(ev, x => { const f = look(ctxFn(), e); if (typeof f === 'function') f(x); }); continue; }
+    const sole = val.match(SOLE);
+    binds.push(() => {
+      const ctx = ctxFn();
+      if (name === 'value' && /^(input|textarea|select)$/.test(tag)) { const v = sole ? look(ctx, sole[1]) : fill(val, ctx); const s = v == null ? '' : String(v); if (node.value !== s) node.value = s; return; }
+      if (sole && !name.startsWith('aria-') && !name.startsWith('data-')) { const v = look(ctx, sole[1]); if (v === false || v == null) { node.removeAttribute(name); return; } if (v === true) { node.setAttribute(name, ''); return; } node.setAttribute(name, String(v)); return; }
+      const v = sole ? String(look(ctx, sole[1])) : fill(val, ctx); if (node.getAttribute(name) !== v) node.setAttribute(name, v);
+    });
+  }
+  Array.from(node.childNodes).forEach(c => compile(c, ctxFn));
+}
+function render(){ vals = comp.renderVals(); binds.forEach(f => f()); if (mounted && comp.componentDidUpdate) comp.componentDidUpdate(); }
+window.addEventListener('DOMContentLoaded', () => {
+  comp = new Component(); const root = document.getElementById('app'), tpl = document.getElementById('tpl');
+  const frag = document.createElement('div'); frag.appendChild(tpl.content.cloneNode(true));
+  vals = comp.renderVals(); compile(frag, () => vals); binds.forEach(f => f());
+  while (frag.firstChild) root.appendChild(frag.firstChild);
+  mounted = true; comp.componentDidMount && comp.componentDidMount();
+});
+
+
+class Component extends DCLogic {
+  state = { lang: 'fr', cat: 'sig' };
+  componentDidMount() {
+    try { const nl = (navigator.language || 'fr').toLowerCase(); if (!nl.startsWith('fr')) this.setState({ lang: 'en' }); } catch (e) {}
+    this.io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); this.io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }) : null;
+    this.watch = () => document.querySelectorAll('.rv:not(.in)').forEach(el => this.io ? this.io.observe(el) : el.classList.add('in'));
+    setTimeout(this.watch, 50);
+  }
+  componentDidUpdate() { if (this.watch) setTimeout(this.watch, 30); }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); }
+  renderVals() {
+    const en = this.state.lang === 'en';
+    try { document.documentElement.lang = en ? 'en' : 'fr'; } catch (e) {}
+    const L = en ? {
+      heroP: 'Pizza · Bar · SXM in Grand Case — wood-fired pizzas, Italian pasta and fresh salads, on a cosy patio.',
+      reviews: 'reviews', open: 'Open 7 days · 4pm–10:30pm',
+      islandKicker: 'AROUND THE ISLAND', islandH: 'One pizza for every corner of SXM', islandP: 'Grand Case, Marigot, Savane, Baie Nettle… each one named after a spot on the island.',
+      menuKicker: 'THE MENU', menuH: 'Pick your pizza', menuNote: 'Indicative prices in euros, taken from the delivery menu.',
+      progKicker: 'COMING UP', progH: 'Friday nights at La Quintessence', next: 'NEXT',
+      placeKicker: 'THE PLACE', placeH: 'A little gem hidden in Grand Case', placeP: 'A warm patio under string lights — come for a pizza, stay for the evening.',
+      delivH: 'Pizza at home?', delivP: 'Delivered anywhere on the island with Delifood, every day until 9:45pm.', delivCta: 'Order for delivery',
+      where: 'WHERE', route: 'Directions', when: 'OPENING HOURS', whenA: 'Every day · 4pm – 10:30pm', contact: 'TAKEAWAY & BOOKINGS',
+      orderBar: 'Order', call: 'Call', callAria: 'Call La Quintessence'
+    } : {
+      heroP: 'Pizza · Bar · SXM à Grand Case — pizzas, pâtes italiennes et salades fraîches, dans un patio chaleureux.',
+      reviews: 'avis', open: 'Ouvert 7j/7 · 16h–22h30',
+      islandKicker: 'LE TOUR DE L’ÎLE', islandH: 'Une pizza pour chaque coin de SXM', islandP: 'Grand Case, Marigot, Savane, Baie Nettle… chacune porte le nom d’un coin de l’île.',
+      menuKicker: 'LA CARTE', menuH: 'Choisissez votre pizza', menuNote: 'Prix indicatifs en euros, relevés sur la carte livraison.',
+      progKicker: 'À VENIR', progH: 'Les vendredis de La Quintessence', next: 'PROCHAIN',
+      placeKicker: 'LE LIEU', placeH: 'La petite pépite cachée de Grand Case', placeP: 'Un patio chaleureux sous les guirlandes — venez pour une pizza, restez pour la soirée.',
+      delivH: 'Envie de pizza à la maison ?', delivP: 'Livrée partout sur l’île avec Delifood, tous les jours jusqu’à 21h45.', delivCta: 'Commander en livraison',
+      where: 'OÙ', route: 'Itinéraire', when: 'HORAIRES', whenA: 'Tous les jours · 16h – 22h30', contact: 'À EMPORTER & RÉSERVATIONS',
+      orderBar: 'Commander', call: 'Appeler', callAria: 'Appeler La Quintessence'
+    };
+    const eur = (n) => n.toFixed(2).replace('.', ',') + ' €';
+    const M = {
+      sig: [
+        ['La Quintessence', 'Crème de truffe, mozzarella, roquette, burrata, tomates cerises, parmesan, balsamique', 28.3],
+        ['La Petite Favorite', 'Sauce tomate, origan, roquette, prosciutto crudo, burrata, huile d’olive', 28.3],
+        ['La Pizz Camembert', 'Camembert entier rôti dans la pâte, noix, miel, origan', 28.3]
+      ],
+      classic: [
+        ['La Margherita', 'Sauce tomate, mozzarella, basilic, origan, huile d’olive', 15.8],
+        ['La Clazzique', 'Sauce tomate, mozzarella, prosciutto cotto, origan', 18.1],
+        ['La Douceur Chèvre Miel', 'Crème fraîche, mozzarella, chèvre émietté, miel', 18.1],
+        ['La Pepperoni', 'Sauce tomate, pepperoni, mozzarella, origan', 19.2],
+        ['La Napolitaine', 'Sauce tomate, mozzarella, anchois, olives Kalamata', 19.2],
+        ['La Reine', 'Sauce tomate, mozzarella, champignons, prosciutto cotto', 20.3],
+        ['La 4 Fromages', 'Mozzarella, gorgonzola, taleggio, chèvre', 20.3],
+        ['La Taleggio', 'Crème, mozzarella, lardons, pommes de terre, taleggio, oignons rouges', 21.5],
+        ['La Chicken', 'Crème, mozzarella, poulet mariné au piment d’Espelette, parmesan', 21.5],
+        ['La Saumon', 'Crème, mozzarella, saumon, tomates cerises, Boursin, ciboulette', 21.5]
+      ],
+      gourmet: [
+        ['La Saint Barth', 'Roquette, tomates cerises, chèvre, parmesan, balsamique', 22.6],
+        ['La Savane', 'Viande hachée, oignons rouges, taleggio', 23.7],
+        ['La Grand Case', 'Aubergines, poivrons grillés, roquette, parmesan', 23.7],
+        ['La Marigot', 'Saucisse italienne, oignons rouges, taleggio', 23.7],
+        ['La Colombier', 'Crème d’aubergines, gorgonzola, prosciutto crudo, amandes', 26],
+        ['Saint Martin', 'Roquette, prosciutto crudo, chèvre, confiture de figue, amandes', 26],
+        ['La Baie Nettle', 'Roquette, jambon cru, chèvre, confiture de figues, amandes', 26],
+        ['La Saba', 'Crème de truffe, champignons, jambon, burrata, huile de truffe', 26]
+      ],
+      calzone: [
+        ['La Terre Basse', 'Mozzarella fior di latte, prosciutto cotto, champignons, œuf', 22.6],
+        ['Le French Quarter', 'Mozzarella, taleggio, gorgonzola, chèvre', 22.6]
+      ],
+      bambino: [
+        ['Margherita Bambino', 'Pizza 20 cm en forme d’oreilles', 12.4],
+        ['Jambon Fromage Bambino', 'Pizza 20 cm en forme d’oreilles', 12.4],
+        ['Pepperoni Bambino', 'Pizza 20 cm en forme d’oreilles', 12.4]
+      ],
+      salads: [
+        ['La Fraîcheur', 'Romaine, mangue, avocat, feta, menthe — pain pâte à pizza', 24.9],
+        ['La César', 'Poulet pané, tomates cerises, parmesan — pain pâte à pizza', 22.6],
+        ['La Méditerranéenne', 'Roquette, burrata, aubergines grillées, jambon cru, olives', 27.1],
+        ['La Biquette', 'Chèvre chaud sur pain à pizza, noix, miel', 24.9]
+      ],
+      sweet: [
+        ['Sticks Nuts', 'Bâtonnets de pâte à pizza, Nutella, 3 toppings au choix', 12.4],
+        ['Pizza Nutella Banane XL', '', 18.1],
+        ['Tiramisu café spéculoos', '', 11.3]
+      ]
+    };
+    const catDefs = en
+      ? [['sig', 'Signatures'], ['classic', 'Classics'], ['gourmet', 'Gourmet'], ['calzone', 'Calzones'], ['bambino', 'Kids'], ['salads', 'Salads'], ['sweet', 'Desserts']]
+      : [['sig', 'Signatures'], ['classic', 'Classiques'], ['gourmet', 'Gourmet'], ['calzone', 'Calzones'], ['bambino', 'Bambino'], ['salads', 'Salades'], ['sweet', 'Desserts']];
+    const cat = this.state.cat;
+    const cats = catDefs.map(([k, l]) => { const on = cat === k; return { label: l, on, bg: on ? '#141414' : 'transparent', fg: on ? '#F5EFE6' : '#141414', bd: on ? '#141414' : 'rgba(20,20,20,.25)', pick: () => this.setState({ cat: k }) }; });
+    const items = M[cat].map(([name, desc, p]) => ({ name, desc, price: eur(p) }));
+
+    const islandDefs = [['Grand Case', 'La Grand Case'], ['Marigot', 'La Marigot'], ['La Savane', 'La Savane'], ['Baie Nettle', 'La Baie Nettle'], ['Colombier', 'La Colombier'], ['Terres Basses', 'La Terre Basse'], ['French Quarter', 'Le French Quarter'], ['Saint-Barth', 'La Saint Barth']];
+    const all = [...M.gourmet, ...M.calzone];
+    const island = islandDefs.map(([where, name]) => { const r = all.find(x => x[0] === name); return { where: where.toUpperCase(), name, desc: r ? r[1] : '', price: r ? eur(r[2]) : '' }; });
+
+    const shots = [
+      { src: '/preview/la-quintessence/party.jpg', alt: 'Quatre pizzas partagées sur une planche', cap: 'Pizza party.' },
+      { src: '/preview/la-quintessence/shrimp.jpg', alt: 'Pizza aux crevettes et courgettes', cap: 'Trust the process… enjoy the result.' },
+      { src: '/preview/la-quintessence/pasta.jpg', alt: 'Pâtes fraîches sous le néon', cap: en ? 'An evening at La Quintessence.' : 'Un soir à La Quintessence.' },
+      { src: '/preview/la-quintessence/share.jpg', alt: 'Pain à pizza et sauces à partager', cap: en ? 'Made to share.' : 'À partager (ou pas).' },
+      { src: '/preview/la-quintessence/apero.jpg', alt: 'Cocktail au comptoir', cap: 'Apéro, apéro, apéro.' }
+    ];
+
+    const now = new Date();
+    const evDefs = [
+      ['2026-12-11', 'Avocado Pie', en ? 'Live band' : 'Le groupe'],
+      ['2026-12-18', 'Blind Test', en ? 'with @soualifun' : 'Avec @soualifun'],
+      ['2026-12-26', en ? 'La Quintessence’s birthday party' : 'L’anniversaire de La Quintessence', en ? 'with singer Scud' : 'Avec le chanteur Scud']
+    ];
+    const dows = en ? ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'] : ['DIM', 'LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM'];
+    const upcoming = evDefs.filter(([d]) => new Date(d + 'T23:59:00') >= now);
+    const events = upcoming.map(([d, title, sub], i) => { const dt = new Date(d + 'T12:00:00'); const nx = i === 0; return { date: `${dows[dt.getDay()]} ${String(dt.getDate()).padStart(2, '0')}.${String(dt.getMonth() + 1).padStart(2, '0')}`, title, sub, next: nx, line: nx ? '#D7262E' : 'rgba(245,239,230,.2)', dayC: nx ? '#F5EFE6' : 'rgba(245,239,230,.6)' }; });
+
+    const langs = [['fr', 'FR', 'Français'], ['en', 'EN', 'English']].map(([k, l, a]) => ({ label: l, aria: a, on: this.state.lang === k, bg: this.state.lang === k ? '#F5EFE6' : 'transparent', fg: this.state.lang === k ? '#0B0B0B' : '#F5EFE6', pick: () => this.setState({ lang: k }) }));
+    return { L, langs, cats, items, island, shots, events };
+  }
+}
+
+</script>
+</body>
+</html>
