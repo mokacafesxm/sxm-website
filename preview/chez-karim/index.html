@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chez Karim — Preview SXM Website</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Chez Karim — votre futur site">
+<meta property="og:description" content="Preview réalisée par SXM Website. Ouvrez-la sur votre téléphone.">
+<meta property="og:site_name" content="SXM Website">
+<link rel="icon" href="/logo.png">
+<script>if(window.top===window.self&&window.innerWidth>760&&!/[?&]full\b/.test(location.search))location.replace('/preview/chez-karim/frame.html');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#161A31;color:#F6EBD9;font-family:'Rubik',sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+a{color:#F7B733}
+.kr-grad{background:linear-gradient(180deg,#FFD25A 0%,#FF9A2E 45%,#E8452A 80%,#C21F1F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kr-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 40px 2px 0;-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
+.kr-row::-webkit-scrollbar{display:none}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes logoIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(247,183,51,.45)}50%{box-shadow:0 0 0 7px rgba(247,183,51,0)}}
+@media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+</style>
+
+</head>
+<body>
+<div id="app"></div><template id="tpl">
+
+<div style="max-width:480px;margin:0 auto;position:relative;min-height:100vh;background:#161A31">
+
+  <!-- Hero -->
+  <section id="top" data-screen-label="Hero" style="position:relative;overflow:hidden;background:radial-gradient(ellipse 120% 70% at 50% 0%,#3A1010 0%,#26101A 45%,#161A31 100%);padding:0 0 30px">
+    <img src="/preview/chez-karim/logo-band.jpg" alt="Chez Karim" style="width:100%;height:auto;display:block;animation:logoIn 1s cubic-bezier(.2,.7,.2,1) both;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)">
+    <div style="position:absolute;top:10px;right:12px;z-index:5;display:flex;border:1.5px solid rgba(247,183,51,.85);border-radius:99px;padding:2px;background:rgba(40,10,12,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)">
+      <sc-for list="{{ langs }}" as="lg" hint-placeholder-count="2">
+        <button onClick="{{ lg.pick }}" aria-pressed="{{ lg.on }}" aria-label="{{ lg.aria }}" style="font-family:'Rubik';font-weight:700;font-size:13px;letter-spacing:.06em;min-width:42px;min-height:32px;border:none;border-radius:99px;cursor:pointer;background:{{ lg.bg }};color:{{ lg.fg }}">{{ lg.label }}</button>
+      </sc-for>
+    </div>
+    <sc-for list="{{ stars }}" as="st" hint-placeholder-count="6">
+      <span aria-hidden="true" style="position:absolute;left:{{ st.x }};top:{{ st.y }};color:#F7B733;font-size:{{ st.s }};animation:twinkle {{ st.d }} ease-in-out {{ st.delay }} infinite">✦</span>
+    </sc-for>
+    <div style="padding:6px 22px 0;text-align:center">
+      <div style="font-weight:600;font-size:12px;letter-spacing:.28em;color:#F7B733;animation:heroIn .7s ease .4s both">{{ L.kicker }}</div>
+      <h1 style="margin:10px 0 0;font-weight:800;font-size:38px;line-height:1.02;letter-spacing:-.01em;animation:heroIn .8s ease .55s both">{{ L.h1a }} <span class="kr-grad" style="font-family:'Lobster';font-weight:400;font-size:46px">shawarma</span><br>{{ L.h1b }}</h1>
+      <p style="margin:12px auto 0;max-width:320px;font-size:16px;line-height:1.45;color:rgba(246,235,217,.82);animation:heroIn .7s ease .7s both">{{ L.heroP }}</p>
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap;animation:heroIn .7s ease .85s both">
+        <span style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;background:rgba(247,183,51,.12);border:1px solid rgba(247,183,51,.45);font-size:14px;font-weight:600"><span style="color:#F7B733">★ 4,9</span> Google · 60 {{ L.reviews }}</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;background:rgba(247,183,51,.12);border:1px solid rgba(247,183,51,.45);font-size:14px;font-weight:600"><span style="color:#F7B733">10–20 €</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Composez -->
+  <section id="composer" data-screen-label="Composer" style="padding:30px 18px 34px">
+    <div class="rv">
+      <div style="font-weight:700;font-size:12px;letter-spacing:.26em;color:#F7B733">{{ L.buildKicker }}</div>
+      <h2 style="margin:6px 0 0;font-weight:800;font-size:30px;line-height:1.05">{{ L.buildH }}</h2>
+    </div>
+    <div class="rv" style="position:relative;margin-top:16px;border-radius:18px;overflow:hidden;background:#000">
+      <img src="/preview/chez-karim/wrap.jpg" alt="Shawarma grillé coupé en deux" style="width:100%;height:210px;object-fit:cover;display:block">
+      <div style="position:absolute;right:12px;bottom:12px;padding:10px 14px;border-radius:14px;background:linear-gradient(180deg,#FF9A2E,#D8321F);color:#fff;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35)">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.14em">{{ L.from }}</div>
+        <div style="font-weight:800;font-size:30px;line-height:1">8 €</div>
+      </div>
+    </div>
+
+    <div class="rv" style="margin-top:20px;padding:18px 16px;border-radius:18px;background:#20264A;border:1px solid rgba(247,183,51,.25)">
+      <div style="font-weight:700;font-size:12px;letter-spacing:.2em;color:rgba(246,235,217,.7)">1 · {{ L.step1 }}</div>
+      <div class="kr-row" style="margin-top:10px">
+        <sc-for list="{{ formats }}" as="f" hint-placeholder-count="6">
+          <button onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="flex:none;min-height:42px;padding:0 14px;border-radius:99px;border:1.5px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};font-family:'Rubik';font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap">{{ f.label }}</button>
+        </sc-for>
+      </div>
+
+      <div style="margin-top:18px;font-weight:700;font-size:12px;letter-spacing:.2em;color:rgba(246,235,217,.7)">2 · {{ L.step2 }}</div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px">
+        <sc-for list="{{ fillings }}" as="m" hint-placeholder-count="8">
+          <button onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:0 12px;border-radius:12px;border:1.5px solid {{ m.bd }};background:{{ m.bg }};color:{{ m.fg }};font-family:'Rubik';font-weight:500;font-size:15px;cursor:pointer;text-align:left"><span>{{ m.label }}</span><span style="font-weight:700;color:{{ m.pc }}">{{ m.price }}</span></button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ hasSize }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:18px;font-weight:700;font-size:12px;letter-spacing:.2em;color:rgba(246,235,217,.7)">{{ L.size }}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+          <sc-for list="{{ sizes }}" as="z" hint-placeholder-count="2">
+            <button onClick="{{ z.pick }}" aria-pressed="{{ z.on }}" style="min-height:44px;border-radius:12px;border:1.5px solid {{ z.bd }};background:{{ z.bg }};color:{{ z.fg }};font-family:'Rubik';font-weight:600;font-size:15px;cursor:pointer">{{ z.label }}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <div style="margin-top:18px;font-weight:700;font-size:12px;letter-spacing:.2em;color:rgba(246,235,217,.7)">3 · {{ L.step3 }}</div>
+      <div class="kr-row" style="margin-top:10px">
+        <sc-for list="{{ sides }}" as="sd" hint-placeholder-count="4">
+          <button onClick="{{ sd.pick }}" aria-pressed="{{ sd.on }}" style="flex:none;min-height:42px;padding:0 14px;border-radius:99px;border:1.5px solid {{ sd.bd }};background:{{ sd.bg }};color:{{ sd.fg }};font-family:'Rubik';font-weight:500;font-size:14px;cursor:pointer;white-space:nowrap">{{ sd.label }}</button>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px dashed rgba(247,183,51,.35)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button onClick="{{ minus }}" aria-label="{{ L.less }}" style="width:40px;height:40px;border-radius:50%;border:1.5px solid #F7B733;background:transparent;color:#F7B733;font-size:20px;cursor:pointer">−</button>
+          <span style="font-weight:800;font-size:22px;min-width:22px;text-align:center">{{ qty }}</span>
+          <button onClick="{{ plus }}" aria-label="{{ L.more }}" style="width:40px;height:40px;border-radius:50%;border:1.5px solid #F7B733;background:transparent;color:#F7B733;font-size:20px;cursor:pointer">+</button>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:12px;letter-spacing:.14em;color:rgba(246,235,217,.6)">TOTAL</div>
+          <div style="font-weight:800;font-size:30px;color:#F7B733;animation:bump .35s ease">{{ total }}</div>
+        </div>
+      </div>
+      <div style="margin-top:6px;font-size:13px;color:rgba(246,235,217,.7)">{{ summary }}</div>
+      <a href="{{ waLink }}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;min-height:54px;border-radius:14px;background:linear-gradient(180deg,#FF9A2E,#D8321F);color:#fff;text-decoration:none;font-weight:700;font-size:17px">{{ L.orderWa }}</a>
+      <div style="margin-top:8px;text-align:center;font-size:12px;color:rgba(246,235,217,.55)">{{ L.orderNote }}</div>
+    </div>
+  </section>
+
+  <!-- Couscous du vendredi -->
+  <section data-screen-label="Couscous" style="padding:0 18px 34px">
+    <div class="rv" style="position:relative;overflow:hidden;padding:22px 18px;border-radius:18px;background:linear-gradient(135deg,#7A1616 0%,#3A0E12 100%);border:1px solid rgba(247,183,51,.35)">
+      <span aria-hidden="true" style="position:absolute;right:14px;top:10px;color:#F7B733;font-size:16px;animation:twinkle 2.4s ease-in-out infinite">✦</span>
+      <div style="font-weight:700;font-size:12px;letter-spacing:.24em;color:#F7B733">{{ L.friKicker }}</div>
+      <div style="margin-top:6px;font-family:'Lobster';font-size:36px;line-height:1.05" class="kr-grad">Couscous Royal</div>
+      <p style="margin:8px 0 0;font-size:15px;line-height:1.45;color:rgba(246,235,217,.85)">{{ L.friP }}</p>
+      <a href="tel:+590690661111" style="display:inline-flex;align-items:center;justify-content:center;margin-top:14px;min-height:46px;padding:0 18px;border-radius:99px;border:1.5px solid #F7B733;color:#F7B733;text-decoration:none;font-weight:700;font-size:15px">{{ L.friCta }}</a>
+    </div>
+  </section>
+
+  <!-- Carte -->
+  <section id="carte" data-screen-label="Carte" style="padding:6px 18px 34px">
+    <div class="rv">
+      <div style="font-weight:700;font-size:12px;letter-spacing:.26em;color:#F7B733">{{ L.menuKicker }}</div>
+      <h2 style="margin:6px 0 0;font-weight:800;font-size:30px;line-height:1.05">{{ L.menuH }}</h2>
+    </div>
+    <div class="kr-row rv" style="margin-top:14px">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+        <button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-family:'Rubik';font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap">{{ c.label }}</button>
+      </sc-for>
+    </div>
+    <div class="rv" style="margin-top:14px;padding:6px 16px;border-radius:18px;background:#20264A;border:1px solid rgba(247,183,51,.2)">
+      <sc-if value="{{ catHasSize }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;justify-content:flex-end;padding:10px 0 0;font-size:12px;letter-spacing:.12em;color:rgba(246,235,217,.6)">{{ L.smallBig }}</div>
+      </sc-if>
+      <sc-for list="{{ catItems }}" as="it" hint-placeholder-count="6">
+        <div style="display:flex;align-items:baseline;gap:10px;padding:13px 0;border-bottom:1px dashed rgba(246,235,217,.16)">
+          <span style="font-weight:600;font-size:16px">{{ it.name }}</span>
+          <span style="flex:1;border-bottom:1px dotted rgba(246,235,217,.25);transform:translateY(-4px)"></span>
+          <span style="font-weight:800;font-size:16px;color:#F7B733;white-space:nowrap">{{ it.price }}</span>
+        </div>
+      </sc-for>
+      <div style="padding:12px 0 10px;font-size:12px;color:rgba(246,235,217,.55)">{{ L.prices }}</div>
+    </div>
+  </section>
+
+  <!-- Pâtisseries -->
+  <section data-screen-label="Pâtisseries" style="padding:0 18px 34px">
+    <figure class="rv" style="position:relative;margin:0;border-radius:18px;overflow:hidden">
+      <img src="/preview/chez-karim/pastry.jpg" alt="Plateau de pâtisseries orientales au miel" style="width:100%;height:250px;object-fit:cover;display:block">
+      <figcaption style="position:absolute;inset:auto 0 0 0;padding:44px 16px 14px;background:linear-gradient(180deg,rgba(22,26,49,0),rgba(22,26,49,.95))">
+        <div style="font-family:'Lobster';font-size:30px;line-height:1.05" class="kr-grad">{{ L.pastryH }}</div>
+        <div style="margin-top:4px;font-size:14px;color:rgba(246,235,217,.85)">{{ L.pastryP }}</div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Infos -->
+  <section id="infos" data-screen-label="Infos" style="padding:0 18px 30px">
+    <figure class="rv" style="position:relative;margin:0;border-radius:18px;overflow:hidden">
+      <img src="/preview/chez-karim/front.jpg" alt="La devanture de Chez Karim, enseigne allumée le soir" style="width:100%;height:300px;object-fit:cover;object-position:50% 40%;display:block">
+      <figcaption style="position:absolute;left:12px;top:12px;padding:6px 10px;border-radius:99px;background:rgba(22,26,49,.78);font-size:13px;font-weight:600">{{ L.frontCap }}</figcaption>
+    </figure>
+    <div class="rv" style="margin-top:14px;padding:4px 16px;border-radius:18px;background:#20264A">
+      <div style="padding:14px 0;border-bottom:1px solid rgba(246,235,217,.12)"><div style="font-size:12px;font-weight:700;letter-spacing:.2em;color:#F7B733">{{ L.where }}</div><div style="margin-top:4px;font-weight:600;font-size:17px">8 rue Franklin Laurence</div><div style="font-size:14px;color:rgba(246,235,217,.7)">Grand-Case, Saint-Martin</div><a href="https://www.google.com/maps/search/?api=1&query=Chez+Karim+Grand-Case+Saint-Martin" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:14px;font-weight:600">{{ L.route }} →</a></div>
+      <div style="padding:14px 0;border-bottom:1px solid rgba(246,235,217,.12)"><div style="font-size:12px;font-weight:700;letter-spacing:.2em;color:#F7B733">{{ L.when }}</div><div style="margin-top:4px;font-weight:600;font-size:16px">{{ L.whenA }}</div><div style="font-size:14px;color:rgba(246,235,217,.7)">{{ L.whenB }}</div><div style="font-size:14px;color:rgba(246,235,217,.7)">{{ L.whenC }}</div></div>
+      <div style="padding:14px 0"><div style="font-size:12px;font-weight:700;letter-spacing:.2em;color:#F7B733">{{ L.contact }}</div><a href="tel:+590690661111" style="display:block;margin-top:4px;font-weight:600;font-size:17px;color:#F6EBD9;text-decoration:none">0690 66 11 11</a><a href="tel:+590690888801" style="display:block;font-weight:600;font-size:17px;color:#F6EBD9;text-decoration:none">0690 88 88 01</a><div style="margin-top:4px;font-size:14px;color:rgba(246,235,217,.7)">{{ L.services }}</div></div>
+    </div>
+    <div style="text-align:center;margin-top:26px">
+      <div class="kr-grad" style="font-family:'Lobster';font-size:34px">Chez Karim</div>
+      <div style="margin-top:4px;font-size:12px;letter-spacing:.2em;color:rgba(246,235,217,.55)">{{ L.footer }}</div>
+    </div>
+  </section>
+
+  <!-- Barre du bas -->
+  <div style="position:sticky;bottom:0;z-index:40;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(22,26,49,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(247,183,51,.22)">
+    <a href="#composer" style="flex:2;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:linear-gradient(180deg,#FF9A2E,#D8321F);color:#fff;text-decoration:none;font-weight:700;font-size:16px;animation:glowPulse 2.4s ease-in-out infinite">{{ L.orderBar }}</a>
+    <a href="tel:+590690661111" aria-label="{{ L.callAria }}" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1.5px solid rgba(247,183,51,.6);color:#F7B733;text-decoration:none;font-weight:700;font-size:15px">{{ L.call }}</a>
+  </div>
+</div>
+</template>
+<script>
+const React = { createRef: () => ({ current: null }) };
+class DCLogic { constructor(){ this.state = {}; this.props = window.__DC_PROPS || {}; } setState(n){ if (typeof n === 'function') n = n(this.state, this.props); if (n) Object.assign(this.state, n); scheduleRender(); } }
+let comp, binds = [], pending = false, vals = {}, mounted = false;
+function scheduleRender(){ if (pending) return; pending = true; Promise.resolve().then(() => { pending = false; render(); }); }
+const H = /\{\{\s*([^}]+?)\s*\}\}/g, SOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+function look(ctx, path){ path = path.trim(); if (path === 'false') return false; if (path === 'true') return true; if (path === 'null') return null; if (/^-?\d+(\.\d+)?$/.test(path)) return +path; const parts = path.split('.'); let v = ctx[parts[0]]; for (let i = 1; i < parts.length; i++) v = v == null ? v : v[parts[i]]; return v; }
+const fill = (t, ctx) => t.replace(H, (_, e) => { const x = look(ctx, e); return x == null || x === false ? '' : x; });
+function compile(node, ctxFn){
+  if (node.nodeType === 3) { const t = node.nodeValue; H.lastIndex = 0; if (H.test(t)) binds.push(() => { const v = fill(t, ctxFn()); if (node.nodeValue !== v) node.nodeValue = v; }); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.tagName.toLowerCase();
+  if (tag === 'template') return;
+  if (tag === 'sc-for') {
+    const listE = node.getAttribute('list').replace(/[{}\s]/g, ''), as = node.getAttribute('as') || 'item', idx = node.getAttribute('index');
+    const tpl = Array.from(node.childNodes).map(n => n.cloneNode(true));
+    const anchor = document.createComment('for'); node.replaceWith(anchor);
+    const made = [];
+    binds.push(() => {
+      const list = look(ctxFn(), listE) || [];
+      while (made.length < list.length) {
+        const i = made.length, nodes = tpl.map(n => n.cloneNode(true));
+        const local = () => { const c = ctxFn(); const o = Object.assign(Object.create(null), c); o[as] = (look(c, listE) || [])[i]; if (idx) o[idx] = i; return o; };
+        let ref = made.length ? made[made.length - 1].nodes[made[made.length - 1].nodes.length - 1] : anchor;
+        nodes.forEach(n => { ref.after(n); ref = n; });
+        const start = binds.length; nodes.forEach(n => compile(n, local)); const mine = binds.splice(start);
+        made.push({ nodes, mine });
+      }
+      while (made.length > list.length) made.pop().nodes.forEach(n => n.remove());
+      made.forEach(m => m.mine.forEach(f => f()));
+    });
+    return;
+  }
+  if (tag === 'sc-if') {
+    const e = node.getAttribute('value').replace(/[{}\s]/g, '');
+    const kids = Array.from(node.childNodes); const anchor = document.createComment('if'); node.replaceWith(anchor);
+    const start = binds.length; kids.forEach(k => compile(k, ctxFn)); const mine = binds.splice(start); let on = false;
+    binds.push(() => { const v = !!look(ctxFn(), e); if (v && !on) { let r = anchor; kids.forEach(k => { r.after(k); r = k; }); } if (!v && on) kids.forEach(k => k.remove()); on = v; if (v) mine.forEach(f => f()); });
+    return;
+  }
+  for (const a of Array.from(node.attributes)) {
+    const name = a.name === 'data-dcsrc' ? 'src' : a.name, val = a.value;
+    if (name.startsWith('hint-')) { node.removeAttribute(name); continue; }
+    if (!val.includes('{{')) continue;
+    node.removeAttribute(a.name);
+    if (name === 'ref') { const r = comp[val.replace(/[{}\s]/g, '')]; if (r && typeof r === 'object') r.current = node; continue; }
+    if (/^on/i.test(name)) { let ev = name.slice(2).toLowerCase(); if (ev === 'change' && /^(input|textarea)$/.test(tag)) ev = 'input'; const e = val.replace(/[{}\s]/g, ''); node.addEventListener(ev, x => { const f = look(ctxFn(), e); if (typeof f === 'function') f(x); }); continue; }
+    const sole = val.match(SOLE);
+    binds.push(() => {
+      const ctx = ctxFn();
+      if (name === 'value' && /^(input|textarea|select)$/.test(tag)) { const v = sole ? look(ctx, sole[1]) : fill(val, ctx); const s = v == null ? '' : String(v); if (node.value !== s) node.value = s; return; }
+      if (sole && !name.startsWith('aria-') && !name.startsWith('data-')) { const v = look(ctx, sole[1]); if (v === false || v == null) { node.removeAttribute(name); return; } if (v === true) { node.setAttribute(name, ''); return; } node.setAttribute(name, String(v)); return; }
+      const v = sole ? String(look(ctx, sole[1])) : fill(val, ctx); if (node.getAttribute(name) !== v) node.setAttribute(name, v);
+    });
+  }
+  Array.from(node.childNodes).forEach(c => compile(c, ctxFn));
+}
+function render(){ vals = comp.renderVals(); binds.forEach(f => f()); if (mounted && comp.componentDidUpdate) comp.componentDidUpdate(); }
+window.addEventListener('DOMContentLoaded', () => {
+  comp = new Component(); const root = document.getElementById('app'), tpl = document.getElementById('tpl');
+  const frag = document.createElement('div'); frag.appendChild(tpl.content.cloneNode(true));
+  vals = comp.renderVals(); compile(frag, () => vals); binds.forEach(f => f());
+  while (frag.firstChild) root.appendChild(frag.firstChild);
+  mounted = true; comp.componentDidMount && comp.componentDidMount();
+});
+
+
+class Component extends DCLogic {
+  state = { lang: 'fr', fmt: 'wrap', fill: 'chicken', size: 'small', side: 'none', qty: 1, cat: 'wrap' };
+  componentDidMount() {
+    try { const nl = (navigator.language || 'fr').toLowerCase(); if (!nl.startsWith('fr')) this.setState({ lang: 'en' }); } catch (e) {}
+    this.io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); this.io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }) : null;
+    this.watch = () => document.querySelectorAll('.rv:not(.in)').forEach(el => this.io ? this.io.observe(el) : el.classList.add('in'));
+    setTimeout(this.watch, 50);
+  }
+  componentDidUpdate() { if (this.watch) setTimeout(this.watch, 30); }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); }
+  renderVals() {
+    const en = this.state.lang === 'en';
+    try { document.documentElement.lang = en ? 'en' : 'fr'; } catch (e) {}
+    const L = en ? {
+      kicker: 'GRAND CASE · SAINT-MARTIN', enter: 'STEP INSIDE', h1a: 'The', h1b: 'of Grand Case.',
+      heroP: 'Oriental & Mediterranean food: shawarma, kebabs, cheese naan, mezze, couscous and homemade pastries.',
+      reviews: 'reviews', buildKicker: 'BUILD YOUR ORDER', buildH: 'Your shawarma, your way', from: 'FROM',
+      step1: 'FORMAT', step2: 'FILLING', step3: 'SIDE', size: 'SIZE', less: 'One less', more: 'One more',
+      orderWa: 'Order on WhatsApp', orderNote: 'Your order is sent ready-made — pick up on site.',
+      friKicker: 'EVERY FRIDAY NIGHT', friP: 'The real deal, to order in advance. Call to save your portion.', friCta: 'Book my couscous',
+      menuKicker: 'THE MENU', menuH: 'Everything, with prices', smallBig: 'SMALL / BIG', prices: 'Prices in euros.',
+      pastryH: 'Oriental pastries', pastryP: 'Honey, almonds, pistachios — to finish on a sweet note.',
+      frontCap: 'Lit up every evening', where: 'WHERE', route: 'Directions', when: 'OPENING HOURS',
+      whenA: 'Tue – Fri · 11am–2pm & 5pm–11pm', whenB: 'Sat – Sun · 5pm–11pm', whenC: 'Closed on Mondays',
+      contact: 'ORDERS & BOOKINGS', services: 'Terrace seating · Takeaway', footer: 'ORIENTAL & MEDITERRANEAN CUISINE',
+      orderBar: 'Order', call: 'Call', callAria: 'Call Chez Karim', smallL: 'Small', bigL: 'Big', noSide: 'No side',
+      fmt: { wrap: 'Shawarma / Wrap', naan: 'Cheese Naan', mok: 'Mok', kopp: 'Koppsalon', tacos: 'Tacos', ques: 'Quesadilla' },
+      fil: { lamb: 'Lamb', chicken: 'Chicken', mix: 'Mix', falafel: 'Falafel', kefta: 'Kefta', merguez: 'Merguez', shrimp: 'Shrimp', fish: 'Mahi-mahi', jumbo: 'Jumbo' },
+      side: { sfries: 'Small fries', bfries: 'Big fries', rice: 'Rice' },
+      cat: { wrap: 'Shawarmas', naan: 'Cheese Naan', mok: 'Mok', kopp: 'Koppsalon', tacos: 'Tacos', ques: 'Quesadillas', kebab: 'Kebabs', salads: 'Salads', soups: 'Soups', sides: 'Sides & extras', drinks: 'Drinks' },
+      hello: 'Hello Chez Karim! I would like:', totalW: 'Total'
+    } : {
+      kicker: 'GRAND CASE · SAINT-MARTIN', enter: 'POUSSEZ LA PORTE', h1a: 'Le', h1b: 'de Grand Case.',
+      heroP: 'Cuisine orientale & méditerranéenne : shawarmas, brochettes, cheese naan, mezzés, couscous et pâtisseries maison.',
+      reviews: 'avis', buildKicker: 'COMPOSEZ', buildH: 'Votre shawarma, à votre façon', from: 'DÈS',
+      step1: 'LE FORMAT', step2: 'LA GARNITURE', step3: 'L’ACCOMPAGNEMENT', size: 'LA TAILLE', less: 'Un de moins', more: 'Un de plus',
+      orderWa: 'Commander sur WhatsApp', orderNote: 'Votre commande part toute prête — à récupérer sur place.',
+      friKicker: 'CHAQUE VENDREDI SOIR', friP: 'Le vrai, sur commande. Appelez pour réserver votre part.', friCta: 'Réserver mon couscous',
+      menuKicker: 'LA CARTE', menuH: 'Tout, avec les prix', smallBig: 'PETIT / GRAND', prices: 'Prix en euros.',
+      pastryH: 'Pâtisseries orientales', pastryP: 'Miel, amandes, pistaches — pour finir sur une note sucrée.',
+      frontCap: 'Allumé tous les soirs', where: 'OÙ', route: 'Itinéraire', when: 'HORAIRES',
+      whenA: 'Mar – Ven · 11h–14h & 17h–23h', whenB: 'Sam – Dim · 17h–23h', whenC: 'Fermé le lundi',
+      contact: 'COMMANDES & RÉSERVATIONS', services: 'Terrasse · À emporter', footer: 'CUISINE ORIENTALE & MÉDITERRANÉENNE',
+      orderBar: 'Commander', call: 'Appeler', callAria: 'Appeler Chez Karim', smallL: 'Petit', bigL: 'Grand', noSide: 'Sans',
+      fmt: { wrap: 'Shawarma / Wrap', naan: 'Cheese Naan', mok: 'Mok', kopp: 'Koppsalon', tacos: 'Tacos', ques: 'Quesadilla' },
+      fil: { lamb: 'Agneau', chicken: 'Poulet', mix: 'Mix', falafel: 'Falafel', kefta: 'Kefta', merguez: 'Merguez', shrimp: 'Crevettes', fish: 'Mahi-mahi', jumbo: 'Jumbo' },
+      side: { sfries: 'Petite frite', bfries: 'Grande frite', rice: 'Riz' },
+      cat: { wrap: 'Shawarmas', naan: 'Cheese Naan', mok: 'Mok', kopp: 'Koppsalon', tacos: 'Tacos', ques: 'Quesadillas', kebab: 'Brochettes', salads: 'Salades', soups: 'Soupes', sides: 'Accomp. & extras', drinks: 'Boissons' },
+      hello: 'Bonjour Chez Karim ! Je voudrais :', totalW: 'Total'
+    };
+    const eur = (n) => (Math.round(n * 100) / 100).toString().replace('.', ',') + ' €';
+
+    // Prix relevés sur le tableau du restaurant
+    const P = {
+      wrap: { lamb: 8, chicken: 8, mix: 8, falafel: 8, kefta: 10, shrimp: 10, fish: 10, jumbo: 10 },
+      naan: { lamb: 10, chicken: 10, mix: 10, falafel: 10, kefta: 12, shrimp: 12, fish: 12, jumbo: 12 },
+      mok: { lamb: [9, 13], chicken: [9, 13], mix: [9, 13], kefta: [11, 15], shrimp: [11, 15], fish: [11, 15], jumbo: [11, 15] },
+      kopp: { lamb: 12, chicken: 12, mix: 12, kefta: 13, shrimp: 14, jumbo: 14 },
+      tacos: { lamb: 10, chicken: 10, mix: 10, merguez: 10, kefta: 12, shrimp: 12, jumbo: 12 },
+      ques: { lamb: 10, chicken: 10, mix: 10, shrimp: 12 }
+    };
+    const SIDE = { none: 0, sfries: 3.5, bfries: 6, rice: 5 };
+    const { fmt, size, side, qty } = this.state;
+    const table = P[fmt];
+    const fill = table[this.state.fill] != null ? this.state.fill : 'chicken';
+    const isMok = fmt === 'mok';
+    const unit = (k) => isMok ? table[k][size === 'big' ? 1 : 0] : table[k];
+    const on = (b) => ({ bg: b ? '#F7B733' : 'transparent', fg: b ? '#1B1530' : '#F6EBD9', bd: b ? '#F7B733' : 'rgba(246,235,217,.28)' });
+
+    const formats = Object.keys(P).map(k => ({ label: L.fmt[k], on: fmt === k, ...on(fmt === k), pick: () => this.setState(s => ({ fmt: k, fill: P[k][s.fill] != null ? s.fill : 'chicken' })) }));
+    const fillings = Object.keys(table).map(k => {
+      const sel = fill === k;
+      return { label: L.fil[k], price: eur(unit(k)), on: sel, ...on(sel), pc: sel ? '#1B1530' : '#F7B733', pick: () => this.setState({ fill: k }) };
+    });
+    const sizes = [['small', L.smallL], ['big', L.bigL]].map(([k, l]) => ({ label: l, on: size === k, ...on(size === k), pick: () => this.setState({ size: k }) }));
+    const sides = [['none', L.noSide], ['sfries', L.side.sfries + ' +3,5 €'], ['bfries', L.side.bfries + ' +6 €'], ['rice', L.side.rice + ' +5 €']].map(([k, l]) => ({ label: l, on: side === k, ...on(side === k), pick: () => this.setState({ side: k }) }));
+
+    const lineTotal = (unit(fill) + SIDE[side]) * qty;
+    const itemTxt = `${qty} × ${L.fmt[fmt]} ${L.fil[fill]}${isMok ? ' (' + (size === 'big' ? L.bigL : L.smallL) + ')' : ''}${side !== 'none' ? ' + ' + L.side[side] : ''}`;
+    const msg = `${L.hello}\n${itemTxt}\n${L.totalW} : ${eur(lineTotal)}`;
+
+    const catKeys = ['wrap', 'naan', 'mok', 'kopp', 'tacos', 'ques', 'kebab', 'salads', 'soups', 'sides', 'drinks'];
+    const cat = this.state.cat;
+    const cats = catKeys.map(k => ({ label: L.cat[k], on: cat === k, ...on(cat === k), pick: () => this.setState({ cat: k }) }));
+    const list = (obj) => Object.keys(obj).map(k => ({ name: L.fil[k], price: Array.isArray(obj[k]) ? obj[k].join(' / ') + ' €' : eur(obj[k]) }));
+    const extra = {
+      kebab: en ? [['Chicken', 5], ['Kefta', 7], ['Lamb', 8], ['Shrimp', 8]] : [['Poulet', 5], ['Kefta', 7], ['Agneau', 8], ['Crevettes', 8]],
+      salads: en ? [['Hummus', 8], ['Tabbouleh', 8], ['Eggplant', 8], ['Méchouia', 8]] : [['Hommos', 8], ['Taboulé', 8], ['Aubergines', 8], ['Méchouia', 8]],
+      soups: en ? [['Lamb chorba', 8], ['Harira, lentils & chicken', 8]] : [['Chorba à l’agneau', 8], ['Harira lentilles poulet', 8]],
+      sides: en ? [['Small fries', 3.5], ['Big fries', 6], ['Rice', 5], ['Extra sauce', 0.5], ['Pita', 1], ['Cheese', 2], ['Cheese naan', 3]] : [['Petite frite', 3.5], ['Grande frite', 6], ['Riz', 5], ['Sauce', 0.5], ['Pita', 1], ['Cheese', 2], ['Cheese naan', 3]],
+      drinks: en ? [['Sodas', 2], ['Juices, iced tea', 2], ['Beers', 2.5], ['Corona, Desperados', 3], ['Small water', 1.5], ['Big water', 3], ['Espresso', 2], ['Glass of wine', 4]] : [['Sodas', 2], ['Jus, ice tea', 2], ['Bières', 2.5], ['Corona, Desperados', 3], ['Petite eau', 1.5], ['Grande eau', 3], ['Expresso', 2], ['Verre de vin', 4]]
+    };
+    const catItems = P[cat] ? list(P[cat]) : extra[cat].map(([n, p]) => ({ name: n, price: eur(p) }));
+
+    const stars = [['8%', '14%', '14px', '2.2s', '0s'], ['88%', '10%', '12px', '2.8s', '.6s'], ['18%', '44%', '10px', '2.5s', '1.1s'], ['82%', '38%', '16px', '3s', '.3s'], ['6%', '66%', '12px', '2.6s', '.9s'], ['92%', '62%', '10px', '2.3s', '1.4s']].map(([x, y, s, d, delay]) => ({ x, y, s, d, delay }));
+    const langs = [['fr', 'FR', 'Français'], ['en', 'EN', 'English']].map(([k, l, a]) => ({ label: l, aria: a, on: this.state.lang === k, bg: this.state.lang === k ? '#F7B733' : 'transparent', fg: this.state.lang === k ? '#1B1530' : '#F7B733', pick: () => this.setState({ lang: k }) }));
+
+    return {
+      L, langs, stars, formats, fillings, sizes, sides, hasSize: isMok, qty,
+      minus: () => this.setState(s => ({ qty: Math.max(1, s.qty - 1) })),
+      plus: () => this.setState(s => ({ qty: Math.min(20, s.qty + 1) })),
+      total: eur(lineTotal), summary: itemTxt,
+      waLink: 'https://wa.me/590690661111?text=' + encodeURIComponent(msg),
+      cats, catItems, catHasSize: cat === 'mok'
+    };
+  }
+}
+
+</script>
+</body>
+</html>
