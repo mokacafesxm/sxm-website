@@ -53,20 +53,20 @@ a{color:#B45A3C}a:hover{color:#8E4229}
 
   <!-- HERO : scène collée au scroll -->
   <div id="top" ref="{{ heroRef }}" style="position:relative;height:400vh">
-    <section data-screen-label="Hero" style="position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px">
+    <section data-screen-label="Hero" style="position:sticky;top:0;height:100vh;overflow:hidden;perspective:1100px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px">
       <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(180,90,60,{{ glow }}) 0%,rgba(180,90,60,0) 70%);pointer-events:none"></div>
-      <div style="position:relative;z-index:2;opacity:{{ h1op }};transform:translateY({{ h1y }}) scale({{ h1s }})">
+      <div style="position:relative;z-index:2;opacity:{{ h1op }};transform:translateY({{ h1y }}) rotateX({{ h1rx }});backface-visibility:hidden">
         <div style="font-size:14px;font-weight:600;letter-spacing:.28em;color:#B45A3C">SAINT-MARTIN · FWI</div>
         <h1 style="margin:14px 0 0;font-family:'Montserrat';font-weight:900;font-size:clamp(44px,8.4vw,120px);line-height:.95;letter-spacing:-.035em">Votre commerce<br>mérite <span style="color:#B45A3C">son site.</span></h1>
       </div>
-      <div style="position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%) translateY({{ prY }}) scale({{ prS }});opacity:{{ prOp }};pointer-events:none">
+      <div style="position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%) translateY({{ prY }}) rotateX({{ prRX }});opacity:{{ prOp }};backface-visibility:hidden;pointer-events:none">
         <div style="font-family:'Montserrat';font-weight:900;font-size:clamp(84px,18vw,240px);line-height:.85;letter-spacing:-.05em"><span style="color:#B45A3C">450</span> €</div>
         <div style="margin-top:14px;font-size:clamp(15px,1.6vw,19px);color:rgba(46,36,27,.65)">Design, textes, mise en ligne. Tout compris.</div>
       </div>
-      <div style="position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%);opacity:{{ h2op }};pointer-events:none">
+      <div style="position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%) translateY({{ h2y }}) rotateX({{ h2rx }});opacity:{{ h2op }};backface-visibility:hidden;pointer-events:none">
         <div style="font-family:'Montserrat';font-weight:900;font-size:clamp(52px,11vw,170px);line-height:.9;letter-spacing:-.04em">En <span style="color:#B45A3C">48</span> heures.</div>
       </div>
-      <div style="position:absolute;z-index:3;left:50%;top:52%;width:calc(min(600px,72vh) * .4833);height:min(600px,72vh);transform:translate(-50%,-50%) translateY({{ phY }}) scale({{ phS }}) rotate({{ phR }});opacity:{{ phOp }};border-radius:48px;background:#1B1510;padding:12px;box-shadow:0 40px 120px rgba(46,36,27,.35),inset 0 0 0 2px #3a2f25">
+      <div style="position:absolute;z-index:3;left:50%;top:52%;width:calc(min(600px,72vh) * .4833);height:min(600px,72vh);transform:translate(-50%,-50%) translateY({{ phY }}) rotateX({{ phRX }}) scale({{ phS }});opacity:{{ phOp }};backface-visibility:hidden;border-radius:48px;background:#1B1510;padding:12px;box-shadow:0 40px 120px rgba(46,36,27,.35),inset 0 0 0 2px #3a2f25">
         <div style="position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#000">
           <sc-for list="{{ screens }}" as="sc" hint-placeholder-count="3">
             <div style="position:absolute;inset:0;background:{{ sc.bg }};color:{{ sc.fg }};opacity:{{ sc.op }};transition:opacity .5s;display:flex;flex-direction:column;padding:44px 18px 18px;gap:10px;text-align:left">
@@ -271,8 +271,11 @@ class Component extends DCLogic {
     const ease = (x) => 1 - Math.pow(1 - x, 3);
 
     // Hero : titre → téléphone qui monte → « 450 € » → téléphone → « En 48 heures »
-    const out1 = seg(p1, 0.03, 0.12), prIn = ease(seg(p1, 0.1, 0.18)), prOut = seg(p1, 0.26, 0.33), rise = ease(seg(p1, 0.3, 0.5)), h2in = seg(p1, 0.76, 0.84), h2out = seg(p1, 0.93, 0.99);
-    const scr = p1 < 0.56 ? 0 : p1 < 0.67 ? 1 : 2;
+    // roue : l'écran qui sort bascule vers l'arrière en montant, le suivant arrive de dessous en même temps
+    const io = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const t1 = io(seg(p1, 0.04, 0.16)), t2 = io(seg(p1, 0.27, 0.39)), t3 = io(seg(p1, 0.76, 0.88)), t4 = io(seg(p1, 0.94, 1));
+    const wy = (tin, tout) => ((1 - tin) * 24 - tout * 24).toFixed(2) + 'vh', wr = (tin, tout) => (-(1 - tin) * 80 + tout * 80).toFixed(1) + 'deg';
+    const scr = p1 < 0.52 ? 0 : p1 < 0.64 ? 1 : 2;
     const S = [
       { brand: 'LE BAR', bg: '#05070C', fg: '#F2EFE8', ac: '#82CEE8', hero: 'radial-gradient(ellipse at 50% 30%,#16294A,#05070C)', title: 'Eat, drink, party.', sub: 'Mar–Dim · 18h–2h', i1: 'Tartine', i2: 'Burger', i3: 'Cocktail', p1: '14', p2: '18', p3: '12', line: 'rgba(242,239,232,.2)', cta: 'Réserver', btnFg: '#05070C' },
       { brand: 'PIZZERIA', bg: '#0B0B0B', fg: '#F5EFE6', ac: '#D7262E', hero: 'linear-gradient(45deg,#D7262E 25%,#F5EFE6 25% 50%,#D7262E 50% 75%,#F5EFE6 75%) 0 0/24px 24px', title: 'Don’t touch my pizza.', sub: '7j/7 · 16h–22h30', i1: 'Margherita', i2: 'Burrata', i3: 'Calzone', p1: '16', p2: '28', p3: '23', line: 'rgba(245,239,230,.2)', cta: 'Commander', btnFg: '#fff' },
@@ -315,9 +318,10 @@ class Component extends DCLogic {
 
     return {
       heroRef: this.heroRef, textRef: this.textRef, procRef: this.procRef, priceRef: this.priceRef,
-      h1op: (1 - out1).toFixed(3), h1y: (-60 * out1) + 'px', h1s: (1 - 0.08 * out1).toFixed(3),
-      phY: ((1 - rise) * 110 + h2in * -12 - h2out * 30) + 'vh', phS: (0.8 + 0.2 * rise - 0.12 * h2in).toFixed(3), phR: ((1 - rise) * 8) + 'deg', phOp: (cl(rise * 3) * (1 - h2in)).toFixed(3),
-      h2op: (h2in * (1 - h2out)).toFixed(3), prOp: (prIn * (1 - prOut)).toFixed(3), prY: ((1 - prIn) * 40 - prOut * 60) + 'px', prS: (0.94 + 0.06 * prIn - 0.06 * prOut).toFixed(3), glow: (0.12 + 0.18 * rise).toFixed(3), hintOp: (1 - seg(p1, 0, 0.06)).toFixed(3),
+      h1op: (1 - t1).toFixed(3), h1y: wy(1, t1), h1rx: wr(1, t1),
+      prOp: (t1 * (1 - t2)).toFixed(3), prY: wy(t1, t2), prRX: wr(t1, t2),
+      phY: ((1 - t2) * 50 - t3 * 36).toFixed(2) + 'vh', phRX: (-(1 - t2) * 60 + t3 * 60).toFixed(1) + 'deg', phS: (0.9 + 0.1 * t2 - 0.1 * t3).toFixed(3), phOp: (t2 * (1 - t3)).toFixed(3),
+      h2op: (t3 * (1 - t4)).toFixed(3), h2y: wy(t3, t4), h2rx: wr(t3, t4), glow: (0.12 + 0.18 * t2 * (1 - t3)).toFixed(3), hintOp: (1 - seg(p1, 0, 0.06)).toFixed(3),
       screens, words, steps,
       procX: `calc(${(-px * 3).toFixed(4)} * (min(78vw, 440px) + 20px))`, procBar: (px * 100).toFixed(1) + '%',
       examples, included, faq,
