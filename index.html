@@ -16,7 +16,7 @@
 <style>
 body{margin:0;background:#F4EEE4;color:#2E241B;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overscroll-behavior:none}body{overscroll-behavior:none}
 a{color:#B45A3C}a:hover{color:#8E4229}
 .rv{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -52,7 +52,7 @@ a{color:#B45A3C}a:hover{color:#8E4229}
   </header>
 
   <!-- HERO : scène collée au scroll -->
-  <div id="top" ref="{{ heroRef }}" style="position:relative;height:400vh">
+  <div id="top" ref="{{ heroRef }}" style="position:relative;height:100vh;height:100svh">
     <section data-screen-label="Hero" style="position:sticky;top:0;height:100vh;overflow:hidden;perspective:1100px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px">
       <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(180,90,60,{{ glow }}) 0%,rgba(180,90,60,0) 70%);pointer-events:none"></div>
       <div style="position:relative;z-index:2;opacity:{{ h1op }};transform:translateY({{ h1y }}) rotateX({{ h1rx }});backface-visibility:hidden">
@@ -251,19 +251,78 @@ class Component extends DCLogic {
         this.raf = null;
         const pr = this.priceRef.current; let pp = this.state.pp;
         if (pr) { const r = pr.getBoundingClientRect(); pp = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (window.innerHeight * 0.6))); }
-        const n = { p1: prog(this.heroRef), p2: prog(this.textRef), p3: prog(this.procRef), pp };
+        const n = { p2: prog(this.textRef), p3: prog(this.procRef), pp };
         if (Object.keys(n).some(k => Math.abs(n[k] - this.state[k]) > 0.001)) this.setState(n);
       });
     };
     window.addEventListener('scroll', this.onScroll, { passive: true });
     window.addEventListener('resize', this.onScroll);
     this.onScroll();
+
+    // Accueil bloqué : un geste = une étape, peu importe la force du scroll
+    const STOPS = [0, 0.2, 0.45, 0.58, 0.7, 0.88];
+    this.step = 0; this.busy = false; this.lastWheel = 0;
+    const atTop = () => window.scrollY <= 2;
+    const tween = (to) => {
+      const from = this.state.p1, t0 = performance.now(), D = 900;
+      this.busy = true;
+      const io = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      const tick = (now) => {
+        const k = Math.min(1, (now - t0) / D);
+        this.setState({ p1: from + (to - from) * io(k) });
+        if (k < 1) requestAnimationFrame(tick); else setTimeout(() => { this.busy = false; }, 120);
+      };
+      requestAnimationFrame(tick);
+    };
+    const go = (dir) => {
+      if (this.busy) return true;
+      const n = this.step + dir;
+      if (n < 0) return true;
+      if (n >= STOPS.length) {  // dernière étape : on libère la page et on descend à la suite
+        const h = this.heroRef.current ? this.heroRef.current.offsetHeight : window.innerHeight;
+        this.busy = true; window.scrollTo({ top: h, behavior: 'smooth' });
+        setTimeout(() => { this.busy = false; }, 700);
+        return true;
+      }
+      this.step = n; tween(STOPS[n]); return true;
+    };
+    this.onWheel = (e) => {
+      const dir = e.deltaY > 0 ? 1 : -1;
+      if (!atTop()) return;
+      if (dir < 0 && this.step === 0) return;
+      e.preventDefault();
+      const now = performance.now(), gap = now - this.lastWheel; this.lastWheel = now;
+      if (this.busy || gap < 180 || Math.abs(e.deltaY) < 4) return;  // l'inertie du trackpad ne déclenche rien
+      go(dir);
+    };
+    this.ty = null; this.fired = false;
+    this.onTouchStart = (e) => { this.ty = e.touches[0].clientY; this.fired = false; };
+    this.onTouchMove = (e) => {
+      if (this.ty == null || !atTop()) return;
+      const dy = this.ty - e.touches[0].clientY, dir = dy > 0 ? 1 : -1;
+      if (dir < 0 && this.step === 0) return;
+      e.preventDefault();
+      if (!this.fired && Math.abs(dy) > 28) { this.fired = true; go(dir); }
+    };
+    this.onTouchEnd = () => { this.ty = null; };
+    this.onKey = (e) => {
+      if (!atTop()) return;
+      const down = ['ArrowDown', 'PageDown', ' '].includes(e.key), up = ['ArrowUp', 'PageUp'].includes(e.key);
+      if (!down && !up) return;
+      if (up && this.step === 0) return;
+      e.preventDefault(); go(down ? 1 : -1);
+    };
+    window.addEventListener('wheel', this.onWheel, { passive: false });
+    window.addEventListener('touchstart', this.onTouchStart, { passive: true });
+    window.addEventListener('touchmove', this.onTouchMove, { passive: false });
+    window.addEventListener('touchend', this.onTouchEnd, { passive: true });
+    window.addEventListener('keydown', this.onKey);
     this.io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); this.io.unobserve(e.target); } }), { threshold: 0.15 }) : null;
     this.watch = () => document.querySelectorAll('.rv:not(.in)').forEach(el => this.io ? this.io.observe(el) : el.classList.add('in'));
     setTimeout(this.watch, 60);
   }
   componentDidUpdate() { if (this.watch) setTimeout(this.watch, 30); }
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); if (this.io) this.io.disconnect(); }
+  componentWillUnmount() { window.removeEventListener('wheel', this.onWheel); window.removeEventListener('touchstart', this.onTouchStart); window.removeEventListener('touchmove', this.onTouchMove); window.removeEventListener('touchend', this.onTouchEnd); window.removeEventListener('keydown', this.onKey); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); if (this.io) this.io.disconnect(); }
   renderVals() {
     const { p1, p2, p3, pp } = this.state;
     const cl = (x) => Math.max(0, Math.min(1, x));
