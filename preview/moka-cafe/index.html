@@ -184,7 +184,7 @@ a{color:inherit}
     <div class="rv" style="padding:22px 20px;border-radius:22px;background:#2A1C13;color:#FBF8F3">
       <div style="font-family:'Poppins';font-weight:900;font-size:44px;line-height:.82;color:#E9C9A4">MÖ<br>KA</div>
       <div style="margin-top:18px;display:grid;gap:14px">
-        <div><div style="font-size:11px;font-weight:700;letter-spacing:.24em;color:#B89B82">{{ L.where }}</div><div style="margin-top:3px;font-size:16px;font-weight:600">48 Boulevard de Grand-Case</div><div style="font-size:14px;color:rgba(251,248,243,.65)">Grand-Case, Saint-Martin</div><a href="https://maps.google.com/?q=MÖKA+Café+48+Boulevard+de+Grand-Case+Saint-Martin" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:14px;font-weight:700;color:#E9C9A4">{{ L.dir }} →</a></div>
+        <div><div style="font-size:11px;font-weight:700;letter-spacing:.24em;color:#B89B82">{{ L.where }}</div><div style="margin-top:3px;font-size:16px;font-weight:600">48 Boulevard de Grand-Case</div><div style="font-size:14px;color:rgba(251,248,243,.65)">Grand-Case, Saint-Martin</div><a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%96KA+Caf%C3%A9%2C+48+Boulevard+de+Grand-Case%2C+Grand-Case%2C+Saint-Martin" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:14px;font-weight:700;color:#E9C9A4">{{ L.dir }} →</a></div>
         <div><div style="font-size:11px;font-weight:700;letter-spacing:.24em;color:#B89B82">{{ L.when }}</div><div style="margin-top:3px;font-size:16px;font-weight:600">{{ L.hours }}</div><div style="font-size:14px;color:rgba(251,248,243,.65)">{{ L.noResa }}</div></div>
         <div><div style="font-size:11px;font-weight:700;letter-spacing:.24em;color:#B89B82">INSTAGRAM</div><a href="https://www.instagram.com/moka.sxm/" target="_blank" rel="noopener" style="display:inline-block;margin-top:3px;font-size:16px;font-weight:600;color:#FBF8F3">@moka.sxm</a></div>
       </div>
@@ -192,9 +192,27 @@ a{color:inherit}
     <div style="margin-top:28px;text-align:center;font-family:'Gochi Hand';font-size:22px;color:#5B3A24">{{ L.bye }}</div>
   </section>
 
+  <!-- Nous trouver -->
+  <section id="trouver" data-screen-label="Nous trouver" style="padding:10px 18px 36px">
+    <div style="max-width:480px;margin:0 auto;border-radius:22px;overflow:hidden;background:#FBF8F3;border:1px solid rgba(42,28,19,.1);color:#2A1C13">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%96KA+Caf%C3%A9%2C+48+Boulevard+de+Grand-Case%2C+Grand-Case%2C+Saint-Martin" target="_blank" rel="noopener" aria-label="{{ find.open }}" style="display:block;position:relative;height:200px;background:#E8E4DA repeating-linear-gradient(0deg,transparent 0 38px,rgba(0,0,0,.06) 38px 40px),repeating-linear-gradient(90deg,transparent 0 38px,rgba(0,0,0,.06) 38px 40px)">
+        <iframe src="https://maps.google.com/maps?q=M%C3%96KA+Caf%C3%A9%2C+48+Boulevard+de+Grand-Case%2C+Grand-Case%2C+Saint-Martin&amp;z=16&amp;output=embed" title="MÖKA Café" loading="lazy" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none"></iframe>
+        <span style="position:absolute;left:12px;top:12px;padding:7px 11px;border-radius:99px;background:#5B3A24;color:#FBF8F3;font-size:12px;font-weight:700;letter-spacing:.14em;box-shadow:0 4px 12px rgba(0,0,0,.2)">📍 {{ find.k }}</span>
+        <span style="position:absolute;right:12px;bottom:12px;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.92);color:#1A1A1A;font-size:12px;font-weight:600">{{ find.tap }}</span>
+      </a>
+      <div style="padding:16px 16px 18px">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%96KA+Caf%C3%A9%2C+48+Boulevard+de+Grand-Case%2C+Grand-Case%2C+Saint-Martin" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:#2A1C13"><div style="font-weight:700;font-size:18px;line-height:1.25">MÖKA Café</div><div style="margin-top:3px;font-size:15px;line-height:1.4;opacity:.78;text-decoration:underline;text-underline-offset:3px">48 Boulevard de Grand-Case, Grand-Case, Saint-Martin</div></a>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%96KA+Caf%C3%A9%2C+48+Boulevard+de+Grand-Case%2C+Grand-Case%2C+Saint-Martin" target="_blank" rel="noopener" style="flex:1.4;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 10px;border-radius:14px;background:#5B3A24;color:#FBF8F3;text-decoration:none;font-weight:700;font-size:15px;text-align:center">{{ find.open }}</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=M%C3%96KA+Caf%C3%A9%2C+48+Boulevard+de+Grand-Case%2C+Grand-Case%2C+Saint-Martin" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 10px;border-radius:14px;border:1.5px solid #5B3A24;color:#2A1C13;text-decoration:none;font-weight:700;font-size:15px">{{ find.route }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Barre du bas -->
   <div style="position:sticky;bottom:0;z-index:40;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(244,237,227,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(42,28,19,.08)">
-    <a href="https://maps.google.com/?q=MÖKA+Café+48+Boulevard+de+Grand-Case+Saint-Martin" target="_blank" rel="noopener" style="flex:2;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:#5B3A24;color:#FBF8F3;text-decoration:none;font-weight:700;font-size:16px">{{ L.comeBar }}</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%96KA+Caf%C3%A9%2C+48+Boulevard+de+Grand-Case%2C+Grand-Case%2C+Saint-Martin" target="_blank" rel="noopener" style="flex:2;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:#5B3A24;color:#FBF8F3;text-decoration:none;font-weight:700;font-size:16px">{{ L.comeBar }}</a>
     <a href="#menu" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;border:1.5px solid #5B3A24;color:#5B3A24;text-decoration:none;font-weight:700;font-size:15px">{{ L.menuBar }}</a>
   </div>
 </div>
@@ -266,6 +284,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 
+const FIND = { fr: { k: 'NOUS TROUVER', open: 'Ouvrir dans Google Maps', route: 'Itinéraire', tap: 'Touchez la carte pour l’ouvrir' }, en: { k: 'FIND US', open: 'Open in Google Maps', route: 'Directions', tap: 'Tap the map to open it' } };
 const TXT = {
   fr: {
     tag: 'made for people who brunch & connect', born: 'Born to brunch.', noResa: 'Sans réservation · venez comme vous êtes', hint: 'TOUCHEZ OU GLISSEZ',
@@ -412,7 +431,7 @@ class Component extends DCLogic {
     const cats = Object.keys(MENU).map(k => ({ label: L.cats[k], on: cat === k, bg: cat === k ? '#5B3A24' : 'transparent', fg: cat === k ? '#FBF8F3' : '#5B3A24', pick: () => this.setState({ cat: k }) }));
     const items = MENU[cat].map(([n, d, pr]) => ({ n, d, p: pr + ' €' }));
     const langs = [['fr', 'FR', 'Français'], ['en', 'EN', 'English']].map(([k, l, ar]) => ({ label: l, aria: ar, on: lang === k, bg: lang === k ? '#5B3A24' : 'transparent', fg: lang === k ? '#FBF8F3' : '#5B3A24', pick: () => this.setState({ lang: k }) }));
-    return {
+    return { find: FIND[this.state.lang === 'en' ? 'en' : 'fr'],
       L, langs, heroRef: this.heroRef, logoTop, logoScale, polas,
       tagOp: (1 - cl(a * 2.2)).toFixed(3), tagY: (-30 * a) + 'px',
       endOp: io(b).toFixed(3), endY: (30 * (1 - io(b))) + 'px', endPe: b > 0.5 ? 'auto' : 'none',
