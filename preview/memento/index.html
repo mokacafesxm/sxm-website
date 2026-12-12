@@ -241,7 +241,7 @@ a{color:#2D52A8}a:hover{color:#E5533C}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:56px">
       <div style="border:2px solid #F7F0DF;border-radius:16px;padding:24px">
         <div style="font-family:'Caveat';font-size:28px;color:#F6C21C">{{ L.where }}</div>
-        <div style="font-family:'Unbounded';font-weight:700;font-size:22px;margin-top:6px;line-height:1.2">Saint Martin, FWI</div>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Memento+food+truck%2C+Saint-Martin" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:4px"><div style="font-family:'Unbounded';font-weight:700;font-size:22px;margin-top:6px;line-height:1.2">Saint Martin, FWI</div></a>
         <div style="font-size:15px;opacity:.85;margin-top:8px">{{ L.whereSub }}</div>
       </div>
       <div style="border:2px solid #F7F0DF;border-radius:16px;padding:24px">
@@ -255,6 +255,24 @@ a{color:#2D52A8}a:hover{color:#E5533C}
         <div style="font-size:15px;opacity:.85;margin-top:8px">{{ L.callSub }}</div>
       </div>
     </div>
+  <!-- Nous trouver -->
+  <section id="trouver" data-screen-label="Nous trouver" style="padding:10px 18px 36px">
+    <div style="max-width:560px;margin:0 auto;border-radius:22px;overflow:hidden;background:rgba(247,240,223,.08);border:1px solid rgba(247,240,223,.35);color:#F7F0DF">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Memento+food+truck%2C+Saint-Martin" target="_blank" rel="noopener" aria-label="{{ find.open }}" style="display:block;position:relative;height:200px;background:#E8E4DA repeating-linear-gradient(0deg,transparent 0 38px,rgba(0,0,0,.06) 38px 40px),repeating-linear-gradient(90deg,transparent 0 38px,rgba(0,0,0,.06) 38px 40px)">
+        <iframe src="https://maps.google.com/maps?q=Memento+food+truck%2C+Saint-Martin&amp;z=16&amp;output=embed" title="Memento — food truck" loading="lazy" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none"></iframe>
+        <span style="position:absolute;left:12px;top:12px;padding:7px 11px;border-radius:99px;background:#F6C21C;color:#1E2E66;font-size:12px;font-weight:700;letter-spacing:.14em;box-shadow:0 4px 12px rgba(0,0,0,.2)">📍 {{ find.k }}</span>
+        <span style="position:absolute;right:12px;bottom:12px;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.92);color:#1A1A1A;font-size:12px;font-weight:600">{{ find.tap }}</span>
+      </a>
+      <div style="padding:16px 16px 18px">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Memento+food+truck%2C+Saint-Martin" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:#F7F0DF"><div style="font-weight:700;font-size:18px;line-height:1.25">Memento — food truck</div><div style="margin-top:3px;font-size:15px;line-height:1.4;opacity:.78;text-decoration:underline;text-underline-offset:3px">Face à la mer · Saint-Martin</div></a>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Memento+food+truck%2C+Saint-Martin" target="_blank" rel="noopener" style="flex:1.4;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 10px;border-radius:14px;background:#F6C21C;color:#1E2E66;text-decoration:none;font-weight:700;font-size:15px;text-align:center">{{ find.open }}</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Memento+food+truck%2C+Saint-Martin" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 10px;border-radius:14px;border:1.5px solid #F6C21C;color:#F7F0DF;text-decoration:none;font-weight:700;font-size:15px">{{ find.route }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
     <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:90px;padding-top:28px;border-top:1px solid rgba(247,240,223,.35)">
       <img src="/preview/memento/logo-round.png" alt="Memento" style="width:110px;height:110px;border-radius:50%;transform:rotate(6deg);display:block">
       <div style="font-family:'Caveat';font-size:30px">{{ L.footer }}</div>
@@ -329,6 +347,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 
+const FIND = { fr: { k: 'NOUS TROUVER', open: 'Ouvrir dans Google Maps', route: 'Itinéraire', tap: 'Touchez la carte pour l’ouvrir' }, en: { k: 'FIND US', open: 'Open in Google Maps', route: 'Directions', tap: 'Tap the map to open it' } };
 class Component extends DCLogic {
   state = { p: 0, vw: typeof window !== 'undefined' ? window.innerWidth : 1200, vh: typeof window !== 'undefined' ? window.innerHeight : 800, day: 0, slot: '19:30', guests: 2, name: '', phone: '', sent: false, error: '', lang: 'fr' };
   heroRef = React.createRef();
@@ -498,7 +517,7 @@ class Component extends DCLogic {
     });
     const sd = dates[this.state.day];
     const g = this.state.guests;
-    return {
+    return { find: FIND[this.state.lang === 'en' ? 'en' : 'fr'],
       heroRef: this.heroRef,
       L,
       langs: [['fr', 'FR', 'Français'], ['en', 'EN', 'English']].map(([k, l, a]) => ({ label: l, aria: a, on: this.state.lang === k, bg: this.state.lang === k ? '#F6C21C' : 'transparent', fg: this.state.lang === k ? '#1B2A5C' : '#F7F0DF', pick: () => this.setState({ lang: k }) })),
