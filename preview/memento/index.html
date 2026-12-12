@@ -17,6 +17,8 @@
 body{margin:0;background:#F7F0DF;color:#1B2A5C;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#2D52A8}a:hover{color:#E5533C}
 *{box-sizing:border-box}
+.mem-row{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 40px 2px 0;margin-right:-4px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.mem-row::-webkit-scrollbar{display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 @keyframes marquee{to{transform:translateX(-50%)}}
@@ -192,17 +194,17 @@ a{color:#2D52A8}a:hover{color:#E5533C}
         <div style="display:flex;flex-direction:column;gap:22px">
           <div>
             <div style="font-weight:700;font-size:13px;letter-spacing:.12em;margin-bottom:10px">{{ L.day }}</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div class="mem-row">
               <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
-                <button onClick="{{ d.pick }}" style="font-family:'DM Sans';cursor:pointer;border:2px solid #1B2A5C;border-radius:12px;padding:8px 10px;min-width:56px;min-height:56px;display:flex;flex-direction:column;align-items:center;background:{{ d.bg }};color:{{ d.fg }}"><span style="font-size:12px;font-weight:700">{{ d.dow }}</span><span style="font-family:'Unbounded';font-weight:700;font-size:18px">{{ d.num }}</span></button>
+                <button onClick="{{ d.pick }}" style="flex:none;scroll-snap-align:start;font-family:'DM Sans';cursor:pointer;border:2px solid #1B2A5C;border-radius:12px;padding:6px 8px;width:56px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:{{ d.bg }};color:{{ d.fg }}"><span style="font-size:12px;font-weight:700">{{ d.dow }}</span><span style="font-family:'Unbounded';font-weight:700;font-size:18px">{{ d.num }}</span></button>
               </sc-for>
             </div>
           </div>
           <div>
             <div style="font-weight:700;font-size:13px;letter-spacing:.12em;margin-bottom:10px">{{ L.time }}</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div class="mem-row">
               <sc-for list="{{ slots }}" as="s" hint-placeholder-count="7">
-                <button onClick="{{ s.pick }}" style="font-family:'DM Sans';font-weight:700;font-size:15px;cursor:pointer;border:2px solid #1B2A5C;border-radius:99px;padding:10px 14px;min-height:44px;background:{{ s.bg }};color:{{ s.fg }}">{{ s.t }}</button>
+                <button onClick="{{ s.pick }}" style="flex:none;scroll-snap-align:start;white-space:nowrap;font-family:'DM Sans';font-weight:700;font-size:15px;cursor:pointer;border:2px solid #1B2A5C;border-radius:99px;padding:0 14px;min-height:44px;background:{{ s.bg }};color:{{ s.fg }}">{{ s.t }}</button>
               </sc-for>
             </div>
           </div>
@@ -507,7 +509,7 @@ class Component extends DCLogic {
       };
     });
     const today = new Date();
-    const dates = Array.from({ length: 7 }, (_, i) => { const d = new Date(today); d.setDate(today.getDate() + i); return d; });
+    const dates = Array.from({ length: 14 }, (_, i) => { const d = new Date(today); d.setDate(today.getDate() + i); return d; });
     const days = dates.map((d, i) => {
       const on = this.state.day === i;
       return { dow: i === 0 ? L.today : L.dows[d.getDay()], num: d.getDate(), bg: on ? '#1B2A5C' : '#fff', fg: on ? '#F6C21C' : '#1B2A5C', pick: () => this.setState({ day: i }) };
