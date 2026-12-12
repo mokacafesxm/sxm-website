@@ -16,13 +16,23 @@
 <style>
 body{margin:0;background:#161A31;color:#F6EBD9;font-family:'Rubik',sans-serif;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overscroll-behavior:none}
 a{color:#F7B733}
 .kr-grad{background:linear-gradient(180deg,#FFD25A 0%,#FF9A2E 45%,#E8452A 80%,#C21F1F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kr-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 40px 2px 0;-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
 .kr-row::-webkit-scrollbar{display:none}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
+.kr-arch{position:relative;width:min(80vw,330px);height:min(62vh,470px);border-radius:999px 999px 0 0/180px 180px 0 0;overflow:hidden;perspective:900px;box-shadow:0 0 0 10px #E9B44C,0 0 0 16px #8A3A12,0 30px 80px rgba(0,0,0,.6),0 0 120px rgba(247,183,51,.35)}
+.kr-in{position:absolute;inset:0;background:#4A0B05 url(/preview/chez-karim/pattern.jpg) repeat;background-size:300px 40px;display:flex;align-items:center;justify-content:center}
+.kr-leaf{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 22px),linear-gradient(180deg,#7A3A16,#4A1E0A);box-shadow:inset 0 0 0 6px #3A1608;backface-visibility:hidden}
+.kr-leaf:before{content:"";position:absolute;left:16px;right:16px;top:22%;height:30%;border:3px solid #C8862F;border-radius:60px 60px 6px 6px;opacity:.85}
+.kr-leaf:after{content:"";position:absolute;left:16px;right:16px;bottom:8%;height:28%;border:3px solid #C8862F;border-radius:6px;opacity:.85}
+.kr-knob{position:absolute;top:56%;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFE39A,#B8761C);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.kr-tile{display:flex;flex-direction:column;justify-content:space-between;min-height:96px;padding:14px;border-radius:18px;text-decoration:none;color:#F6EBD9;background:rgba(22,26,49,.72);border:1px solid rgba(247,183,51,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.kr-tile b{font-size:17px;font-weight:700}
+.kr-tile span{font-size:24px}
+@keyframes hintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
 @keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes logoIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
@@ -37,14 +47,55 @@ a{color:#F7B733}
 
 <div style="max-width:480px;margin:0 auto;position:relative;min-height:100vh;background:#161A31">
 
-  <!-- Hero -->
-  <section id="top" data-screen-label="Hero" style="position:relative;overflow:hidden;background:radial-gradient(ellipse 120% 70% at 50% 0%,#3A1010 0%,#26101A 45%,#161A31 100%);padding:0 0 30px">
-    <img src="/preview/chez-karim/logo-band.jpg" alt="Chez Karim" style="width:100%;height:auto;display:block;animation:logoIn 1s cubic-bezier(.2,.7,.2,1) both;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)">
-    <div style="position:absolute;top:10px;right:12px;z-index:5;display:flex;border:1.5px solid rgba(247,183,51,.85);border-radius:99px;padding:2px;background:rgba(40,10,12,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)">
+  <!-- Langue -->
+  <div style="position:sticky;top:0;height:0;z-index:60">
+    <div style="position:absolute;top:10px;right:12px;display:flex;border:1.5px solid rgba(247,183,51,.85);border-radius:99px;padding:2px;background:rgba(40,10,12,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)">
       <sc-for list="{{ langs }}" as="lg" hint-placeholder-count="2">
         <button onClick="{{ lg.pick }}" aria-pressed="{{ lg.on }}" aria-label="{{ lg.aria }}" style="font-family:'Rubik';font-weight:700;font-size:13px;letter-spacing:.06em;min-width:42px;min-height:32px;border:none;border-radius:99px;cursor:pointer;background:{{ lg.bg }};color:{{ lg.fg }}">{{ lg.label }}</button>
       </sc-for>
     </div>
+  </div>
+
+  <!-- Intro : les portes s'ouvrent (un geste = une étape) -->
+  <div ref="{{ heroRef }}" style="position:relative;height:100vh;height:100svh">
+    <section data-screen-label="Intro" style="position:relative;height:100%;overflow:hidden;background:radial-gradient(ellipse 120% 80% at 50% 20%,#2A1A3A 0%,#161A31 60%,#0E1124 100%)">
+      <sc-for list="{{ stars }}" as="st" hint-placeholder-count="6">
+        <span aria-hidden="true" style="position:absolute;left:{{ st.x }};top:{{ st.y }};color:#F7B733;font-size:{{ st.s }};animation:twinkle {{ st.d }} ease-in-out {{ st.delay }} infinite">✦</span>
+      </sc-for>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:{{ wallOp }}">
+        <div style="position:absolute;left:50%;top:50%;width:min(110vw,520px);height:min(110vw,520px);margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(247,183,51,.35),transparent 65%)"></div>
+      </div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:translateY({{ archY }}) scale({{ archS }});transform-origin:50% 55%">
+        <div class="kr-arch">
+          <div class="kr-in">
+            <img src="/preview/chez-karim/logo.jpg" alt="Chez Karim" style="width:104%;height:auto;display:block;mix-blend-mode:lighten;transform:scale({{ logoS }});opacity:{{ logoOp }}">
+          </div>
+          <div class="kr-leaf" style="left:0;transform-origin:0 50%;transform:rotateY({{ doorL }});filter:brightness({{ doorB }})"><div class="kr-knob" style="right:12px"></div></div>
+          <div class="kr-leaf" style="right:0;transform-origin:100% 50%;transform:rotateY({{ doorR }});filter:brightness({{ doorB }})"><div class="kr-knob" style="left:12px"></div></div>
+        </div>
+      </div>
+      <div style="position:absolute;left:0;right:0;top:calc(max(20px, env(safe-area-inset-top)) + 34px);text-align:center;opacity:{{ topOp }}">
+        <div style="font-size:12px;font-weight:600;letter-spacing:.3em;color:#F7B733">{{ L.introK }}</div>
+      </div>
+      <div style="position:absolute;left:22px;right:22px;top:{{ subTop }};text-align:center;opacity:{{ subOp }};transform:translateY({{ subY }})">
+        <div style="font-family:'Lobster';font-size:30px;line-height:1.1" class="kr-grad">{{ L.introSub }}</div>
+        <div style="margin-top:6px;font-size:14px;color:rgba(246,235,217,.8)">8 rue Franklin Laurence · Grand-Case</div>
+      </div>
+      <div style="position:absolute;left:16px;right:16px;bottom:calc(118px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:10px;opacity:{{ navOp }};transform:translateY({{ navY }});pointer-events:{{ navPe }}">
+        <a class="kr-tile" href="#carte"><span>🥙</span><b>{{ L.navMenu }}</b></a>
+        <a class="kr-tile" href="#composer"><span>🔥</span><b>{{ L.navBuild }}</b></a>
+        <a class="kr-tile" href="tel:+590690661111"><span>📞</span><b>{{ L.navCall }}</b></a>
+        <a class="kr-tile" href="https://www.google.com/maps/search/?api=1&amp;query=Chez+Karim%2C+8+rue+Franklin+Laurence%2C+Grand-Case%2C+Saint-Martin" target="_blank" rel="noopener"><span>📍</span><b>{{ L.navFind }}</b></a>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:calc(80px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:6px;color:#F7B733;opacity:{{ hintOp }}">
+        <span style="font-size:12px;font-weight:600;letter-spacing:.24em">{{ hintTxt }}</span>
+        <span style="font-size:18px;animation:hintBob 1.4s ease-in-out infinite">⌄</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Hero -->
+  <section id="top" data-screen-label="Hero" style="position:relative;overflow:hidden;background:radial-gradient(ellipse 120% 70% at 50% 0%,#3A1010 0%,#26101A 45%,#161A31 100%);padding:36px 0 30px">
     <sc-for list="{{ stars }}" as="st" hint-placeholder-count="6">
       <span aria-hidden="true" style="position:absolute;left:{{ st.x }};top:{{ st.y }};color:#F7B733;font-size:{{ st.s }};animation:twinkle {{ st.d }} ease-in-out {{ st.delay }} infinite">✦</span>
     </sc-for>
@@ -176,13 +227,31 @@ a{color:#F7B733}
       <figcaption style="position:absolute;left:12px;top:12px;padding:6px 10px;border-radius:99px;background:rgba(22,26,49,.78);font-size:13px;font-weight:600">{{ L.frontCap }}</figcaption>
     </figure>
     <div class="rv" style="margin-top:14px;padding:4px 16px;border-radius:18px;background:#20264A">
-      <div style="padding:14px 0;border-bottom:1px solid rgba(246,235,217,.12)"><div style="font-size:12px;font-weight:700;letter-spacing:.2em;color:#F7B733">{{ L.where }}</div><div style="margin-top:4px;font-weight:600;font-size:17px">8 rue Franklin Laurence</div><div style="font-size:14px;color:rgba(246,235,217,.7)">Grand-Case, Saint-Martin</div><a href="https://www.google.com/maps/search/?api=1&query=Chez+Karim+Grand-Case+Saint-Martin" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:14px;font-weight:600">{{ L.route }} →</a></div>
+      <div style="padding:14px 0;border-bottom:1px solid rgba(246,235,217,.12)"><div style="font-size:12px;font-weight:700;letter-spacing:.2em;color:#F7B733">{{ L.where }}</div><div style="margin-top:4px;font-weight:600;font-size:17px">8 rue Franklin Laurence</div><div style="font-size:14px;color:rgba(246,235,217,.7)">Grand-Case, Saint-Martin</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Chez+Karim%2C+8+rue+Franklin+Laurence%2C+Grand-Case%2C+Saint-Martin" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:14px;font-weight:600">{{ L.route }} →</a></div>
       <div style="padding:14px 0;border-bottom:1px solid rgba(246,235,217,.12)"><div style="font-size:12px;font-weight:700;letter-spacing:.2em;color:#F7B733">{{ L.when }}</div><div style="margin-top:4px;font-weight:600;font-size:16px">{{ L.whenA }}</div><div style="font-size:14px;color:rgba(246,235,217,.7)">{{ L.whenB }}</div><div style="font-size:14px;color:rgba(246,235,217,.7)">{{ L.whenC }}</div></div>
       <div style="padding:14px 0"><div style="font-size:12px;font-weight:700;letter-spacing:.2em;color:#F7B733">{{ L.contact }}</div><a href="tel:+590690661111" style="display:block;margin-top:4px;font-weight:600;font-size:17px;color:#F6EBD9;text-decoration:none">0690 66 11 11</a><a href="tel:+590690888801" style="display:block;font-weight:600;font-size:17px;color:#F6EBD9;text-decoration:none">0690 88 88 01</a><div style="margin-top:4px;font-size:14px;color:rgba(246,235,217,.7)">{{ L.services }}</div></div>
     </div>
     <div style="text-align:center;margin-top:26px">
       <div class="kr-grad" style="font-family:'Lobster';font-size:34px">Chez Karim</div>
       <div style="margin-top:4px;font-size:12px;letter-spacing:.2em;color:rgba(246,235,217,.55)">{{ L.footer }}</div>
+    </div>
+  </section>
+
+  <!-- Nous trouver -->
+  <section id="trouver" data-screen-label="Nous trouver" style="padding:10px 18px 36px">
+    <div style="max-width:480px;margin:0 auto;border-radius:22px;overflow:hidden;background:rgba(246,235,217,.06);border:1px solid rgba(247,183,51,.35);color:#F6EBD9">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Chez+Karim%2C+8+rue+Franklin+Laurence%2C+Grand-Case%2C+Saint-Martin" target="_blank" rel="noopener" aria-label="{{ find.open }}" style="display:block;position:relative;height:200px;background:#E8E4DA repeating-linear-gradient(0deg,transparent 0 38px,rgba(0,0,0,.06) 38px 40px),repeating-linear-gradient(90deg,transparent 0 38px,rgba(0,0,0,.06) 38px 40px)">
+        <iframe src="https://maps.google.com/maps?q=Chez+Karim%2C+8+rue+Franklin+Laurence%2C+Grand-Case%2C+Saint-Martin&amp;z=16&amp;output=embed" title="Chez Karim" loading="lazy" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none"></iframe>
+        <span style="position:absolute;left:12px;top:12px;padding:7px 11px;border-radius:99px;background:#F7B733;color:#161A31;font-size:12px;font-weight:700;letter-spacing:.14em;box-shadow:0 4px 12px rgba(0,0,0,.2)">📍 {{ find.k }}</span>
+        <span style="position:absolute;right:12px;bottom:12px;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.92);color:#1A1A1A;font-size:12px;font-weight:600">{{ find.tap }}</span>
+      </a>
+      <div style="padding:16px 16px 18px">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Chez+Karim%2C+8+rue+Franklin+Laurence%2C+Grand-Case%2C+Saint-Martin" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:#F6EBD9"><div style="font-weight:700;font-size:18px;line-height:1.25">Chez Karim</div><div style="margin-top:3px;font-size:15px;line-height:1.4;opacity:.78;text-decoration:underline;text-underline-offset:3px">8 rue Franklin Laurence, Grand-Case, Saint-Martin</div></a>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Chez+Karim%2C+8+rue+Franklin+Laurence%2C+Grand-Case%2C+Saint-Martin" target="_blank" rel="noopener" style="flex:1.4;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 10px;border-radius:14px;background:#F7B733;color:#161A31;text-decoration:none;font-weight:700;font-size:15px;text-align:center">{{ find.open }}</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Chez+Karim%2C+8+rue+Franklin+Laurence%2C+Grand-Case%2C+Saint-Martin" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 10px;border-radius:14px;border:1.5px solid #F7B733;color:#F6EBD9;text-decoration:none;font-weight:700;font-size:15px">{{ find.route }}</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -260,21 +329,77 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 
+const FIND = { fr: { k: 'NOUS TROUVER', open: 'Ouvrir dans Google Maps', route: 'Itinéraire', tap: 'Touchez la carte pour l’ouvrir' }, en: { k: 'FIND US', open: 'Open in Google Maps', route: 'Directions', tap: 'Tap the map to open it' } };
 class Component extends DCLogic {
-  state = { lang: 'fr', fmt: 'wrap', fill: 'chicken', size: 'small', side: 'none', qty: 1, cat: 'wrap' };
+  heroRef = React.createRef();
+  state = { lang: 'fr', p: 0, fmt: 'wrap', fill: 'chicken', size: 'small', side: 'none', qty: 1, cat: 'wrap' };
   componentDidMount() {
     try { const nl = (navigator.language || 'fr').toLowerCase(); if (!nl.startsWith('fr')) this.setState({ lang: 'en' }); } catch (e) {}
     this.io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); this.io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }) : null;
     this.watch = () => document.querySelectorAll('.rv:not(.in)').forEach(el => this.io ? this.io.observe(el) : el.classList.add('in'));
     setTimeout(this.watch, 50);
+    // Intro pilotée par gestes : un geste (swipe dans n'importe quel sens, tap, molette, flèche) = une étape, qui s'anime toute seule
+    const STOPS = [0, 0.35, 0.7, 1], KEY = 'p', D = 1000;
+    const G = this.gs = { step: 0, busy: false, lastWheel: 0, x: null, y: null, fired: false };
+    const heroEl = () => this.heroRef.current;
+    const pinned = () => { const el = heroEl(); if (!el) return false; const t = el.getBoundingClientRect().top; return t >= -2 && window.scrollY <= el.offsetTop + 2; };
+    const easeIO = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const tween = (to) => {
+      const from = this.state[KEY], t0 = performance.now(); G.busy = true;
+      const tick = (now) => { const k = Math.min(1, (now - t0) / D); this.setState({ [KEY]: from + (to - from) * easeIO(k) }); if (k < 1) requestAnimationFrame(tick); else setTimeout(() => { G.busy = false; }, 120); };
+      requestAnimationFrame(tick);
+    };
+    this.stepGo = (dir) => {
+      if (G.busy) return;
+      const n = G.step + dir;
+      if (n < 0) return;
+      if (n >= STOPS.length) {  // fin de l'intro : la page se libère et descend à la suite
+        const el = heroEl(); if (!el) return;
+        G.busy = true; window.scrollTo({ top: el.offsetTop + el.offsetHeight, behavior: 'smooth' });
+        setTimeout(() => { G.busy = false; }, 700); return;
+      }
+      G.step = n; tween(STOPS[n]);
+    };
+    this.onWheel = (e) => {
+      if (!pinned()) return;
+      const dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0; if (!dir) return;
+      if (dir < 0 && G.step === 0) return;
+      e.preventDefault();
+      const now = performance.now(), gap = now - G.lastWheel; G.lastWheel = now;
+      if (G.busy || gap < 180) return;  // l'inertie d'un gros scroll ne compte que pour un geste
+      this.stepGo(dir);
+    };
+    this.onTouchStart = (e) => { G.x = e.touches[0].clientX; G.y = e.touches[0].clientY; G.fired = false; };
+    this.onTouchMove = (e) => {
+      if (G.y == null || !pinned()) return;
+      const dx = G.x - e.touches[0].clientX, dy = G.y - e.touches[0].clientY;
+      const vertical = Math.abs(dy) >= Math.abs(dx), dir = vertical ? (dy > 0 ? 1 : -1) : 1;  // vers le haut = avance, vers le bas = recule, sur le côté = avance
+      if (vertical && dir < 0 && G.step === 0) return;
+      e.preventDefault();
+      if (!G.fired && Math.hypot(dx, dy) > 28) { G.fired = true; this.stepGo(dir); }
+    };
+    this.onTouchEnd = () => { G.y = null; };
+    this.onTap = (e) => { if (!pinned() || (e.target.closest && e.target.closest('a,button,input,select,textarea,label'))) return; this.stepGo(1); };
+    this.onKey = (e) => {
+      if (!pinned()) return;
+      const dir = ['ArrowDown', 'PageDown', ' ', 'ArrowRight', 'Enter'].includes(e.key) ? 1 : ['ArrowUp', 'PageUp', 'ArrowLeft'].includes(e.key) ? -1 : 0;
+      if (!dir || (dir < 0 && G.step === 0)) return;
+      e.preventDefault(); this.stepGo(dir);
+    };
+    window.addEventListener('wheel', this.onWheel, { passive: false });
+    window.addEventListener('touchstart', this.onTouchStart, { passive: true });
+    window.addEventListener('touchmove', this.onTouchMove, { passive: false });
+    window.addEventListener('touchend', this.onTouchEnd, { passive: true });
+    window.addEventListener('keydown', this.onKey);
+    if (heroEl()) heroEl().addEventListener('click', this.onTap);
   }
   componentDidUpdate() { if (this.watch) setTimeout(this.watch, 30); }
-  componentWillUnmount() { if (this.io) this.io.disconnect(); }
+  componentWillUnmount() { window.removeEventListener('wheel', this.onWheel); window.removeEventListener('touchstart', this.onTouchStart); window.removeEventListener('touchmove', this.onTouchMove); window.removeEventListener('touchend', this.onTouchEnd); window.removeEventListener('keydown', this.onKey); if (this.heroRef.current) this.heroRef.current.removeEventListener('click', this.onTap); if (this.io) this.io.disconnect(); }
   renderVals() {
     const en = this.state.lang === 'en';
     try { document.documentElement.lang = en ? 'en' : 'fr'; } catch (e) {}
     const L = en ? {
-      kicker: 'GRAND CASE · SAINT-MARTIN', enter: 'STEP INSIDE', h1a: 'The', h1b: 'of Grand Case.',
+      kicker: 'GRAND CASE · SAINT-MARTIN', enter: 'STEP INSIDE', introK: 'GRAND CASE · SAINT-MARTIN', introSub: 'Shawarma · Grills · Mezze · Pastries', navMenu: 'The menu', navBuild: 'Build my shawarma', navCall: 'Call to order', navFind: 'Find us', hintOpen: 'TAP OR SWIPE TO OPEN', hintNext: 'TAP OR SWIPE', hintSite: 'SWIPE UP FOR THE FULL SITE', h1a: 'The', h1b: 'of Grand Case.',
       heroP: 'Oriental & Mediterranean food: shawarma, kebabs, cheese naan, mezze, couscous and homemade pastries.',
       reviews: 'reviews', buildKicker: 'BUILD YOUR ORDER', buildH: 'Your shawarma, your way', from: 'FROM',
       step1: 'FORMAT', step2: 'FILLING', step3: 'SIDE', size: 'SIZE', less: 'One less', more: 'One more',
@@ -292,7 +417,7 @@ class Component extends DCLogic {
       cat: { wrap: 'Shawarmas', naan: 'Cheese Naan', mok: 'Mok', kopp: 'Koppsalon', tacos: 'Tacos', ques: 'Quesadillas', kebab: 'Kebabs', salads: 'Salads', soups: 'Soups', sides: 'Sides & extras', drinks: 'Drinks' },
       hello: 'Hello Chez Karim! I would like:', totalW: 'Total'
     } : {
-      kicker: 'GRAND CASE · SAINT-MARTIN', enter: 'POUSSEZ LA PORTE', h1a: 'Le', h1b: 'de Grand Case.',
+      kicker: 'GRAND CASE · SAINT-MARTIN', enter: 'POUSSEZ LA PORTE', introK: 'GRAND CASE · SAINT-MARTIN', introSub: 'Shawarma · Grillades · Mezzés · Pâtisseries', navMenu: 'La carte', navBuild: 'Mon shawarma', navCall: 'Appeler', navFind: 'Nous trouver', hintOpen: 'TOUCHEZ OU GLISSEZ POUR OUVRIR', hintNext: 'TOUCHEZ OU GLISSEZ', hintSite: 'GLISSEZ POUR VOIR TOUT LE SITE', h1a: 'Le', h1b: 'de Grand Case.',
       heroP: 'Cuisine orientale & méditerranéenne : shawarmas, brochettes, cheese naan, mezzés, couscous et pâtisseries maison.',
       reviews: 'avis', buildKicker: 'COMPOSEZ', buildH: 'Votre shawarma, à votre façon', from: 'DÈS',
       step1: 'LE FORMAT', step2: 'LA GARNITURE', step3: 'L’ACCOMPAGNEMENT', size: 'LA TAILLE', less: 'Un de moins', more: 'Un de plus',
@@ -357,7 +482,21 @@ class Component extends DCLogic {
     const stars = [['8%', '14%', '14px', '2.2s', '0s'], ['88%', '10%', '12px', '2.8s', '.6s'], ['18%', '44%', '10px', '2.5s', '1.1s'], ['82%', '38%', '16px', '3s', '.3s'], ['6%', '66%', '12px', '2.6s', '.9s'], ['92%', '62%', '10px', '2.3s', '1.4s']].map(([x, y, s, d, delay]) => ({ x, y, s, d, delay }));
     const langs = [['fr', 'FR', 'Français'], ['en', 'EN', 'English']].map(([k, l, a]) => ({ label: l, aria: a, on: this.state.lang === k, bg: this.state.lang === k ? '#F7B733' : 'transparent', fg: this.state.lang === k ? '#1B1530' : '#F7B733', pick: () => this.setState({ lang: k }) }));
 
-    return {
+    // Intro : portes (a), on entre dans l'arche (b), raccourcis (c)
+    const PP = this.state.p, cl0 = (x) => Math.max(0, Math.min(1, x)), sg = (x, y) => cl0((PP - x) / (y - x));
+    const eio = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const ia = eio(sg(0, 0.35)), ib = eio(sg(0.35, 0.7)), ic = eio(sg(0.7, 1));
+    const archS = 1 + 1.6 * ib;
+    const intro = {
+      doorL: (-112 * ia) + 'deg', doorR: (112 * ia) + 'deg', doorB: (1 - 0.45 * ia).toFixed(3),
+      archS: archS.toFixed(3), archY: (-18 * ic) + 'vh', logoS: ((1 + 0.05 * ib) / archS).toFixed(4), logoOp: (0.55 + 0.45 * ia).toFixed(3),
+      wallOp: (1 - ib).toFixed(3), topOp: (1 - ia).toFixed(3),
+      subTop: '68%', subOp: ib.toFixed(3), subY: (-18 * ic) + 'vh',
+      navOp: ic.toFixed(3), navY: (30 * (1 - ic)) + 'px', navPe: ic > 0.5 ? 'auto' : 'none',
+      hintOp: PP > 0.98 ? '0.85' : '1', hintTxt: PP < 0.3 ? L.hintOpen : PP < 0.95 ? L.hintNext : L.hintSite
+    };
+    return { find: FIND[this.state.lang === 'en' ? 'en' : 'fr'],
+      ...intro, heroRef: this.heroRef,
       L, langs, stars, formats, fillings, sizes, sides, hasSize: isMok, qty,
       minus: () => this.setState(s => ({ qty: Math.max(1, s.qty - 1) })),
       plus: () => this.setState(s => ({ qty: Math.min(20, s.qty + 1) })),
