@@ -357,18 +357,19 @@ class Component extends DCLogic {
     this.onResize = () => { this.setState({ vw: window.innerWidth, vh: window.innerHeight }); this.onScroll(); };
     this.onScroll = () => {};
     // Intro pilotée par gestes : un geste (swipe dans n'importe quel sens, tap, molette, flèche) = une étape, qui s'anime toute seule
-    const STOPS = [0, 0.4, 0.68, 1], KEY = 'p', D = 1100;
+    const STOPS = [0, 0.4, 1], KEY = 'p', D = 950;
     const G = this.gs = { step: 0, busy: false, lastWheel: 0, x: null, y: null, fired: false };
     const heroEl = () => this.heroRef.current;
     const pinned = () => { const el = heroEl(); if (!el) return false; const t = el.getBoundingClientRect().top; return t >= -2 && window.scrollY <= el.offsetTop + 2; };
     const easeIO = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
     const tween = (to) => {
-      const from = this.state[KEY], t0 = performance.now(); G.busy = true;
-      const tick = (now) => { const k = Math.min(1, (now - t0) / D); this.setState({ [KEY]: from + (to - from) * easeIO(k) }); if (k < 1) requestAnimationFrame(tick); else setTimeout(() => { G.busy = false; }, 120); };
+      const from = this.state[KEY], t0 = performance.now(), id = (G.tid = (G.tid || 0) + 1); G.busy = true;
+      const tick = (now) => { if (id !== G.tid) return; const k = Math.min(1, (now - t0) / D); this.setState({ [KEY]: from + (to - from) * easeIO(k) }); if (k < 1) requestAnimationFrame(tick); else setTimeout(() => { if (id === G.tid) G.busy = false; }, 80); };
       requestAnimationFrame(tick);
     };
-    this.stepGo = (dir) => {
-      if (G.busy) return;
+    // un geste pendant une animation n'est pas perdu : il enchaîne vers l'étape suivante
+    this.stepGo = (dir, force) => {
+      if (G.busy && !force) return;
       const n = G.step + dir;
       if (n < 0) return;
       if (n >= STOPS.length) {  // fin de l'intro : la page se libère et descend à la suite
@@ -394,15 +395,15 @@ class Component extends DCLogic {
       const vertical = Math.abs(dy) >= Math.abs(dx), dir = vertical ? (dy > 0 ? 1 : -1) : 1;  // vers le haut = avance, vers le bas = recule, sur le côté = avance
       if (vertical && dir < 0 && G.step === 0) return;
       e.preventDefault();
-      if (!G.fired && Math.hypot(dx, dy) > 28) { G.fired = true; this.stepGo(dir); }
+      if (!G.fired && Math.hypot(dx, dy) > 28) { G.fired = true; this.stepGo(dir, true); }
     };
     this.onTouchEnd = () => { G.y = null; };
-    this.onTap = (e) => { if (!pinned() || (e.target.closest && e.target.closest('a,button,input,select,textarea,label'))) return; this.stepGo(1); };
+    this.onTap = (e) => { if (!pinned() || (e.target.closest && e.target.closest('a,button,input,select,textarea,label'))) return; this.stepGo(1, true); };
     this.onKey = (e) => {
       if (!pinned()) return;
       const dir = ['ArrowDown', 'PageDown', ' ', 'ArrowRight', 'Enter'].includes(e.key) ? 1 : ['ArrowUp', 'PageUp', 'ArrowLeft'].includes(e.key) ? -1 : 0;
       if (!dir || (dir < 0 && G.step === 0)) return;
-      e.preventDefault(); this.stepGo(dir);
+      e.preventDefault(); this.stepGo(dir, true);
     };
     window.addEventListener('wheel', this.onWheel, { passive: false });
     window.addEventListener('touchstart', this.onTouchStart, { passive: true });
@@ -446,7 +447,7 @@ class Component extends DCLogic {
     const L = en ? {
       tagline: 'gourmet food truck · Saint Martin, FWI',
       heroP: 'Fine dining, on wheels. No white tablecloth, just the catch of the day.',
-      hint: 'tap or swipe: 3 times and it\'s here',
+      hint: 'tap or swipe: twice and it\'s here',
       note: 'It changes with the catch. The board is always right.',
       croq: 'Mornay béchamel, ham, comté',
       chefA: 'What the chef saw.', chefB: 'What he made of it.',
@@ -465,7 +466,7 @@ class Component extends DCLogic {
     } : {
       tagline: 'food truck gastronomique · Saint Martin, FWI',
       heroP: 'Gastronomique, mais sur roues. Pas de nappe blanche, que du poisson du jour.',
-      hint: 'touchez ou glissez : 3 fois et il est là',
+      hint: 'touchez ou glissez : 2 fois et il est là',
       note: 'Ça change selon la pêche. Le tableau a toujours raison.',
       croq: 'Béchamel Mornay, jambon, comté',
       chefA: 'Ce que le chef a vu.', chefB: 'Ce qu\'il en a fait.',
