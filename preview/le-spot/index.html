@@ -18,6 +18,23 @@
 body{margin:0;background:#3A1A0E;color:#3A1A0E;font-family:'Chakra Petch',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#B8312A}a:hover{color:#E06A2A}
 *{box-sizing:border-box}
+.spot-wall{position:relative;background:
+ repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 72px),
+ repeating-linear-gradient(1.5deg,rgba(255,210,160,.035) 0 2px,transparent 2px 9px),
+ repeating-linear-gradient(-1deg,rgba(0,0,0,.08) 0 1px,transparent 1px 23px),
+ linear-gradient(180deg,#4A2414,#33160A)}
+.spot-plank{position:relative;border:2px solid #1E0A04;border-radius:3px;box-shadow:0 5px 0 #1E0A04,0 10px 18px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,220,170,.18),inset 0 -3px 0 rgba(0,0,0,.25);background:
+ repeating-linear-gradient(179deg,rgba(255,215,160,.07) 0 2px,transparent 2px 7px),
+ repeating-linear-gradient(181.5deg,rgba(0,0,0,.14) 0 1px,transparent 1px 13px),
+ radial-gradient(ellipse 60px 14px at 72% 38%,rgba(0,0,0,.18),transparent 70%),
+ linear-gradient(180deg,#9A6236,#7A4624 55%,#683A1D)}
+.spot-plank::before,.spot-plank::after{content:'';position:absolute;top:10px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E8D3B0,#7A6448 55%,#2A1D10)}
+.spot-plank::before{left:9px}.spot-plank::after{right:9px;top:auto;bottom:10px}
+.spot-plank-sm{font-family:'Spot Cut','Black Ops One';font-size:clamp(13px,2.6vw,17px);line-height:1.1;color:#F5E2BE;padding:14px 12px;text-align:center;display:flex;align-items:center;justify-content:center;min-height:64px}
+.spot-coin{flex:none;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Spot Cut','Black Ops One';font-size:22px;color:#3A1A0E;background:radial-gradient(circle at 35% 30%,#FFE8A3,#E0A93C 55%,#A8721C);box-shadow:inset 0 0 0 3px rgba(122,80,20,.55),inset 0 0 0 5px #F2C766,0 3px 0 #5A3A0C}
+.spot-coin-wide{width:auto;min-width:64px;height:46px;border-radius:23px;padding:0 12px;font-size:20px;white-space:nowrap}
+.spot-sign{border:2px solid #1E0A04;border-radius:3px;box-shadow:0 4px 0 #1E0A04;background-image:repeating-linear-gradient(179deg,rgba(255,215,160,.08) 0 2px,transparent 2px 7px)}
+.spot-parch{position:relative;background:linear-gradient(180deg,#F8EBCF,#EBD5A8);color:#3A1A0E;padding:22px clamp(18px,4vw,34px) 14px;clip-path:polygon(0 1%,4% 0,9% 1.2%,15% .3%,22% 1%,30% 0,38% 1.1%,47% .2%,55% 1%,63% 0,71% 1.2%,80% .3%,88% 1%,95% 0,100% 1%,99.4% 30%,100% 60%,99.3% 99%,92% 100%,84% 98.9%,75% 100%,66% 99%,57% 100%,48% 98.8%,39% 100%,30% 99%,21% 100%,12% 98.9%,4% 100%,0 99%,.6% 60%,0 30%);box-shadow:0 10px 24px rgba(0,0,0,.4)}
 .spot-row{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 40px 2px 0;margin-right:-4px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
 .spot-row::-webkit-scrollbar{display:none}
 .spot-stage{height:100vh}@supports (height:100svh){.spot-stage{height:100svh}}
@@ -112,74 +129,68 @@ a{color:#B8312A}a:hover{color:#E06A2A}
   </div>
 </div>
 
-<section id="menu" data-screen-label="Menu" style="background:radial-gradient(ellipse at 30% 20%,#FBF1DC 0%,#F3E3C3 55%,#E9D2A6 100%);padding:clamp(56px,8vw,110px) clamp(16px,5vw,72px)">
-  <div style="max-width:1080px;margin:0 auto">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+<section id="menu" data-screen-label="Menu" class="spot-wall" style="padding:clamp(48px,7vw,96px) clamp(14px,5vw,72px)">
+  <div style="max-width:860px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px">
       <div>
-        <div style="font-weight:700;font-size:13px;letter-spacing:.3em;color:#B8312A">{{ L.menuKicker }}</div>
-        <h2 style="margin:10px 0 0;font-family:'Spot Cut','Black Ops One';font-weight:400;font-size:clamp(44px,7vw,92px);line-height:.92;color:#B8312A">{{ menuTitle }}</h2>
-        <div style="font-weight:600;font-style:italic;font-size:18px;margin-top:10px">{{ menuSub }}</div>
+        <div style="font-weight:700;font-size:13px;letter-spacing:.3em;color:#F2A65A">{{ L.menuKicker }}</div>
+        <h2 style="margin:8px 0 0;font-family:'Spot Cut','Black Ops One';font-weight:400;font-size:clamp(44px,7vw,84px);line-height:.92;color:#F5E2BE;text-shadow:3px 3px 0 #B8312A">{{ menuTitle }}</h2>
+        <div style="font-weight:600;font-style:italic;font-size:16px;margin-top:10px;color:#F5E2BE;opacity:.85">{{ menuSub }}</div>
       </div>
       <div style="display:flex;gap:8px">
         <sc-for list="{{ menuTabs }}" as="m" hint-placeholder-count="2">
-          <button onClick="{{ m.pick }}" style="font-family:'Chakra Petch';font-weight:700;font-size:14px;letter-spacing:.12em;padding:12px 18px;min-height:44px;border:2px solid #3A1A0E;background:{{ m.bg }};color:{{ m.fg }};cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)">{{ m.label }}</button>
+          <button onClick="{{ m.pick }}" class="spot-sign" style="font-family:'Spot Cut','Black Ops One';font-size:18px;letter-spacing:.06em;padding:10px 26px;min-height:46px;background-color:{{ m.bg }};color:{{ m.fg }};cursor:pointer">{{ m.label }}</button>
         </sc-for>
       </div>
     </div>
 
     <sc-if value="{{ isSoir }}" hint-placeholder-val="{{ true }}">
-      <div style="display:grid;grid-template-columns:{{ menuCols }};gap:40px;margin-top:56px;align-items:start">
-        <sc-if value="{{ showDrawing }}" hint-placeholder-val="{{ true }}">
-          <img src="/preview/le-spot/skewer-draw.png" alt="" style="width:100px;height:auto;display:block;position:sticky;top:40px">
-        </sc-if>
-        <div style="display:flex;flex-direction:column;gap:34px">
-          <sc-for list="{{ skewers }}" as="s" hint-placeholder-count="5">
-            <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px">
-              <div>
-                <div style="font-family:'Spot Cut','Black Ops One';font-size:clamp(20px,2.2vw,26px);line-height:1.1;letter-spacing:.02em">{{ s.name }} <span style="color:#B8312A">— {{ s.flame }}</span></div>
-                <div style="color:#9A2A22;font-weight:600;font-size:16px;line-height:1.4;margin-top:8px;max-width:640px">{{ s.fr }}</div>
-              </div>
-              <div style="font-family:'Spot Cut','Black Ops One';font-size:28px;color:#3A1A0E">{{ s.price }}</div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:32px">
+        <sc-for list="{{ skewers }}" as="s" hint-placeholder-count="5">
+          <div class="spot-plank" style="transform:{{ s.tilt }};display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 22px 16px 28px">
+            <div>
+              <div style="font-family:'Spot Cut','Black Ops One';font-size:clamp(20px,2.4vw,26px);line-height:1.05;color:#F5E2BE;letter-spacing:.02em">{{ s.name }}</div>
+              <div style="font-family:'Spot Cut','Black Ops One';font-size:13px;letter-spacing:.06em;color:#F2A65A;margin-top:4px">🔥 {{ s.flame }}</div>
+              <div style="color:#F5E2BE;opacity:.88;font-weight:500;font-size:14.5px;line-height:1.4;margin-top:8px">{{ s.fr }}</div>
             </div>
-          </sc-for>
-        </div>
+            <div class="spot-coin">{{ s.price }}</div>
+          </div>
+        </sc-for>
       </div>
-      <div style="margin-top:64px;text-align:center">
-        <div style="display:inline-block;background:#B8312A;color:#F5E2BE;font-family:'Spot Cut','Black Ops One';font-size:clamp(16px,2vw,22px);letter-spacing:.04em;padding:10px 20px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)">{{ L.sidesA }}</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-top:30px">
-          <div><div style="font-family:'Spot Cut','Black Ops One';font-size:22px;color:#B8312A">{{ L.side1A }}</div></div>
-          <div><div style="font-family:'Spot Cut','Black Ops One';font-size:22px;color:#B8312A">{{ L.side2A }}</div></div>
-          <div><div style="font-family:'Spot Cut','Black Ops One';font-size:22px;color:#B8312A">{{ L.side3A }}</div></div>
+      <div style="margin-top:34px;text-align:center">
+        <div style="display:inline-block;background:#B8312A;color:#F5E2BE;font-family:'Spot Cut','Black Ops One';font-size:clamp(15px,2vw,20px);letter-spacing:.04em;padding:10px 22px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)">{{ L.sidesA }}</div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px">
+          <div class="spot-plank spot-plank-sm" style="transform:rotate(-1.2deg)">{{ L.side1A }}</div>
+          <div class="spot-plank spot-plank-sm" style="transform:rotate(.8deg)">{{ L.side2A }}</div>
+          <div class="spot-plank spot-plank-sm" style="transform:rotate(-.5deg)">{{ L.side3A }}</div>
         </div>
       </div>
     </sc-if>
 
     <sc-if value="{{ isMidi }}" hint-placeholder-val="{{ false }}">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:48px">
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:32px">
         <sc-for list="{{ formulas }}" as="f" hint-placeholder-count="3">
-          <div style="background:#3A1A0E;padding:2px;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)">
-            <div style="background:#FBF1DC;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px),0 13px);height:100%">
-              <div><div style="font-weight:700;font-size:17px;line-height:1.2">{{ f.fr }}</div><div style="font-style:italic;font-weight:500;font-size:14px;margin-top:4px">{{ f.en }}</div></div>
-              <div style="font-family:'Spot Cut','Black Ops One';font-size:40px;color:#B8312A;white-space:nowrap">{{ f.price }}</div>
-            </div>
+          <div class="spot-plank" style="display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 22px 14px 28px">
+            <div><div style="font-family:'Spot Cut','Black Ops One';font-size:19px;line-height:1.1;color:#F5E2BE">{{ f.fr }}</div><div style="font-style:italic;font-weight:500;font-size:13.5px;margin-top:4px;color:#F5E2BE;opacity:.8">{{ f.en }}</div></div>
+            <div class="spot-coin spot-coin-wide">{{ f.price }}</div>
           </div>
         </sc-for>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px;margin-top:56px">
+      <div class="spot-parch" style="margin-top:26px">
         <sc-for list="{{ lunch }}" as="g" hint-placeholder-count="3">
-          <div>
-            <div style="font-family:'Spot Cut','Black Ops One';font-size:28px;color:#B8312A;border-bottom:2px solid #3A1A0E;padding-bottom:8px">{{ g.title }}</div>
+          <div style="padding:6px 0 12px">
+            <div style="font-family:'Spot Cut','Black Ops One';font-size:24px;color:#B8312A;border-bottom:2px solid #3A1A0E;padding-bottom:6px">{{ g.title }}</div>
             <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
-              <div style="padding:14px 0;border-bottom:1px dashed rgba(58,26,14,.3)">
-                <div style="font-weight:700;font-size:17px;line-height:1.3">{{ it.fr }}</div>
-                <div style="font-style:italic;font-weight:500;font-size:15px;margin-top:3px;opacity:.85">{{ it.en }}</div>
+              <div style="padding:10px 0;border-bottom:1px dashed rgba(58,26,14,.3)">
+                <div style="font-weight:700;font-size:16px;line-height:1.3">{{ it.fr }}</div>
+                <div style="font-style:italic;font-weight:500;font-size:14px;margin-top:2px;opacity:.8">{{ it.en }}</div>
               </div>
             </sc-for>
           </div>
         </sc-for>
       </div>
     </sc-if>
-    <div style="margin-top:48px;text-align:center;font-weight:600;font-size:12px;letter-spacing:.12em;opacity:.75">{{ L.prices }}</div>
+    <div style="margin-top:30px;text-align:center;font-weight:600;font-size:11px;letter-spacing:.12em;color:#F5E2BE;opacity:.6">{{ L.prices }}</div>
   </div>
 </section>
 
@@ -637,7 +648,7 @@ class Component extends DCLogic {
       introLabel: done ? "REVOIR L'ARRIVÉE" : "PASSER L'INTRO",
       skip: () => window.scrollTo({ top: done ? 0 : this.heroEnd(), behavior: 'smooth' }),
 
-      menuTabs: [['soir', 'DINNER'], ['midi', 'LUNCH']].map(([k, l]) => ({ label: l, ...sel(this.state.menu === k), bg: this.state.menu === k ? '#B8312A' : 'transparent', fg: this.state.menu === k ? '#F5E2BE' : '#3A1A0E', pick: () => this.setState({ menu: k }) })),
+      menuTabs: [['soir', 'DINNER'], ['midi', 'LUNCH']].map(([k, l]) => ({ label: l, ...sel(this.state.menu === k), bg: this.state.menu === k ? '#B8312A' : '#7A4624', fg: '#F5E2BE', pick: () => this.setState({ menu: k }) })),
       isSoir, isMidi: !isSoir,
       menuTitle: isSoir ? L.menuSoir : L.menuMidi,
       menuSub: isSoir ? L.subSoir : L.subMidi,
@@ -649,7 +660,7 @@ class Component extends DCLogic {
         { name: 'AMÉRIQUE', flame: 'FLAMBAGE FUMÉ', nameEn: 'AMERICA', flameEn: 'SMOKED FLAMBÉ', price: '32', fr: 'Rumsteck de bœuf, poitrine de porc, saucisse fumée, oignon rouge, poivron rouge, maïs grillé, le tout laqué à la sauce barbecue au bourbon.', en: 'Beef rump steak, pork belly, smoked sausage, red onion, red bell pepper and grilled corn, glazed with bourbon barbecue sauce.' },
         { name: 'CARAÏBES', flame: 'FLAMBAGE FUMÉ', nameEn: 'CARIBBEAN', flameEn: 'SMOKED FLAMBÉ', price: '36', fr: 'Noix de Saint-Jacques, gambas, poulpe, ananas frais, ail et thym. Beurre au rhum ambré, citron vert, gingembre et pointe de piment.', en: 'Scallops, king prawns, octopus, fresh pineapple, garlic and thyme, amber rum butter sauce with lime, ginger and a hint of chilli.' },
         { name: 'LA VEGGIE', flame: 'FLAMBAGE À L’ORIGAN', nameEn: 'THE VEGGIE', flameEn: 'OREGANO FLAMBÉ', price: '28', fr: 'Légumes de saison grillés, champignons, ananas caramélisé, halloumi, sauce satay au citron vert, cacahuètes torréfiées et coriandre fraîche.', en: 'Seasonal grilled vegetables, mushrooms, caramelised pineapple, halloumi, lime satay sauce, toasted peanuts and fresh coriander.' }
-      ]),
+      ]).map((sk, i) => ({ ...sk, tilt: ['rotate(-.5deg)', 'rotate(.4deg)', 'rotate(-.25deg)', 'rotate(.55deg)', 'rotate(-.4deg)'][i % 5] })),
       formulas: swap([
         { fr: 'PLAT SEUL', en: 'Main course only', price: '23 €' },
         { fr: 'ENTRÉE + PLAT ou PLAT + DESSERT', en: 'Starter + main or main + dessert', price: '29 €' },
