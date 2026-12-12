@@ -21,6 +21,24 @@ a{color:#B45A3C}a:hover{color:#8E4229}
 .rv{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.cov{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ip{position:absolute;inset:0;transform-style:preserve-3d}
+.ip-face{position:absolute;inset:0;border-radius:50px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ip-front{background:linear-gradient(150deg,#A49E95 0%,#4A4743 22%,#D6D0C6 48%,#4A4743 72%,#A49E95 100%);box-shadow:0 60px 90px -30px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.4)}
+.ip-bezel{position:absolute;inset:3px;border-radius:47px;background:#050505;padding:10px}
+.ip-screen{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#111}
+.ip-screen img{display:block;width:100%;height:auto;will-change:transform}
+.ip-island{position:absolute;top:11px;left:50%;width:90px;height:27px;margin-left:-45px;border-radius:20px;background:#000;z-index:3}
+.ip-glare{position:absolute;inset:0;border-radius:38px;background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 28%,rgba(255,255,255,0) 40%);pointer-events:none;z-index:2}
+.ip-btn{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#3A3835,#B8B1A6)}
+.ip-back{transform:rotateY(180deg);background:linear-gradient(150deg,#BDB3A5,#8F8576 40%,#C6BCAE 70%,#9A9082);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.ip-glass{position:absolute;inset:3px;border-radius:47px;background:linear-gradient(160deg,#E3D9CB,#C9BDAD 55%,#D8CDBE)}
+.ip-cam{position:absolute;top:20px;left:20px;width:118px;height:118px;border-radius:32px;background:linear-gradient(145deg,rgba(255,255,255,.35),rgba(0,0,0,.12));box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.ip-lens{position:absolute;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#1C2433 0 32%,#05070A 33% 46%,#6E6A64 47% 60%,#2B2926 61% 100%);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.ip-mark{position:absolute;left:0;right:0;top:46%;text-align:center;font-family:'Montserrat';font-weight:900;font-size:30px;letter-spacing:-.02em;color:rgba(46,36,27,.28)}
+@keyframes ipspin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes ipsway{0%,100%{transform:rotateY(-8deg) rotateX(2deg)}50%{transform:rotateY(8deg) rotateX(-1deg)}}
+@keyframes ipscroll{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(var(--shift))}}
 @keyframes marq{to{transform:translateX(-50%)}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(180,90,60,.45)}50%{box-shadow:0 0 0 10px rgba(180,90,60,0)}}
@@ -33,7 +51,7 @@ a{color:#B45A3C}a:hover{color:#8E4229}
 
 </head>
 <body>
-<div id="app">
+<div id="app"></div><template id="tpl">
 
 <div style="position:relative;min-height:100vh;background:#F4EEE4">
 
@@ -66,26 +84,7 @@ a{color:#B45A3C}a:hover{color:#8E4229}
       <div style="position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%) translateY({{ h2y }}) rotateX({{ h2rx }});opacity:{{ h2op }};backface-visibility:hidden;pointer-events:none">
         <div style="font-family:'Montserrat';font-weight:900;font-size:clamp(52px,11vw,170px);line-height:.9;letter-spacing:-.04em">En <span style="color:#B45A3C">48</span> heures.</div>
       </div>
-      <div style="position:absolute;z-index:3;left:50%;top:52%;width:calc(min(600px,72vh) * .4833);height:min(600px,72vh);transform:translate(-50%,-50%) translateY({{ phY }}) rotateX({{ phRX }}) scale({{ phS }});opacity:{{ phOp }};backface-visibility:hidden;border-radius:48px;background:#1B1510;padding:12px;box-shadow:0 40px 120px rgba(46,36,27,.35),inset 0 0 0 2px #3a2f25">
-        <div style="position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#000">
-          <sc-for list="{{ screens }}" as="sc" hint-placeholder-count="3">
-            <div style="position:absolute;inset:0;background:{{ sc.bg }};color:{{ sc.fg }};opacity:{{ sc.op }};transition:opacity .5s;display:flex;flex-direction:column;padding:44px 18px 18px;gap:10px;text-align:left">
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.12em"><span style="color:{{ sc.ac }}">{{ sc.brand }}</span><span style="padding:3px 8px;border:1px solid {{ sc.ac }};border-radius:99px;font-size:9px">FR | EN</span></div>
-              <div style="height:28%;border-radius:16px;background:{{ sc.hero }}"></div>
-              <div style="font-family:'Montserrat';font-weight:900;font-size:24px;line-height:1">{{ sc.title }}</div>
-              <div style="font-size:11px;opacity:.7">{{ sc.sub }}</div>
-              <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px">
-                <div style="display:flex;justify-content:space-between;font-size:12px;border-bottom:1px dashed {{ sc.line }};padding-bottom:6px"><span>{{ sc.i1 }}</span><b style="color:{{ sc.ac }}">{{ sc.p1 }}</b></div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;border-bottom:1px dashed {{ sc.line }};padding-bottom:6px"><span>{{ sc.i2 }}</span><b style="color:{{ sc.ac }}">{{ sc.p2 }}</b></div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;border-bottom:1px dashed {{ sc.line }};padding-bottom:6px"><span>{{ sc.i3 }}</span><b style="color:{{ sc.ac }}">{{ sc.p3 }}</b></div>
-              </div>
-              <div style="margin-top:auto;height:42px;border-radius:12px;background:{{ sc.ac }};color:{{ sc.btnFg }};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">{{ sc.cta }}</div>
-            </div>
-          </sc-for>
-          <div style="position:absolute;top:10px;left:50%;width:90px;height:26px;margin-left:-45px;border-radius:20px;background:#000"></div>
-        </div>
-      </div>
-      <div style="position:absolute;bottom:28px;left:0;right:0;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;letter-spacing:.2em;color:rgba(46,36,27,.6);opacity:{{ hintOp }}"><span>SCROLLEZ</span><span style="width:1px;height:34px;background:#B45A3C;animation:floaty 1.6s ease-in-out infinite"></span></div>
+      <div style="position:absolute;bottom:28px;left:0;right:0;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;letter-spacing:.2em;color:rgba(46,36,27,.6);opacity:{{ hintOp }}"><span>{{ hintTxt }}</span><span style="width:1px;height:34px;background:#B45A3C;animation:floaty 1.6s ease-in-out infinite"></span></div>
     </section>
   </div>
 
@@ -123,27 +122,49 @@ a{color:#B45A3C}a:hover{color:#8E4229}
     </div>
   </section>
 
-  <!-- Exemples -->
-  <section id="exemples" data-screen-label="Exemples" style="padding:120px 0 80px;overflow:hidden">
+  <!-- Exemples : carrousel 3D d'iPhones, on glisse à gauche / à droite -->
+  <section id="exemples" data-screen-label="Exemples" style="position:relative;padding:110px 0 80px;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 58%,#4A3426 0%,#1E1610 55%,#0F0B08 100%);color:#F4EEE4">
     <div class="rv" style="text-align:center;padding:0 24px">
-      <div style="font-size:14px;font-weight:600;letter-spacing:.28em;color:#B45A3C">EXEMPLES</div>
+      <div style="font-size:14px;font-weight:600;letter-spacing:.28em;color:#D98B6A">NOS DERNIÈRES MAQUETTES</div>
       <h2 style="margin:12px 0 0;font-family:'Montserrat';font-weight:900;font-size:clamp(36px,5.6vw,76px);line-height:1;letter-spacing:-.03em">Chaque lieu a<br>son caractère.</h2>
-      <p style="margin:18px auto 0;max-width:520px;font-size:17px;line-height:1.55;color:rgba(46,36,27,.65)">Bar de nuit, pizzeria, sushi, cuisine orientale… Le site prend la couleur de votre maison.</p>
+      <p style="margin:18px auto 0;max-width:520px;font-size:17px;line-height:1.55;color:rgba(244,238,228,.65)">Glissez pour les voir défiler. Touchez l’écran pour ouvrir la vraie maquette.</p>
     </div>
-    <div style="display:flex;justify-content:safe center;gap:22px;margin-top:60px;padding:20px 24px 40px;perspective:1400px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none">
-      <sc-for list="{{ examples }}" as="e" hint-placeholder-count="5">
-        <div class="rv" style="flex:none;width:220px;height:450px;border-radius:38px;background:#1B1510;padding:9px;box-shadow:0 30px 70px rgba(46,36,27,.25);transform:rotateY({{ e.ry }}) translateY({{ e.ty }});transition:transform .8s cubic-bezier(.2,.7,.2,1)">
-          <div style="width:100%;height:100%;border-radius:30px;overflow:hidden;background:{{ e.bg }};color:{{ e.fg }};display:flex;flex-direction:column;padding:34px 14px 14px;gap:9px">
-            <div style="font-size:10px;font-weight:700;letter-spacing:.16em;color:{{ e.ac }}">{{ e.kind }}</div>
-            <div style="height:130px;border-radius:14px;background:{{ e.hero }}"></div>
-            <div style="font-family:'Montserrat';font-weight:900;font-size:21px;line-height:1">{{ e.title }}</div>
-            <div style="height:7px;width:80%;border-radius:4px;background:{{ e.line }}"></div>
-            <div style="height:7px;width:60%;border-radius:4px;background:{{ e.line }}"></div>
-            <div style="height:7px;width:70%;border-radius:4px;background:{{ e.line }}"></div>
-            <div style="margin-top:auto;height:36px;border-radius:10px;background:{{ e.ac }}"></div>
+    <div ref="{{ covRef }}" class="cov" style="position:relative;height:{{ covH }};margin-top:34px;perspective:1700px;perspective-origin:50% 40%;touch-action:pan-y;cursor:{{ covCursor }}">
+      <div style="position:absolute;left:50%;top:0;width:0;height:100%;transform-style:preserve-3d;transform:scale({{ covS }});transform-origin:0 0">
+        <div style="position:absolute;left:-190px;top:560px;width:380px;height:60px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.55),transparent 70%);filter:blur(6px)"></div>
+        <sc-for list="{{ phones }}" as="ph" hint-placeholder-count="7">
+          <div data-i="{{ ph.i }}" style="position:absolute;left:-130px;top:0;width:260px;height:540px;transform-style:preserve-3d;transform:translateX({{ ph.x }}) translateZ({{ ph.z }}) rotateY({{ ph.ry }});opacity:{{ ph.op }};visibility:{{ ph.vis }}">
+            <div class="ip" style="animation:{{ ph.anim }}">
+              <div class="ip-face ip-front">
+                <span class="ip-btn" style="left:-3px;top:118px;height:30px"></span>
+                <span class="ip-btn" style="left:-3px;top:168px;height:58px"></span>
+                <span class="ip-btn" style="left:-3px;top:236px;height:58px"></span>
+                <span class="ip-btn" style="right:-3px;top:190px;height:90px;background:linear-gradient(90deg,#B8B1A6,#3A3835)"></span>
+                <div class="ip-bezel"><div class="ip-screen">
+                  <img data-dcsrc="{{ ph.src }}" alt="{{ ph.alt }}" draggable="false" style="--shift:{{ ph.shift }};animation:{{ ph.scroll }}">
+                  <div class="ip-island"></div>
+                  <div class="ip-glare"></div>
+                </div></div>
+              </div>
+              <div class="ip-face ip-back"><div class="ip-glass"></div><div class="ip-cam"><span class="ip-lens" style="left:10px;top:10px"></span><span class="ip-lens" style="left:10px;top:62px"></span><span class="ip-lens" style="left:62px;top:36px"></span><span style="position:absolute;left:76px;top:10px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#FFF6DA,#C9B98E)"></span></div><div class="ip-mark">SXM</div></div>
+            </div>
           </div>
-        </div>
-      </sc-for>
+        </sc-for>
+      </div>
+    </div>
+    <div style="text-align:center;padding:0 24px">
+      <div style="font-family:'Montserrat';font-weight:900;font-size:28px;letter-spacing:-.02em">{{ act.name }}</div>
+      <div style="margin-top:4px;font-size:15px;color:rgba(244,238,228,.6)">{{ act.kind }}</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px">
+        <button onClick="{{ covPrev }}" aria-label="Maquette précédente" style="width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(244,238,228,.3);background:transparent;color:#F4EEE4;font-size:20px;cursor:pointer">←</button>
+        <a href="{{ act.url }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:#D98B6A;color:#1E1610;font-weight:700;font-size:15px;text-decoration:none">Voir la maquette →</a>
+        <button onClick="{{ covNext }}" aria-label="Maquette suivante" style="width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(244,238,228,.3);background:transparent;color:#F4EEE4;font-size:20px;cursor:pointer">→</button>
+      </div>
+      <div style="display:flex;justify-content:center;gap:7px;margin-top:20px">
+        <sc-for list="{{ phones }}" as="ph" hint-placeholder-count="7">
+          <button onClick="{{ ph.pick }}" aria-label="{{ ph.name }}" style="width:{{ ph.dotW }};height:7px;border-radius:7px;border:0;padding:0;background:{{ ph.dot }};cursor:pointer;transition:width .3s,background .3s"></button>
+        </sc-for>
+      </div>
     </div>
   </section>
 
@@ -187,32 +208,32 @@ a{color:#B45A3C}a:hover{color:#8E4229}
     </div>
   </section>
 </div>
-</div>
+</template>
 <script>
-
 const React = { createRef: () => ({ current: null }) };
-class DCLogic { constructor(){ this.state = {}; } setState(n){ Object.assign(this.state, n); scheduleRender(); } }
-let comp, root, binds = [], pending = false;
+class DCLogic { constructor(){ this.state = {}; this.props = window.__DC_PROPS || {}; } setState(n){ if (typeof n === 'function') n = n(this.state, this.props); if (n) Object.assign(this.state, n); scheduleRender(); } }
+let comp, binds = [], pending = false, vals = {}, mounted = false;
 function scheduleRender(){ if (pending) return; pending = true; Promise.resolve().then(() => { pending = false; render(); }); }
-const H = /\{\{\s*([^}]+?)\s*\}\}/g;
-function look(ctx, path){ const parts = path.split('.'); let v = ctx[parts[0]]; for (let i = 1; i < parts.length; i++) v = v == null ? v : v[parts[i]]; return v; }
-function evalHole(ctx, e){ e = e.trim(); if (e === 'false') return false; if (e === 'true') return true; return look(ctx, e); }
+const H = /\{\{\s*([^}]+?)\s*\}\}/g, SOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+function look(ctx, path){ path = path.trim(); if (path === 'false') return false; if (path === 'true') return true; if (path === 'null') return null; if (/^-?\d+(\.\d+)?$/.test(path)) return +path; const parts = path.split('.'); let v = ctx[parts[0]]; for (let i = 1; i < parts.length; i++) v = v == null ? v : v[parts[i]]; return v; }
+const fill = (t, ctx) => t.replace(H, (_, e) => { const x = look(ctx, e); return x == null || x === false ? '' : x; });
 function compile(node, ctxFn){
-  if (node.nodeType === 3) { const t = node.nodeValue; if (H.test(t)) { H.lastIndex = 0; binds.push(() => { const v = t.replace(H, (_, e) => { const x = evalHole(ctxFn(), e); return x == null ? '' : x; }); if (node.nodeValue !== v) node.nodeValue = v; }); } return; }
+  if (node.nodeType === 3) { const t = node.nodeValue; H.lastIndex = 0; if (H.test(t)) binds.push(() => { const v = fill(t, ctxFn()); if (node.nodeValue !== v) node.nodeValue = v; }); return; }
   if (node.nodeType !== 1) return;
   const tag = node.tagName.toLowerCase();
+  if (tag === 'template') return;
   if (tag === 'sc-for') {
-    const listE = node.getAttribute('list').replace(/[{}\s]/g, ''), as = node.getAttribute('as');
+    const listE = node.getAttribute('list').replace(/[{}\s]/g, ''), as = node.getAttribute('as') || 'item', idx = node.getAttribute('index');
     const tpl = Array.from(node.childNodes).map(n => n.cloneNode(true));
     const anchor = document.createComment('for'); node.replaceWith(anchor);
-    let made = [];
+    const made = [];
     binds.push(() => {
       const list = look(ctxFn(), listE) || [];
       while (made.length < list.length) {
         const i = made.length, nodes = tpl.map(n => n.cloneNode(true));
-        const local = () => ({ ...ctxFn(), [as]: (look(ctxFn(), listE) || [])[i] });
-        const last = made.length ? made[made.length - 1].nodes.slice(-1)[0] : anchor;
-        let ref = last; nodes.forEach(n => { ref.after(n); ref = n; });
+        const local = () => { const c = ctxFn(); const o = Object.assign(Object.create(null), c); o[as] = (look(c, listE) || [])[i]; if (idx) o[idx] = i; return o; };
+        let ref = made.length ? made[made.length - 1].nodes[made[made.length - 1].nodes.length - 1] : anchor;
+        nodes.forEach(n => { ref.after(n); ref = n; });
         const start = binds.length; nodes.forEach(n => compile(n, local)); const mine = binds.splice(start);
         made.push({ nodes, mine });
       }
@@ -229,27 +250,46 @@ function compile(node, ctxFn){
     return;
   }
   for (const a of Array.from(node.attributes)) {
-    const name = a.name, val = a.value;
+    const name = a.name === 'data-dcsrc' ? 'src' : a.name, val = a.value;
+    if (name.startsWith('hint-')) { node.removeAttribute(name); continue; }
     if (!val.includes('{{')) continue;
-    if (name === 'ref') { const r = comp[val.replace(/[{}\s]/g, '')]; if (r) r.current = node; node.removeAttribute(name); continue; }
-    if (/^on/i.test(name)) { const e = val.replace(/[{}\s]/g, ''); node.removeAttribute(name); node.addEventListener(name.slice(2).toLowerCase(), ev => { const f = look(ctxFn(), e); if (typeof f === 'function') f(ev); }); continue; }
-    binds.push(() => { const v = val.replace(H, (_, e) => { const x = evalHole(ctxFn(), e); return x == null ? '' : x; }); if (node.getAttribute(name) !== v) node.setAttribute(name, v); });
+    node.removeAttribute(a.name);
+    if (name === 'ref') { const r = comp[val.replace(/[{}\s]/g, '')]; if (r && typeof r === 'object') r.current = node; continue; }
+    if (/^on/i.test(name)) { let ev = name.slice(2).toLowerCase(); if (ev === 'change' && /^(input|textarea)$/.test(tag)) ev = 'input'; const e = val.replace(/[{}\s]/g, ''); node.addEventListener(ev, x => { const f = look(ctxFn(), e); if (typeof f === 'function') f(x); }); continue; }
+    const sole = val.match(SOLE);
+    binds.push(() => {
+      const ctx = ctxFn();
+      if (name === 'value' && /^(input|textarea|select)$/.test(tag)) { const v = sole ? look(ctx, sole[1]) : fill(val, ctx); const s = v == null ? '' : String(v); if (node.value !== s) node.value = s; return; }
+      if (sole && !name.startsWith('aria-') && !name.startsWith('data-')) { const v = look(ctx, sole[1]); if (v === false || v == null) { node.removeAttribute(name); return; } if (v === true) { node.setAttribute(name, ''); return; } node.setAttribute(name, String(v)); return; }
+      const v = sole ? String(look(ctx, sole[1])) : fill(val, ctx); if (node.getAttribute(name) !== v) node.setAttribute(name, v);
+    });
   }
   Array.from(node.childNodes).forEach(c => compile(c, ctxFn));
 }
-let vals = {};
-function render(){ vals = comp.renderVals(); binds.forEach(f => f()); if (comp.componentDidUpdate && mounted) comp.componentDidUpdate(); }
-let mounted = false;
+function render(){ vals = comp.renderVals(); binds.forEach(f => f()); if (mounted && comp.componentDidUpdate) comp.componentDidUpdate(); }
 window.addEventListener('DOMContentLoaded', () => {
-  comp = new Component(); root = document.getElementById('app');
-  vals = comp.renderVals(); compile(root, () => vals); binds.forEach(f => f());
+  comp = new Component(); const root = document.getElementById('app'), tpl = document.getElementById('tpl');
+  const frag = document.createElement('div'); frag.appendChild(tpl.content.cloneNode(true));
+  vals = comp.renderVals(); compile(frag, () => vals); binds.forEach(f => f());
+  while (frag.firstChild) root.appendChild(frag.firstChild);
   mounted = true; comp.componentDidMount && comp.componentDidMount();
 });
 
 
+const SITES = [
+  ['le-spot', 'Le Spot', 'Bar & restaurant · Grand Case', '/shots/le-spot.jpg'],
+  ['memento', 'Memento', 'Food truck · Grand Case', '/shots/memento.jpg'],
+  ['blue-martini', 'Blue Martini', 'Bar de nuit · Grand Case', '/shots/blue-martini.jpg'],
+  ['chez-karim', 'Chez Karim', 'Cuisine orientale · Grand Case', '/shots/chez-karim.jpg'],
+  ['la-quintessence', 'La Quintessence', 'Pizzeria · Grand Case', '/shots/la-quintessence.jpg'],
+  ['le-samurai', 'Le Samouraï', 'Sushi & wok · Grand Case', '/shots/le-samurai.jpg'],
+  ['moka-cafe', 'MÖKA Café', 'Coffee & brunch · Grand Case', '/shots/moka-cafe.jpg']
+];
+
 class Component extends DCLogic {
-  state = { p1: 0, p2: 0, pp: 0, faq: 0, ms: 0 };
-  heroRef = React.createRef(); textRef = React.createRef(); rowRef = React.createRef(); priceRef = React.createRef();
+  state = { p1: 0, p2: 0, pp: 0, faq: 0, ms: 0, pos: 0, act: 0, drag: false, vw: 1200 };
+  heroRef = React.createRef(); textRef = React.createRef(); rowRef = React.createRef();
+  covRef = React.createRef(); priceRef = React.createRef();
   componentDidMount() {
     const prog = (r) => { const el = r.current; if (!el) return 0; const span = el.offsetHeight - window.innerHeight; return Math.max(0, Math.min(1, -el.getBoundingClientRect().top / (span || 1))); };
     this.onScroll = () => {
@@ -267,18 +307,19 @@ class Component extends DCLogic {
     this.onScroll();
 
     // Intro pilotée par gestes : un geste (swipe dans n'importe quel sens, tap, molette, flèche) = une étape, qui s'anime toute seule
-    const STOPS = [0, 0.2, 0.45, 0.58, 0.7, 0.88], KEY = 'p1', D = 900;
+    const STOPS = [0, 0.5, 1], KEY = 'p1', D = 850;
     const G = this.gs = { step: 0, busy: false, lastWheel: 0, x: null, y: null, fired: false };
     const heroEl = () => this.heroRef.current;
     const pinned = () => { const el = heroEl(); if (!el) return false; const t = el.getBoundingClientRect().top; return t >= -2 && window.scrollY <= el.offsetTop + 2; };
     const easeIO = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
     const tween = (to) => {
-      const from = this.state[KEY], t0 = performance.now(); G.busy = true;
-      const tick = (now) => { const k = Math.min(1, (now - t0) / D); this.setState({ [KEY]: from + (to - from) * easeIO(k) }); if (k < 1) requestAnimationFrame(tick); else setTimeout(() => { G.busy = false; }, 120); };
+      const from = this.state[KEY], t0 = performance.now(), id = (G.tid = (G.tid || 0) + 1); G.busy = true;
+      const tick = (now) => { if (id !== G.tid) return; const k = Math.min(1, (now - t0) / D); this.setState({ [KEY]: from + (to - from) * easeIO(k) }); if (k < 1) requestAnimationFrame(tick); else setTimeout(() => { if (id === G.tid) G.busy = false; }, 80); };
       requestAnimationFrame(tick);
     };
-    this.stepGo = (dir) => {
-      if (G.busy) return;
+    // un geste pendant une animation n'est pas perdu : il enchaîne vers l'étape suivante
+    this.stepGo = (dir, force) => {
+      if (G.busy && !force) return;
       const n = G.step + dir;
       if (n < 0) return;
       if (n >= STOPS.length) {  // fin de l'intro : la page se libère et descend à la suite
@@ -304,15 +345,15 @@ class Component extends DCLogic {
       const vertical = Math.abs(dy) >= Math.abs(dx), dir = vertical ? (dy > 0 ? 1 : -1) : 1;  // vers le haut = avance, vers le bas = recule, sur le côté = avance
       if (vertical && dir < 0 && G.step === 0) return;
       e.preventDefault();
-      if (!G.fired && Math.hypot(dx, dy) > 28) { G.fired = true; this.stepGo(dir); }
+      if (!G.fired && Math.hypot(dx, dy) > 28) { G.fired = true; this.stepGo(dir, true); }
     };
     this.onTouchEnd = () => { G.y = null; };
-    this.onTap = (e) => { if (!pinned() || (e.target.closest && e.target.closest('a,button,input,select,textarea,label'))) return; this.stepGo(1); };
+    this.onTap = (e) => { if (!pinned() || (e.target.closest && e.target.closest('a,button,input,select,textarea,label'))) return; this.stepGo(1, true); };
     this.onKey = (e) => {
       if (!pinned()) return;
       const dir = ['ArrowDown', 'PageDown', ' ', 'ArrowRight', 'Enter'].includes(e.key) ? 1 : ['ArrowUp', 'PageUp', 'ArrowLeft'].includes(e.key) ? -1 : 0;
       if (!dir || (dir < 0 && G.step === 0)) return;
-      e.preventDefault(); this.stepGo(dir);
+      e.preventDefault(); this.stepGo(dir, true);
     };
     window.addEventListener('wheel', this.onWheel, { passive: false });
     window.addEventListener('touchstart', this.onTouchStart, { passive: true });
@@ -329,30 +370,69 @@ class Component extends DCLogic {
       if (ms !== this.state.ms) this.setState({ ms });
     };
     if (this.rowRef.current) this.rowRef.current.addEventListener('scroll', this.onRow, { passive: true });
+    // Carrousel 3D : on glisse, il suit le doigt, puis se cale sur le téléphone le plus proche (qui fait un tour sur lui-même)
+    const N = SITES.length, SP = 210;
+    this.covTo = (target) => {
+      const from = this.state.pos, t0 = performance.now(), D = 650, id = (this.cvId = (this.cvId || 0) + 1);
+      const ease3 = (x) => 1 - Math.pow(1 - x, 3);
+      const tick = (now) => { if (id !== this.cvId) return; const k = Math.min(1, (now - t0) / D); const pos = from + (target - from) * ease3(k); this.setState(k < 1 ? { pos } : { pos: target, act: ((Math.round(target) % N) + N) % N }); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    };
+    this.covStep = (d) => { this.lastTouch = Date.now(); this.covTo(Math.round(this.state.pos) + d); };
+    this.covPick = (i) => { this.lastTouch = Date.now(); const cur = Math.round(this.state.pos), base = ((cur % N) + N) % N; let d = i - base; if (d > N / 2) d -= N; if (d < -N / 2) d += N; this.covTo(cur + d); };
+    const cov = this.covRef.current;
+    this.onCovDown = (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      this.cvId = (this.cvId || 0) + 1;
+      this.cd = { x: e.clientX, y: e.clientY, pos: this.state.pos, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, moved: false, horiz: null, id: e.pointerId };
+    };
+    this.onCovMove = (e) => {
+      const d = this.cd; if (!d || e.pointerId !== d.id) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (d.horiz === null && Math.hypot(dx, dy) > 6) d.horiz = Math.abs(dx) > Math.abs(dy);
+      if (!d.horiz) return;
+      d.moved = true; if (!this.state.drag) this.setState({ drag: true });
+      const sc = parseFloat(this.covScale || 1), now = performance.now();
+      d.v = (e.clientX - d.lx) / Math.max(1, now - d.lt); d.lx = e.clientX; d.lt = now;
+      this.setState({ pos: d.pos - dx / (SP * sc) });
+    };
+    this.onCovUp = (e) => {
+      const d = this.cd; if (!d || e.pointerId !== d.id) return; this.cd = null; this.lastTouch = Date.now();
+      if (!d.moved) {  // un simple tap (le doigt n'a presque pas bougé)
+        if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) return;
+        const el = e.target && e.target.closest ? e.target.closest('[data-i]') : null;
+        if (el) { const i = Number(el.getAttribute('data-i')); if (i === this.state.act && Math.abs(this.state.pos - Math.round(this.state.pos)) < .05) window.open('https://www.sxmwebsite.com/preview/' + SITES[i][0], '_blank', 'noopener'); else this.covPick(i); }
+        return;
+      }
+      const sc = parseFloat(this.covScale || 1), fling = -d.v * 70 / (SP * sc);
+      this.setState({ drag: false });
+      const moved = this.state.pos - d.pos + fling, step = Math.abs(moved) < 0.12 ? 0 : (moved > 0 ? 1 : -1);  // un glissé = un téléphone
+      this.covTo(Math.round(d.pos) + step);
+    };
+    if (cov) { cov.addEventListener('pointerdown', this.onCovDown); window.addEventListener('pointermove', this.onCovMove, { passive: true }); window.addEventListener('pointerup', this.onCovUp); window.addEventListener('pointercancel', this.onCovUp); }
+    this.onCovResize = () => this.setState({ vw: window.innerWidth });
+    window.addEventListener('resize', this.onCovResize); this.onCovResize();
+    // défile tout seul quand on le regarde et qu'on n'y touche pas
+    this.covSeen = false;
+    if ('IntersectionObserver' in window && cov) { this.covIo = new IntersectionObserver(es => { this.covSeen = es[0].isIntersecting; }, { threshold: 0.4 }); this.covIo.observe(cov); }
+    this.covTimer = setInterval(() => { if (this.covSeen && !this.cd && Date.now() - (this.lastTouch || 0) > 7000) this.covTo(Math.round(this.state.pos) + 1); }, 6500);
     this.io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); this.io.unobserve(e.target); } }), { threshold: 0.15 }) : null;
     this.watch = () => document.querySelectorAll('.rv:not(.in)').forEach(el => this.io ? this.io.observe(el) : el.classList.add('in'));
     setTimeout(this.watch, 60);
   }
   componentDidUpdate() { if (this.watch) setTimeout(this.watch, 30); }
-  componentWillUnmount() { if (this.rowRef.current) this.rowRef.current.removeEventListener('scroll', this.onRow); window.removeEventListener('wheel', this.onWheel); window.removeEventListener('touchstart', this.onTouchStart); window.removeEventListener('touchmove', this.onTouchMove); window.removeEventListener('touchend', this.onTouchEnd); window.removeEventListener('keydown', this.onKey); if (this.heroRef.current) this.heroRef.current.removeEventListener('click', this.onTap); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); if (this.io) this.io.disconnect(); }
+  componentWillUnmount() { clearInterval(this.covTimer); if (this.covIo) this.covIo.disconnect(); window.removeEventListener('pointermove', this.onCovMove); window.removeEventListener('pointerup', this.onCovUp); window.removeEventListener('pointercancel', this.onCovUp); window.removeEventListener('resize', this.onCovResize); if (this.rowRef.current) this.rowRef.current.removeEventListener('scroll', this.onRow); window.removeEventListener('wheel', this.onWheel); window.removeEventListener('touchstart', this.onTouchStart); window.removeEventListener('touchmove', this.onTouchMove); window.removeEventListener('touchend', this.onTouchEnd); window.removeEventListener('keydown', this.onKey); if (this.heroRef.current) this.heroRef.current.removeEventListener('click', this.onTap); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); if (this.io) this.io.disconnect(); }
   renderVals() {
     const { p1, p2, pp, ms } = this.state;
     const cl = (x) => Math.max(0, Math.min(1, x));
     const seg = (p, a, b) => cl((p - a) / (b - a));
     const ease = (x) => 1 - Math.pow(1 - x, 3);
 
-    // Hero : titre → téléphone qui monte → « 450 € » → téléphone → « En 48 heures »
+    // Hero : titre → « 450 € » → « En 48 heures » (un geste par étape)
     // roue : l'écran qui sort bascule vers l'arrière en montant, le suivant arrive de dessous en même temps
     const io = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    const t1 = io(seg(p1, 0.04, 0.16)), t2 = io(seg(p1, 0.27, 0.39)), t3 = io(seg(p1, 0.76, 0.88)), t4 = io(seg(p1, 0.94, 1));
+    const t1 = io(seg(p1, 0.05, 0.45)), t2 = io(seg(p1, 0.55, 0.95));
     const wy = (tin, tout) => ((1 - tin) * 24 - tout * 24).toFixed(2) + 'vh', wr = (tin, tout) => (-(1 - tin) * 80 + tout * 80).toFixed(1) + 'deg';
-    const scr = p1 < 0.52 ? 0 : p1 < 0.64 ? 1 : 2;
-    const S = [
-      { brand: 'LE BAR', bg: '#05070C', fg: '#F2EFE8', ac: '#82CEE8', hero: 'radial-gradient(ellipse at 50% 30%,#16294A,#05070C)', title: 'Eat, drink, party.', sub: 'Mar–Dim · 18h–2h', i1: 'Tartine', i2: 'Burger', i3: 'Cocktail', p1: '14', p2: '18', p3: '12', line: 'rgba(242,239,232,.2)', cta: 'Réserver', btnFg: '#05070C' },
-      { brand: 'PIZZERIA', bg: '#0B0B0B', fg: '#F5EFE6', ac: '#D7262E', hero: 'linear-gradient(45deg,#D7262E 25%,#F5EFE6 25% 50%,#D7262E 50% 75%,#F5EFE6 75%) 0 0/24px 24px', title: 'Don’t touch my pizza.', sub: '7j/7 · 16h–22h30', i1: 'Margherita', i2: 'Burrata', i3: 'Calzone', p1: '16', p2: '28', p3: '23', line: 'rgba(245,239,230,.2)', cta: 'Commander', btnFg: '#fff' },
-      { brand: 'SUSHI', bg: '#FAF7F2', fg: '#1A1A1A', ac: '#C1121F', hero: 'radial-gradient(circle at 50% 50%,#C1121F 0 38%,#FAF7F2 39%)', title: 'Sushi, wok & grill.', sub: 'Tous les soirs · 18h–22h', i1: 'SXM Roll', i2: 'Pad Thaï', i3: 'Plateau', p1: '25', p2: '23', p3: '40', line: 'rgba(26,26,26,.15)', cta: 'Réserver', btnFg: '#fff' }
-    ];
-    const screens = S.map((s, i) => ({ ...s, op: i === scr ? 1 : 0 }));
 
     // Manifeste : les mots s'allument
     // les mots précédés de * s'allument en terracotta
@@ -369,13 +449,22 @@ class Component extends DCLogic {
       { n: '04', t: 'En ligne en 48 h', d: 'Sur votre nom de domaine, prêt à partager sur Insta, Google et WhatsApp.' }
     ].map((s, i) => { const act = ms === i; return { ...s, go: () => this.cardStep(act ? i + 1 : i), pick: () => this.cardStep(i), dotW: act ? '28px' : '8px', dot: act ? '#D98B6A' : 'rgba(244,238,228,.25)', bg: act ? '#F4EEE4' : 'rgba(244,238,228,.06)', fg: act ? '#2E241B' : '#F4EEE4', num: act ? '#B45A3C' : 'rgba(244,238,228,.25)', sc: act ? 1 : 0.94, op: act ? 1 : 0.6 }; });
 
-    const examples = [
-      { kind: 'BAR DE NUIT', title: 'Every night has its sound', bg: '#05070C', fg: '#F2EFE8', ac: '#82CEE8', hero: 'radial-gradient(ellipse at 50% 30%,#16294A,#05070C)', line: 'rgba(242,239,232,.18)' },
-      { kind: 'CUISINE ORIENTALE', title: 'Le shawarma de Grand Case', bg: '#161A31', fg: '#F6EBD9', ac: '#F7B733', hero: 'linear-gradient(180deg,#7A1616,#3A0E12)', line: 'rgba(246,235,217,.18)' },
-      { kind: 'PIZZERIA', title: 'Le tour de l’île', bg: '#0B0B0B', fg: '#F5EFE6', ac: '#D7262E', hero: 'linear-gradient(45deg,#D7262E 25%,#F5EFE6 25% 50%,#D7262E 50% 75%,#F5EFE6 75%) 0 0/20px 20px', line: 'rgba(245,239,230,.18)' },
-      { kind: 'SUSHI & WOK', title: 'Rolls signatures', bg: '#FAF7F2', fg: '#1A1A1A', ac: '#C1121F', hero: 'radial-gradient(circle at 50% 50%,#C1121F 0 36%,#FAF7F2 37%)', line: 'rgba(26,26,26,.12)' },
-      { kind: 'FOOD TRUCK', title: 'Fresh & local fish only', bg: '#3358B5', fg: '#F7F0DF', ac: '#F6C21C', hero: 'linear-gradient(180deg,#3358B5 60%,#1A8A9E 60% 75%,#EADBB8 75%)', line: 'rgba(247,240,223,.25)' }
-    ].map((e, i) => ({ ...e, ry: ((i - 2) * -8) + 'deg', ty: (Math.abs(i - 2) * 18) + 'px' }));
+    const { pos, act, drag, vw } = this.state, N = SITES.length, SP = 210;
+    const covS = Math.min(1, (vw || 1200) / 560); this.covScale = covS;
+    const SHIFT = -(236 * 3770 / 507 - 516);
+    const phones = SITES.map(([slug, name, kind, src], i) => {
+      let d = i - pos; d = ((d % N) + N + N / 2) % N - N / 2;
+      const a = Math.abs(d), on = i === act && !drag && Math.abs(pos - Math.round(pos)) < 0.01;
+      return {
+        i, name, src, alt: 'Maquette du site ' + name,
+        x: (d * SP - Math.sign(d) * Math.max(0, a - 1) * 40).toFixed(1) + 'px', z: (-a * 190).toFixed(1) + 'px', ry: (Math.max(-62, Math.min(62, -d * 42))).toFixed(1) + 'deg',
+        op: Math.max(0, Math.min(1, 2.6 - a)).toFixed(3), vis: a > 2.7 ? 'hidden' : 'visible',
+        anim: on ? 'ipspin 1.15s cubic-bezier(.3,.7,.2,1) both, ipsway 6s ease-in-out 1.15s infinite' : 'none',
+        scroll: on ? 'ipscroll 16s ease-in-out 1.6s infinite alternate' : 'none', shift: SHIFT.toFixed(0) + 'px',
+        dotW: i === act ? '22px' : '7px', dot: i === act ? '#D98B6A' : 'rgba(244,238,228,.3)', pick: () => this.covPick(i)
+      };
+    });
+    const A = SITES[act];
 
     const included = ['Design sur-mesure à votre identité', 'Pensé pour le téléphone', 'Version française et anglaise', 'Carte, horaires et infos pratiques', 'Réservations & commandes sur WhatsApp', 'Mise en ligne en 48 h'].map(t => ({ t }));
     const faqDefs = [
@@ -390,11 +479,12 @@ class Component extends DCLogic {
       heroRef: this.heroRef, textRef: this.textRef, rowRef: this.rowRef, priceRef: this.priceRef,
       h1op: (1 - t1).toFixed(3), h1y: wy(1, t1), h1rx: wr(1, t1),
       prOp: (t1 * (1 - t2)).toFixed(3), prY: wy(t1, t2), prRX: wr(t1, t2),
-      phY: ((1 - t2) * 50 - t3 * 36).toFixed(2) + 'vh', phRX: (-(1 - t2) * 60 + t3 * 60).toFixed(1) + 'deg', phS: (0.9 + 0.1 * t2 - 0.1 * t3).toFixed(3), phOp: (t2 * (1 - t3)).toFixed(3),
-      h2op: (t3 * (1 - t4)).toFixed(3), h2y: wy(t3, t4), h2rx: wr(t3, t4), glow: (0.12 + 0.18 * t2 * (1 - t3)).toFixed(3), hintOp: (1 - seg(p1, 0, 0.06)).toFixed(3),
-      screens, words, steps,
+      h2op: t2.toFixed(3), h2y: wy(t2, 0), h2rx: wr(t2, 0), glow: (0.12 + 0.18 * t1).toFixed(3),
+      hintOp: '1', hintTxt: p1 > 0.95 ? 'GLISSEZ POUR LA SUITE' : 'TOUCHEZ OU GLISSEZ',
+      words, steps,
       prevStep: () => this.cardStep(ms - 1), nextStep: () => this.cardStep(ms + 1), prevOp: ms > 0 ? 1 : 0.3, nextOp: ms < 3 ? 1 : 0.3,
-      examples, included, faq,
+      phones, act: { name: A[1], kind: A[2], url: 'https://www.sxmwebsite.com/preview/' + A[0] }, covRef: this.covRef, covS: covS.toFixed(4), covH: Math.round(600 * covS + 20) + 'px', covCursor: drag ? 'grabbing' : 'grab', covPrev: () => this.covStep(-1), covNext: () => this.covStep(1),
+      included, faq,
       price: Math.round(450 * ease(pp))
     };
   }
