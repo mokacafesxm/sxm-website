@@ -527,7 +527,7 @@ class Component extends DCLogic {
       bobY: moving ? (Math.sin(p * 260) * 2.5).toFixed(2) + 'px' : '0px',
       hatchDeg: (open * 118) + 'deg',
       openOpacity: open, chalkOpacity: seg(0.6, 0.7),
-      headOpacity: narrow ? 1 - seg(0.6, 0.7) : 1, headY: (narrow ? -30 * seg(0.6, 0.7) : 0) + 'px',
+      headOpacity: narrow ? 1 - seg(0.42, 0.56) : 1, headY: (narrow ? -40 * seg(0.42, 0.56) : 0) + 'px',
       hintOpacity: 1 - seg(0.02, 0.08),
       introLabel: done ? "Revoir l'arrivée" : "Passer l'intro",
       skip: () => window.scrollTo({ top: done ? 0 : this.heroEnd(), behavior: 'smooth' }),
