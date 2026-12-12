@@ -19,7 +19,7 @@ body{margin:0;background:#05070C;color:#F2EFE8;font-family:'Inter',sans-serif;-w
 a{color:#82CEE8}
 .bm-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 20px 4px;scroll-padding-left:20px}
 .bm-row::-webkit-scrollbar{display:none}
-.bm-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 40px 2px 0;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.bm-chips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 40px 2px 0;margin-right:-4px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
 .bm-chips::-webkit-scrollbar{display:none}
 @keyframes flick{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}97%{opacity:1}}
 @keyframes stepUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
@@ -190,7 +190,7 @@ html{scroll-behavior:smooth}
             <div style="font-family:'Oswald';font-size:13px;letter-spacing:.2em;color:#82CEE8;margin-bottom:10px">{{ L.day }}</div>
             <div class="bm-chips">
               <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
-                <button onClick="{{ d.pick }}" disabled="{{ d.closed }}" aria-pressed="{{ d.on }}" style="flex:none;width:56px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid {{ d.bd }};background:{{ d.bg }};color:{{ d.fg }};cursor:pointer;opacity:{{ d.op }}"><span style="font-family:'Oswald';font-size:11px;letter-spacing:.1em">{{ d.dow }}</span><span style="font-family:'Oswald';font-weight:600;font-size:20px">{{ d.num }}</span></button>
+                <button onClick="{{ d.pick }}" disabled="{{ d.closed }}" aria-pressed="{{ d.on }}" style="flex:none;scroll-snap-align:start;width:56px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid {{ d.bd }};background:{{ d.bg }};color:{{ d.fg }};cursor:pointer;opacity:{{ d.op }}"><span style="font-family:'Oswald';font-size:11px;letter-spacing:.1em">{{ d.dow }}</span><span style="font-family:'Oswald';font-weight:600;font-size:20px">{{ d.num }}</span></button>
               </sc-for>
             </div>
           </div>
@@ -198,7 +198,7 @@ html{scroll-behavior:smooth}
             <div style="font-family:'Oswald';font-size:13px;letter-spacing:.2em;color:#82CEE8;margin-bottom:10px">{{ L.time }}</div>
             <div class="bm-chips">
               <sc-for list="{{ slots }}" as="s" hint-placeholder-count="6">
-                <button onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="flex:none;min-height:42px;padding:0 14px;border-radius:99px;border:1.5px solid {{ s.bd }};background:{{ s.bg }};color:{{ s.fg }};font-family:'Oswald';font-size:16px;letter-spacing:.04em;cursor:pointer">{{ s.t }}</button>
+                <button onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="flex:none;scroll-snap-align:start;white-space:nowrap;min-height:42px;padding:0 14px;border-radius:99px;border:1.5px solid {{ s.bd }};background:{{ s.bg }};color:{{ s.fg }};font-family:'Oswald';font-size:16px;letter-spacing:.04em;cursor:pointer">{{ s.t }}</button>
               </sc-for>
             </div>
           </div>
