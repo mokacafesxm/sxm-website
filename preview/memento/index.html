@@ -358,66 +358,136 @@ class Component extends DCLogic {
     try { const nl = (navigator.language || 'fr').toLowerCase(); if (!nl.startsWith('fr')) this.setState({ lang: 'en' }); } catch (e) {}
     this.onResize = () => { this.setState({ vw: window.innerWidth, vh: window.innerHeight }); this.onScroll(); };
     this.onScroll = () => {};
-    // Intro pilotée par gestes : un geste (swipe dans n'importe quel sens, tap, molette, flèche) = une étape, qui s'anime toute seule
-    const STOPS = [0, 0.4, 1], KEY = 'p', D = 950;
-    const G = this.gs = { step: 0, busy: false, lastWheel: 0, x: null, y: null, fired: false };
+    // Intro pilotée par gestes : la progression suit le doigt en continu (1:1), garde son élan au lâcher
+    // et se pose sur l'étape la plus proche avec un ressort amorti ; au-delà de la dernière étape, le même geste fait défiler la page.
+    const STOPS = [0, 0.4, 1], KEY = 'p', DIST = 0.85;  // DIST : fraction de la hauteur d'écran pour parcourir toute l'intro
+    const G = this.gs = { pos: this.state[KEY] || 0, vel: 0, mode: 'idle', target: 0, raf: 0, drag: null, wheelT: 0, wheelVel: 0, lastWheelAt: 0, scrollVel: 0 };
     const heroEl = () => this.heroRef.current;
     const pinned = () => { const el = heroEl(); if (!el) return false; const t = el.getBoundingClientRect().top; return t >= -2 && window.scrollY <= el.offsetTop + 2; };
-    const easeIO = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    const tween = (to) => {
-      const from = this.state[KEY], t0 = performance.now(), id = (G.tid = (G.tid || 0) + 1); G.busy = true;
-      const tick = (now) => { if (id !== G.tid) return; const k = Math.min(1, (now - t0) / D); this.setState({ [KEY]: from + (to - from) * easeIO(k) }); if (k < 1) requestAnimationFrame(tick); else setTimeout(() => { if (id === G.tid) G.busy = false; }, 80); };
-      requestAnimationFrame(tick);
-    };
-    // un geste pendant une animation n'est pas perdu : il enchaîne vers l'étape suivante
-    this.stepGo = (dir, force) => {
-      if (G.busy && !force) return;
-      const n = G.step + dir;
-      if (n < 0) return;
-      if (n >= STOPS.length) {  // fin de l'intro : la page se libère et descend à la suite
-        const el = heroEl(); if (!el) return;
-        G.busy = true; window.scrollTo({ top: el.offsetTop + el.offsetHeight, behavior: 'smooth' });
-        setTimeout(() => { G.busy = false; }, 700); return;
+    const span = () => Math.max(320, window.innerHeight * DIST);
+    const heroTop = () => { const el = heroEl(); return el ? el.offsetTop : 0; };
+    const pageStart = () => { const el = heroEl(); return el ? el.offsetTop + el.offsetHeight : window.innerHeight; };
+    const last = STOPS[STOPS.length - 1];
+    // élastique doux aux bords (comme iOS) : on peut tirer un peu au-delà, ça résiste de plus en plus
+    const rubber = (x) => x < 0 ? -0.12 * (1 - Math.exp(x / 0.12)) : x;
+    let shown = -1;
+    const paint = () => { const v = Math.round(G.pos * 10000) / 10000; if (v !== shown) { shown = v; this.setState({ [KEY]: Math.max(-0.12, v) }); } };
+    const nearest = (x) => STOPS.reduce((b, s) => Math.abs(s - x) < Math.abs(b - x) ? s : b, STOPS[0]);
+    const nextStop = (x, dir) => dir > 0 ? (STOPS.find(s => s > x + 0.02) ?? null) : ([...STOPS].reverse().find(s => s < x - 0.02) ?? STOPS[0]);
+    // boucle unique : ressort amorti (pos/vel) ou élan de défilement de page
+    const loop = () => {
+      G.raf = 0;
+      const now = performance.now(), dt = Math.min(0.032, ((now - (G.t || now)) / 1000) || 0.016); G.t = now;
+      let alive = false;
+      if (G.mode === 'spring') {
+        const k = 210, c = 2 * Math.sqrt(k) * 0.92;  // très légèrement sous-amorti : arrivée douce, sans rebond visible
+        const sub = 4, h = dt / sub;
+        for (let i = 0; i < sub; i++) { const a = -k * (G.pos - G.target) - c * G.vel; G.vel += a * h; G.pos += G.vel * h; }
+        if (Math.abs(G.pos - G.target) < 0.0005 && Math.abs(G.vel) < 0.005) { G.pos = G.target; G.vel = 0; G.mode = 'idle'; } else alive = true;
+        paint();
       }
-      G.step = n; tween(STOPS[n]);
+      if (G.mode === 'coast') {  // élan qui continue dans la page après la fin de l'intro
+        G.scrollVel *= Math.exp(-dt / 0.32);
+        if (Math.abs(G.scrollVel) > 30) { window.scrollBy(0, G.scrollVel * dt); alive = true; } else G.mode = 'idle';
+      }
+      if (alive) G.raf = requestAnimationFrame(loop); else G.t = 0;
     };
+    const kick = () => { if (!G.raf) { G.t = performance.now(); G.raf = requestAnimationFrame(loop); } };
+    const springTo = (target, vel) => { G.target = target; if (vel != null) G.vel = vel; G.mode = 'spring'; kick(); };
+    const settle = (vel) => {  // choisit l'étape d'arrivée d'après l'endroit où l'élan emmènerait
+      const projected = G.pos + vel * 0.22;
+      if (projected > last + 0.18 && vel > 0.4) {  // lancé assez fort vers la suite : on finit l'intro et on glisse dans la page
+        springTo(last, vel);
+        G.scrollVel = Math.min(2600, vel * span() * 0.9); setTimeout(() => { if (G.mode === 'idle' || G.mode === 'spring') { G.mode = 'coast'; kick(); } }, 260);
+        return;
+      }
+      springTo(nearest(Math.min(last, Math.max(STOPS[0], projected))), vel);
+    };
+    this.stepGo = (dir) => {
+      const n = nextStop(G.mode === 'spring' ? G.target : G.pos, dir);
+      if (n == null) { window.scrollTo({ top: pageStart(), behavior: 'smooth' }); return; }
+      springTo(n);
+    };
+    // --- doigt ---
+    this.onTouchStart = (e) => {
+      const t = e.touches[0]; if (e.touches.length > 1) { G.drag = null; return; }
+      if (!pinned()) { G.drag = null; return; }
+      G.mode = G.mode === 'coast' ? 'idle' : G.mode;
+      G.drag = { x: t.clientX, y: t.clientY, pos0: G.mode === 'spring' ? G.pos : G.pos, decided: false, own: false, scroll0: window.scrollY, samples: [[performance.now(), G.pos]] };
+    };
+    this.onTouchMove = (e) => {
+      const d = G.drag; if (!d) return;
+      const t = e.touches[0], dx = d.x - t.clientX, dy = d.y - t.clientY;
+      if (!d.decided) {
+        if (Math.hypot(dx, dy) < 4) return;
+        d.decided = true;
+        // intro terminée et on pousse vers la suite : on laisse le navigateur faire défiler la page normalement
+        const forward = Math.abs(dy) >= Math.abs(dx) ? dy > 0 : dx > 0;
+        d.own = !(G.pos >= last - 0.001 && forward);
+        if (!d.own) { G.drag = null; return; }
+        G.mode = 'drag'; G.vel = 0; d.pos0 = G.pos;
+      }
+      e.preventDefault();
+      // vers le haut ou vers la gauche = avance, vers le bas ou la droite = recule : on peut bouger dans tous les sens
+      const delta = (d.y - t.clientY) + (d.x - t.clientX) * 0.8;
+      const raw = d.pos0 + delta / span();
+      if (raw > last) {  // au-delà de la fin : le doigt fait défiler la page, toujours en 1:1
+        G.pos = last; window.scrollTo(0, Math.max(0, heroTop() + (raw - last) * span()));
+      } else {
+        if (window.scrollY > heroTop()) window.scrollTo(0, heroTop());
+        G.pos = rubber(raw);
+      }
+      const now = performance.now(); d.samples.push([now, raw]); while (d.samples.length > 2 && now - d.samples[0][0] > 90) d.samples.shift();
+      paint();
+    };
+    this.onTouchEnd = () => {
+      const d = G.drag; G.drag = null; if (!d || !d.own || G.mode !== 'drag') return;
+      const s = d.samples, a = s[0], b = s[s.length - 1], dt = (b[0] - a[0]) / 1000;
+      const held = performance.now() - b[0] > 80;  // doigt immobilisé avant de lâcher : pas d'élan
+      const vel = !held && dt > 0.008 ? Math.max(-8, Math.min(8, (b[1] - a[1]) / dt)) : 0;
+      const raw = b[1];
+      if (raw > last + 0.001) {  // lâché dans la page : l'élan continue à faire défiler
+        G.pos = last; G.vel = 0; paint(); G.scrollVel = Math.max(0, vel * span()); G.mode = 'coast'; kick(); return;
+      }
+      settle(vel);
+    };
+    // --- molette / trackpad : même principe, la molette fait avancer l'intro au fil du défilement ---
     this.onWheel = (e) => {
       if (!pinned()) return;
-      const dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0; if (!dir) return;
-      if (dir < 0 && G.step === 0) return;
+      const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+      if (dy > 0 && G.pos >= last - 0.001 && G.mode !== 'spring') return;  // intro finie : la page défile normalement
+      if (dy < 0 && G.pos <= STOPS[0] + 0.001 && G.mode !== 'spring') return;
       e.preventDefault();
-      const now = performance.now(), gap = now - G.lastWheel; G.lastWheel = now;
-      if (G.busy || gap < 180) return;  // l'inertie d'un gros scroll ne compte que pour un geste
-      this.stepGo(dir);
+      const now = performance.now();
+      const step = dy / (span() * 1.15);
+      if (G.mode === 'spring') G.pos = G.pos;  // on reprend la main là où en est l'animation
+      G.mode = 'drag';
+      G.pos = Math.max(STOPS[0] - 0.04, Math.min(last, G.pos + step));
+      const gap = Math.max(8, now - G.lastWheelAt); G.lastWheelAt = now;
+      G.wheelVel = G.wheelVel * 0.6 + (step / (gap / 1000)) * 0.4;
+      paint();
+      clearTimeout(G.wheelT);
+      G.wheelT = setTimeout(() => { if (G.mode === 'drag' && !G.drag) settle(Math.max(-4, Math.min(4, G.wheelVel * 0.5))); G.wheelVel = 0; }, 120);
     };
-    this.onTouchStart = (e) => { G.x = e.touches[0].clientX; G.y = e.touches[0].clientY; G.fired = false; };
-    this.onTouchMove = (e) => {
-      if (G.y == null || !pinned()) return;
-      const dx = G.x - e.touches[0].clientX, dy = G.y - e.touches[0].clientY;
-      const vertical = Math.abs(dy) >= Math.abs(dx), dir = vertical ? (dy > 0 ? 1 : -1) : 1;  // vers le haut = avance, vers le bas = recule, sur le côté = avance
-      if (vertical && dir < 0 && G.step === 0) return;
-      e.preventDefault();
-      if (!G.fired && Math.hypot(dx, dy) > 28) { G.fired = true; this.stepGo(dir, true); }
-    };
-    this.onTouchEnd = () => { G.y = null; };
-    this.onTap = (e) => { if (!pinned() || (e.target.closest && e.target.closest('a,button,input,select,textarea,label'))) return; this.stepGo(1, true); };
+    this.onTap = (e) => { if (!pinned() || (e.target.closest && e.target.closest('a,button,input,select,textarea,label'))) return; this.stepGo(1); };
     this.onKey = (e) => {
       if (!pinned()) return;
       const dir = ['ArrowDown', 'PageDown', ' ', 'ArrowRight', 'Enter'].includes(e.key) ? 1 : ['ArrowUp', 'PageUp', 'ArrowLeft'].includes(e.key) ? -1 : 0;
-      if (!dir || (dir < 0 && G.step === 0)) return;
-      e.preventDefault(); this.stepGo(dir, true);
+      if (!dir || (dir < 0 && G.pos <= STOPS[0] + 0.001)) return;
+      e.preventDefault(); this.stepGo(dir);
     };
     window.addEventListener('wheel', this.onWheel, { passive: false });
     window.addEventListener('touchstart', this.onTouchStart, { passive: true });
     window.addEventListener('touchmove', this.onTouchMove, { passive: false });
     window.addEventListener('touchend', this.onTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', this.onTouchEnd, { passive: true });
     window.addEventListener('keydown', this.onKey);
     if (heroEl()) heroEl().addEventListener('click', this.onTap);
     window.addEventListener('resize', this.onResize);
     window.addEventListener('scroll', this.onScroll, { passive: true });
     this.onScroll();
   }
-  componentWillUnmount() { window.removeEventListener('wheel', this.onWheel); window.removeEventListener('touchstart', this.onTouchStart); window.removeEventListener('touchmove', this.onTouchMove); window.removeEventListener('touchend', this.onTouchEnd); window.removeEventListener('keydown', this.onKey); if (this.heroRef.current) this.heroRef.current.removeEventListener('click', this.onTap); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); }
+  componentWillUnmount() { cancelAnimationFrame(this.gs && this.gs.raf); window.removeEventListener('wheel', this.onWheel); window.removeEventListener('touchstart', this.onTouchStart); window.removeEventListener('touchmove', this.onTouchMove); window.removeEventListener('touchend', this.onTouchEnd); window.removeEventListener('touchcancel', this.onTouchEnd); window.removeEventListener('keydown', this.onKey); if (this.heroRef.current) this.heroRef.current.removeEventListener('click', this.onTap); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); }
   heroEnd() { const el = this.heroRef.current; return el ? el.offsetTop + el.offsetHeight - window.innerHeight : 0; }
   goTo(id, e) {
     if (e) e.preventDefault();
