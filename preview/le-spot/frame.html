@@ -1,13 +1,175 @@
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le Spot — Preview SXM Website</title><meta name="robots" content="noindex"><link rel="icon" href="/logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@500;600&display=swap" rel="stylesheet">
-<style>body{margin:0;min-height:100vh;background:#F4EEE4;color:#2E241B;font-family:Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:64px;padding:32px;box-sizing:border-box}
-.l{max-width:340px}.l img{height:48px}.k{margin-top:28px;font-size:13px;font-weight:600;letter-spacing:.28em;color:#B45A3C}h1{margin:10px 0 0;font-family:Montserrat;font-weight:900;font-size:44px;line-height:1;letter-spacing:-.03em}p{font-size:16px;line-height:1.55;color:rgba(46,36,27,.7)}
-a.b{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;background:#B45A3C;color:#fff;text-decoration:none;font-weight:700}
-.ph{width:414px;height:868px;padding:12px;border-radius:58px;background:#111;box-shadow:0 0 0 2px #3a3a3a,0 40px 100px rgba(46,36,27,.35);position:relative;flex:none;box-sizing:border-box}
-.ph:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000;z-index:2}
-.ph iframe{width:390px;height:844px;border:0;border-radius:46px;display:block;background:#fff}
-.ph{transform-origin:center}</style></head>
-<body><div class="l"><a href="/"><img src="/logo.png" alt="SXM Website"></a><div class="k">PREVIEW</div><h1>Le Spot</h1><p>Voici à quoi ressemblera votre site sur le téléphone de vos clients. Scrollez dans l'écran, tout est cliquable.</p><a class="b" href="https://wa.me/590690693538" target="_blank" rel="noopener">Je le veux · 450 €</a></div>
-<div class="ph"><iframe src="/preview/le-spot/?full" title="Le Spot"></iframe></div><script>function fit(){var s=Math.min(1,(innerHeight-48)/868),p=document.querySelector(".ph");p.style.transform="scale("+s+")";p.style.margin=(-(868*(1-s))/2)+"px "+(-(414*(1-s))/2)+"px"}fit();addEventListener("resize",fit)</script></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EEE4">
+<title>Le Spot, ton nouveau site</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* À CHANGER POUR CHAQUE CLIENT : nom, prix, date limite, lien SumUp */
+window.SXM_OFFRE = {
+  "nom": "Le Spot",
+  "prix": 450,
+  "fin": "2026-12-30T18:00:00-04:00",
+  "paiement": "https://pay.sumup.com/p/s/XJM1PN5HUX",
+  "whatsapp": "590690693538"
+};
+</script>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#F4EEE4;color:#2E241B;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #D98B6A;outline-offset:3px}
+main{height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));gap:12px}
+.tete{text-align:center}
+h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:26px;line-height:1.1;letter-spacing:-.03em}
+.aide{font-size:14px;line-height:1.4;color:#6B5B4C;margin-top:4px}
+.zone{flex:1;min-height:0;width:100%;position:relative}
+/* iPhone dessiné à taille réelle (414 x 868) puis réduit pour tenir dans l'écran */
+.tel{position:absolute;left:50%;top:50%;width:414px;height:868px;margin:-434px 0 0 -207px;transform:scale(var(--e,.6));padding:12px;border-radius:64px;background:#0B0B0C;box-shadow:0 0 0 2px #55504A,0 34px 60px -20px rgba(46,36,27,.55)}
+.ecran{position:relative;width:390px;height:844px;border-radius:52px;overflow:hidden;background:#3A1A0C}
+.haut{height:54px;display:flex;justify-content:space-between;align-items:center;padding:4px 32px 0 40px;color:#fff;font:600 16px -apple-system,system-ui,sans-serif}
+.ile{position:absolute;top:12px;left:50%;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#000}
+iframe{display:block;width:390px;height:790px;border:0;background:#3A1A0C}
+.pied{width:100%;max-width:400px;text-align:center}
+.veux{width:100%;min-height:56px;border-radius:99px;background:#A44E32;color:#fff;font-weight:700;font-size:18px}
+.veux:hover{background:#8E4229}
+.lien{min-height:44px;padding:0 12px;background:none;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fin span{white-space:nowrap}.fin{font-size:13px;color:#6B5B4C;margin-top:8px}
+.reduire{display:none}
+/* plein écran : le même site, sans le cadre */
+.plein main{padding:0;gap:0}
+.plein .tete,.plein .lien.grand,.plein .fin,.plein .haut,.plein .ile{display:none}
+.plein .tel{inset:0;width:auto;height:auto;margin:0;transform:none;padding:0;border-radius:0;box-shadow:none}
+.plein .ecran,.plein iframe{width:100%;height:100%;border-radius:0}
+.plein .pied{max-width:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(46,36,27,.15)}
+.plein .reduire{display:block}.plein .veux{width:auto;flex:1;max-width:300px;min-height:48px;font-size:16px}
+@media(min-width:900px){
+ body:not(.plein) main{display:grid;grid-template-columns:auto 380px;grid-template-rows:1fr auto auto 1fr;justify-content:center;column-gap:72px;padding:28px}
+ body:not(.plein) .zone{grid-row:1/5;align-self:stretch;width:calc((100vh - 56px)*.477)}
+ body:not(.plein) .tete{grid-column:2;grid-row:2;text-align:left}
+ body:not(.plein) .pied{grid-column:2;grid-row:3;text-align:left;margin-top:16px}
+ body:not(.plein) h1{font-size:46px}.aide{font-size:16px;margin-top:10px}.lien.grand{padding:0}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="tete"><h1><span data-nom></span>, voici ton site</h1><p class="aide">Touche l’écran et fais glisser vers le haut.</p></div>
+  <div class="zone" id="zone"><div class="tel"><div class="ecran">
+    <div class="haut" aria-hidden="true"><span>12:00</span><span>5G</span></div><div class="ile" aria-hidden="true"></div>
+    <iframe id="site" src="/preview/le-spot/?full" title="Aperçu du site"></iframe>
+  </div></div></div>
+  <div class="pied">
+    <button class="lien reduire" id="reduire">Réduire</button>
+    <button class="veux" data-veux>Je le veux</button>
+    <p class="fin">Proposition de site, gardée jusqu’à <span data-fin></span></p>
+    <button class="lien grand" id="grand">Voir en plein écran</button>
+  </div>
+</main>
+
+<script>
+(function(){
+  var z=document.getElementById('zone'),b=document.body;
+  function taille(){document.documentElement.style.setProperty('--e',Math.min(1,z.clientHeight/876,z.clientWidth/422));}
+  taille();addEventListener('resize',taille);
+  document.getElementById('grand').onclick=function(){b.classList.add('plein');document.getElementById('reduire').focus();};
+  document.getElementById('reduire').onclick=function(){b.classList.remove('plein');taille();document.getElementById('grand').focus();};
+})();
+</script>
+<script>/* SXM Website : récap + paiement, ouverts par les boutons [data-veux]. Lit window.SXM_OFFRE. */
+(function () {
+  var O = window.SXM_OFFRE, TZ = 'America/Marigot';
+  var fin = new Date(O.fin);
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var f = function (o) { o.timeZone = TZ; return new Intl.DateTimeFormat('fr-FR', o).format(fin); };
+  var heure = f({ hour: '2-digit', minute: '2-digit' }).replace(':', ' h ').replace(/ h 00$/, ' h').replace(/^0/, '');
+  var jourLong = f({ weekday: 'long', day: 'numeric', month: 'long' }), jour = f({ weekday: 'long' });
+  var wa = function (t) { return 'https://wa.me/' + O.whatsapp + '?text=' + encodeURIComponent(t); };
+  var expire = function () { return Date.now() >= fin.getTime(); };
+
+  var host = document.createElement('div');
+  host.id = 'sxm-offre';
+  var root = host.attachShadow({ mode: 'open' });
+  root.innerHTML = '<style>' +
+    ':host{all:initial}*{box-sizing:border-box;margin:0}' +
+    '.w{font-family:Inter,system-ui,sans-serif;color:#2E241B;-webkit-font-smoothing:antialiased}' +
+    'button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}' +
+    ':focus-visible{outline:3px solid #D98B6A;outline-offset:2px}' +
+    '.bar p{flex:0 1 420px;font-size:13px;line-height:1.35;min-width:0}.bar b{display:block;font-size:15px;font-weight:700}' +
+    '.go{flex:none;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:99px;background:#A44E32;color:#fff;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}' +
+    '.go:hover{background:#8E4229}' +
+    '.fond{position:fixed;inset:0;z-index:2147483001;background:rgba(20,14,9,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}' +
+    '.fond.on{opacity:1;visibility:visible}' +
+    '.f{width:100%;max-width:480px;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:#F4EEE4;border-radius:24px 24px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .3s cubic-bezier(.2,.7,.2,1)}' +
+    '.on .f{transform:none}@media(min-width:640px){.fond{align-items:center}.f{border-radius:24px;padding:30px}}' +
+    '.h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}' +
+    'h2{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:24px;line-height:1.15;letter-spacing:-.02em}' +
+    '.x{flex:none;width:44px;height:44px;margin:-8px -10px 0 0;border:0;background:none;font-size:26px;line-height:1;cursor:pointer}' +
+    '.prix{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:52px;letter-spacing:-.04em;line-height:1;margin-top:14px;color:#A44E32}' +
+    '.prix small{font:500 14px Inter,system-ui,sans-serif;letter-spacing:0;color:#6B5B4C;margin-left:8px}' +
+    'h3{font-size:14px;font-weight:700;margin:20px 0 6px}ul{list-style:none;padding:0}' +
+    'li,.t{font-size:15px;line-height:1.45}li{padding:4px 0 4px 24px;position:relative}li:before{content:"✓";position:absolute;left:0;color:#A44E32;font-weight:700}' +
+    '.ok{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;padding:12px;border:1.5px solid rgba(46,36,27,.25);border-radius:14px;font-size:14px;line-height:1.4;cursor:pointer}' +
+    '.ok input{flex:none;width:22px;height:22px;margin:0;accent-color:#A44E32}.ok.err{border-color:#B3261E}' +
+    '.e{color:#B3261E;font-size:14px;font-weight:600;margin:-4px 0 12px}.e:empty{display:none}' +
+    '.f .go{width:100%;min-height:54px}.wa{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:6px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}' +
+    '.pied{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom));margin:16px -22px 0;padding:12px 22px;background:#F4EEE4;border-top:1px solid rgba(46,36,27,.15)}.f{scroll-padding-bottom:170px}@media(min-width:640px){.pied{bottom:-30px;margin:16px -30px 0;padding:14px 30px}}' +
+    '.n{font-size:13px;line-height:1.4;color:#6B5B4C;text-align:center;margin-top:6px}' +
+    '.exp{position:fixed;inset:0;z-index:2147483002;background:#F4EEE4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;gap:14px}.exp p{max-width:340px;font-size:16px;line-height:1.5}' +
+    '[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.fond,.f{transition:none}}' +
+    '</style><div class="w">' +
+    '<div class="fond" id="fond"><div class="f" role="dialog" aria-modal="true" aria-labelledby="ti">' +
+    '<div class="h"><h2 id="ti">Ton site est prêt</h2><button class="x" id="x" aria-label="Fermer">×</button></div>' +
+    '<div class="prix">' + esc(O.prix) + ' €<small>paiement unique</small></div>' +
+    '<h3>Ce qui est compris</h3><ul><li>Le site que tu viens de voir, avec tes textes et tes photos</li><li>La mise en ligne, faite pour toi</li><li>Un accompagnement pas à pas pour prendre ton nom de domaine et ton hébergement</li></ul>' +
+    '<h3>À ta charge</h3><p class="t">Le nom de domaine et l’hébergement, à ton nom, payés directement à l’hébergeur.</p>' +
+    '<h3>En option, sans obligation</h3><p class="t">Les modifications après livraison, à l’unité ou par abonnement.</p>' +
+    '<h3>Délai</h3><p class="t">En ligne 48 h après ton paiement et l’achat de ton nom de domaine.</p>' +
+    '<div class="pied"><label class="ok" id="lab"><input type="checkbox" id="c"><span>J’ai compris que le nom de domaine et l’hébergement sont en plus des ' + esc(O.prix) + ' €.</span></label>' +
+    '<p class="e" id="e" role="alert"></p>' +
+    '<a class="go" id="p" target="_blank" rel="noopener" href="' + esc(O.paiement) + '">Payer ' + esc(O.prix) + ' €</a></div>' +
+    '<a class="wa" target="_blank" rel="noopener" href="' + wa('Hello ! J’ai une question sur le site pour ' + O.nom + '.') + '">Une question ? Écris-moi sur WhatsApp</a>' +
+    '<p class="n">Paiement sécurisé par SumUp. Offre valable jusqu’au ' + esc(jourLong) + ', ' + heure + '.<br>SXM Website</p>' +
+    '</div></div>' +
+    '<div class="exp" id="exp" hidden><h2>Cette proposition a expiré</h2><p>Le site pour ' + esc(O.nom) + ' n’est plus réservé. S’il te plaît toujours, écris-moi.</p><a class="go" target="_blank" rel="noopener" href="' + wa('Hello ! Le site pour ' + O.nom + ' est-il encore disponible ?') + '">Écrire sur WhatsApp</a></div></div>';
+
+  var $ = function (i) { return root.getElementById(i); }, fond = $('fond'), bouton;
+  function ouvrir() { if (verifier()) return; fond.classList.add('on'); document.documentElement.style.overflow = 'hidden'; $('x').focus({ preventScroll: true }); }
+  function fermer() { fond.classList.remove('on'); document.documentElement.style.overflow = ''; if (bouton) bouton.focus({ preventScroll: true }); }
+  function verifier() { if (!expire()) return false; fond.classList.remove('on'); $('exp').hidden = false; document.documentElement.style.overflow = 'hidden'; return true; }
+  document.querySelectorAll('[data-veux]').forEach(function (b) { b.onclick = function () { bouton = b; ouvrir(); }; });
+  document.querySelectorAll('[data-fin]').forEach(function (e) { e.textContent = jour + ' ' + heure; });
+  document.querySelectorAll('[data-nom]').forEach(function (e) { e.textContent = O.nom; });
+  $('x').onclick = fermer;
+  fond.onclick = function (e) { if (e.target === fond) fermer(); };
+  $('c').onchange = function () { $('e').textContent = ''; $('lab').classList.remove('err'); };
+  $('p').onclick = function (e) {
+    if (verifier()) { e.preventDefault(); return; }
+    if (!$('c').checked) { e.preventDefault(); $('e').textContent = 'Coche la case pour continuer.'; $('lab').classList.add('err'); }
+  };
+  // Les gestes faits ici ne doivent pas piloter l'intro du site dessous
+  ['touchstart', 'touchmove', 'touchend', 'touchcancel', 'wheel', 'keydown', 'click'].forEach(function (t) {
+    host.addEventListener(t, function (e) {
+      if (t === 'keydown' && fond.classList.contains('on')) {
+        if (e.key === 'Escape') fermer();
+        if (e.key === 'Tab') {
+          var l = fond.querySelectorAll('button,a,input'), a = root.activeElement;
+          if (e.shiftKey && a === l[0]) { e.preventDefault(); l[l.length - 1].focus(); }
+          else if (!e.shiftKey && a === l[l.length - 1]) { e.preventDefault(); l[0].focus(); }
+        }
+      }
+      e.stopPropagation();
+    }, { passive: t !== 'keydown' });
+  });
+  document.body.appendChild(host);
+  verifier(); setInterval(verifier, 20000);
+  document.addEventListener('visibilitychange', verifier);
+})();
+</script>
+</body>
+</html>
