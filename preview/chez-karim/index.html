@@ -51,7 +51,7 @@ a{color:#F7B733}
 
   <!-- Langue -->
   <div style="position:sticky;top:0;height:0;z-index:60">
-    <div style="position:absolute;top:10px;right:12px;display:flex;border:1.5px solid rgba(247,183,51,.85);border-radius:99px;padding:2px;background:rgba(40,10,12,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)">
+    <div style="position:absolute;top:10px;right:12px;display:flex;border:1.5px solid {{ lgBd }};border-radius:99px;padding:2px;background:{{ lgBg }};transition:background .3s,border-color .3s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)">
       <sc-for list="{{ langs }}" as="lg" hint-placeholder-count="2">
         <button onClick="{{ lg.pick }}" aria-pressed="{{ lg.on }}" aria-label="{{ lg.aria }}" style="font-family:'Rubik';font-weight:700;font-size:13px;letter-spacing:.06em;min-width:42px;min-height:32px;border:none;border-radius:99px;cursor:pointer;background:{{ lg.bg }};color:{{ lg.fg }}">{{ lg.label }}</button>
       </sc-for>
@@ -78,7 +78,7 @@ a{color:#F7B733}
         <div class="kr-rays" style="top:40%;opacity:.5"></div>
       </div>
       <div style="position:absolute;left:0;right:0;top:calc(max(18px, env(safe-area-inset-top)) + 48px);text-align:center;opacity:{{ topOp }};pointer-events:none">
-        <div style="font-size:12px;font-weight:700;letter-spacing:.32em;color:#2A2F57">{{ L.introK }}</div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.32em;color:#7A1E14">{{ L.introK }}</div>
       </div>
       <div style="position:absolute;left:0;right:0;top:{{ logoTop }};transform:translateY(-50%) scale({{ logoS }});opacity:{{ logoOp }};text-align:center;pointer-events:none">
         <img src="/preview/chez-karim/logo-cut.png" alt="Chez Karim" style="width:min(84vw,380px);height:auto;display:inline-block;filter:drop-shadow(0 10px 26px rgba(60,0,0,.45))">
@@ -337,6 +337,8 @@ class Component extends DCLogic {
   heroRef = React.createRef();
   state = { lang: 'fr', p: 0, fmt: 'wrap', fill: 'chicken', size: 'small', side: 'none', qty: 1, cat: 'wrap' };
   componentDidMount() {
+    this._barSc = () => { const on = window.scrollY > window.innerHeight * 0.22; if (on !== !!this.state.barOn) this.setState({ barOn: on }); };
+    window.addEventListener('scroll', this._barSc, { passive: true }); this._barSc();
     try { const nl = (navigator.language || 'fr').toLowerCase(); if (!nl.startsWith('fr')) this.setState({ lang: 'en' }); } catch (e) {}
     this.io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); this.io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }) : null;
     this.watch = () => document.querySelectorAll('.rv:not(.in)').forEach(el => this.io ? this.io.observe(el) : el.classList.add('in'));
@@ -561,7 +563,8 @@ class Component extends DCLogic {
     const catItems = P[cat] ? list(P[cat]) : extra[cat].map(([n, p]) => ({ name: n, price: eur(p) }));
 
     const stars = [['8%', '14%', '14px', '2.2s', '0s'], ['88%', '10%', '12px', '2.8s', '.6s'], ['18%', '44%', '10px', '2.5s', '1.1s'], ['82%', '38%', '16px', '3s', '.3s'], ['6%', '66%', '12px', '2.6s', '.9s'], ['92%', '62%', '10px', '2.3s', '1.4s']].map(([x, y, s, d, delay]) => ({ x, y, s, d, delay }));
-    const langs = [['fr', 'FR', 'Français'], ['en', 'EN', 'English']].map(([k, l, a]) => ({ label: l, aria: a, on: this.state.lang === k, bg: this.state.lang === k ? '#F7B733' : 'transparent', fg: this.state.lang === k ? '#1B1530' : '#F7B733', pick: () => this.setState({ lang: k }) }));
+    const onWall = this.state.p < 0.6;
+    const langs = [['fr', 'FR', 'Français'], ['en', 'EN', 'English']].map(([k, l, a]) => ({ label: l, aria: a, on: this.state.lang === k, bg: this.state.lang === k ? (onWall ? '#7A1E14' : '#F7B733') : 'transparent', fg: this.state.lang === k ? (onWall ? '#FFF4E2' : '#1B1530') : (onWall ? '#7A1E14' : '#F7B733'), pick: () => this.setState({ lang: k }) }));
 
     // Intro : (a) la porte s'ouvre, (b) on la traverse et on arrive dans le rouge
     const PP = this.state.p, cl0 = (x) => Math.max(0, Math.min(1, x)), sg = (x, y) => cl0((PP - x) / (y - x));
@@ -578,7 +581,7 @@ class Component extends DCLogic {
       logoTop: (39 - 9 * eio(sg(0.6, 1))) + '%', logoS: (0.8 - 0.06 * eio(sg(0.6, 1))).toFixed(3), logoOp: sg(0.62, 0.78).toFixed(3),
       kNav: [['#composer', L.orderBar, 'linear-gradient(180deg,#FFB13D,#E8452A)', '#FFFFFF', 'none', '0 10px 24px rgba(90,10,0,.35)'], ['#carte', L.navMenu, 'rgba(22,26,49,.55)', '#FFE7A6', '1.5px solid rgba(255,231,166,.7)', 'none'], ['#trouver', L.navFind, 'rgba(22,26,49,.55)', '#FFE7A6', '1.5px solid rgba(255,231,166,.7)', 'none']].map(([href, label, bg, fg, bd, sh], i) => ({ href, label, bg, fg, bd, sh, num: '0' + (i + 1) })),
       navTop: '49%', navOp: sg(0.72, 0.95).toFixed(3), navY: (20 * (1 - eio(sg(0.72, 0.95)))).toFixed(1) + 'px', navPe: PP > 0.85 ? 'auto' : 'none',
-      topOp: (1 - ia).toFixed(3), hintOp: (1 - sg(0.7, 0.85)).toFixed(3), barOp: PP > 0.86 ? 1 : 0, barY: PP > 0.86 ? '0px' : '110%', barPe: PP > 0.86 ? 'auto' : 'none',
+      topOp: (1 - ia).toFixed(3), lgBg: onWall ? 'rgba(255,248,236,.75)' : 'rgba(40,10,12,.6)', lgBd: onWall ? 'rgba(122,30,20,.35)' : 'rgba(247,183,51,.85)', hintOp: (1 - sg(0.7, 0.85)).toFixed(3), barOp: this.state.barOn ? 1 : 0, barY: this.state.barOn ? '0px' : '110%', barPe: this.state.barOn ? 'auto' : 'none',
       hintTxt: PP < 0.25 ? L.hintOpen : PP < 0.95 ? L.hintNext : L.hintSite, hintCol: '#FFE7A6'
     };
     return { find: FIND[this.state.lang === 'en' ? 'en' : 'fr'],
