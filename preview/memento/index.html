@@ -46,7 +46,6 @@ a{color:#2D52A8}a:hover{color:#E5533C}
   <div style="position:absolute;left:clamp(16px,5vw,64px);top:130px;z-index:4;max-width:640px;opacity:{{ headOpacity }};visibility:{{ headVis }};transform:translateY({{ headY }})">
     <div style="font-family:'Caveat';font-size:30px;color:#F6C21C;transform:rotate(-3deg);transform-origin:left">{{ L.tagline }}</div>
     <h1 style="margin:6px 0 0;font-family:'Unbounded';font-weight:900;font-size:clamp(34px,5.4vw,76px);line-height:.95;color:#F7F0DF;letter-spacing:-.02em;text-wrap:balance">Fresh &amp; local <span style="color:#F6C21C">fish</span> only.</h1>
-    <p style="margin:14px 0 0;font-size:18px;color:#F7F0DF;max-width:380px;line-height:1.45">{{ L.heroP }}</p>
   </div>
 
   <div style="position:absolute;left:0;right:0;bottom:24%;height:9%;background:#1A8A9E"></div>
@@ -533,12 +532,12 @@ class Component extends DCLogic {
     try { document.documentElement.lang = en ? 'en' : 'fr'; } catch (e) {}
     const L = en ? {
       tagline: 'food truck · Grand Case, Saint-Martin',
-      heroP: 'Today’s fish, cooked in a yellow truck on the Grand Case parking lot. Eat on a stool or take it away.', menuH: 'The board', tF: 'Fish', tT: 'Tapas', tC: 'Croqs', nF: 'Caught locally, served the same day.', nT: 'To share, or not.', nC: 'The hot sandwich.',
+      heroP: 'Today’s fish, cooked in a yellow truck on the Grand Case parking lot. Eat on a stool or take it away.', menuH: 'The slate', tF: 'Fish', tT: 'Tapas', tC: 'Croqs', nF: 'Caught locally, served the same day.', nT: 'To share, or not.', nC: 'The hot sandwich.',
       hint: 'tap or swipe: twice and it\'s here',
-      note: 'It changes with the catch. The board is always right.',
+      note: 'The menu changes often, with the catch. The slate is always right.',
       croq: 'Mornay béchamel, ham, comté',
       chefA: 'From the market', chefB: 'to your plate.',
-      chefP: 'The fish comes in the morning and is served the same day: tartare, ceviche, rolls, crispy wahoo. When the catch changes, the board changes.',
+      chefP: 'The fish comes in the morning and is served the same day: tartare, ceviche, rolls, crispy wahoo. When the catch changes, the slate changes.',
       chefSign: '— truck kitchen, tablecloth ambition', capTruck: 'the truck, the real one',
       bookKicker: '02 — BOOK', bookH: 'Save me a seat.',
       bookP: 'A few rattan stools, and that\'s it. They go fast.', open: 'open 11:30 am — 9:30 pm',
@@ -547,17 +546,17 @@ class Component extends DCLogic {
       contactKicker: '03 — CONTACT', contactH: 'We don\'t move much, for a truck.',
       where: 'where', whereSub: 'On the Grand Case parking lot. Look for the yellow.', when: 'when', hoursA: '11:30 am — 9:30 pm', hoursB: '11h30 — 21h30',
       call: 'call', callSub: 'Or just drop by.', footer: 'Don\'t swipe right. Come by.',
-      tab1: 'what\'s on the board', tab2L: 'Book', tab2: 'a seat at the truck', tab3L: 'Contact', tab3: 'look for the yellow',
+      tab1: 'what\'s on the slate', tab2L: 'Book', tab2: 'a seat at the truck', tab3L: 'Contact', tab3: 'look for the yellow',
       today: 'TODAY', dows: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'],
       months: ['January','February','March','April','May','June','July','August','September','October','November','December']
     } : {
       tagline: 'food truck · Grand Case, Saint-Martin',
-      heroP: 'Le poisson du jour, cuisiné dans un camion jaune sur le parking de Grand Case. Sur un tabouret ou à emporter.', menuH: 'Le tableau', tF: 'Poissons', tT: 'Tapas', tC: 'Croqs', nF: 'Pêché ici, servi le jour même.', nT: 'À partager, ou pas.', nC: 'Le sandwich chaud.',
+      heroP: 'Le poisson du jour, cuisiné dans un camion jaune sur le parking de Grand Case. Sur un tabouret ou à emporter.', menuH: 'L’ardoise', tF: 'Poissons', tT: 'Tapas', tC: 'Croqs', nF: 'Pêché ici, servi le jour même.', nT: 'À partager, ou pas.', nC: 'Le sandwich chaud.',
       hint: 'touchez ou glissez : 2 fois et il est là',
-      note: 'Ça change selon la pêche. Le tableau a toujours raison.',
+      note: 'Le menu change souvent, au fil de la pêche. L’ardoise a toujours raison.',
       croq: 'Béchamel Mornay, jambon, comté',
       chefA: 'Du marché', chefB: 'à l\'assiette.',
-      chefP: 'Le poisson arrive le matin et part le jour même : tartare, ceviche, rolls, wahoo croustillant. Quand la pêche change, le tableau change.',
+      chefP: 'Le poisson arrive le matin et part le jour même : tartare, ceviche, rolls, wahoo croustillant. Quand la pêche change, l’ardoise change.',
       chefSign: '— cuisine de camion, ambition de nappe', capTruck: 'le camion, le vrai',
       bookKicker: '02 — RÉSERVER', bookH: 'Gardez-moi une chaise.',
       bookP: 'Quelques tabourets en rotin, et c\'est tout. Ils partent vite.', open: 'ouvert 11h30 — 21h30',
@@ -566,7 +565,7 @@ class Component extends DCLogic {
       contactKicker: '03 — CONTACTER', contactH: 'On ne bouge pas beaucoup, pour un camion.',
       where: 'où', whereSub: 'Sur le parking de Grand Case. Cherchez le jaune.', when: 'quand', hoursA: '11h30 — 21h30', hoursB: '11:30 am — 9:30 pm',
       call: 'appeler', callSub: 'Ou passez, tout simplement.', footer: 'Don\'t swipe right. Venez.',
-      tab1: 'ce qu\'il y a au tableau', tab2L: 'Réserver', tab2: 'une chaise au camion', tab3L: 'Contacter', tab3: 'cherchez le jaune',
+      tab1: 'ce qu\'il y a à l’ardoise', tab2L: 'Réserver', tab2: 'une chaise au camion', tab3L: 'Contacter', tab3: 'cherchez le jaune',
       today: 'AUJ.', dows: ['DIM', 'LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM'],
       months: ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
     };
