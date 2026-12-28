@@ -21,6 +21,7 @@ a{color:#B8312A}a:hover{color:#E06A2A}
 .spot-row{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 40px 2px 0;margin-right:-4px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
 .spot-row::-webkit-scrollbar{display:none}
 .spot-stage{height:100vh}@supports (height:100svh){.spot-stage{height:100svh}}
+@keyframes spotGlow{0%{filter:brightness(.85)}100%{filter:brightness(1.25)}}
 @keyframes flicker{0%{transform:scaleY(1) scaleX(1)}50%{transform:scaleY(1.08) scaleX(.97)}100%{transform:scaleY(.96) scaleX(1.02)}}
 @keyframes marquee{to{transform:translateX(-50%)}}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(6px)}}
@@ -39,69 +40,28 @@ a{color:#B8312A}a:hover{color:#E06A2A}
 </div>
 
 <div ref="{{ heroRef }}" style="position:relative;height:100vh;height:100svh;background:#3A1A0E">
-<section data-screen-label="Hero" class="spot-stage" style="position:sticky;top:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#86502F 0%,#6A3620 45%,#3A1A0C 100%)">
+<section data-screen-label="Hero" class="spot-stage" style="position:sticky;top:0;overflow:hidden;background:#0A0604">
 
-  <img src="/preview/le-spot/porthole-full.png" alt="Le hublot du Spot, vue mer" style="position:absolute;left:50%;top:{{ portTop }};width:{{ portSize }};height:{{ portSize }};transform:translate(-50%,-50%) scale({{ portScale }});transform-origin:50% 50%;display:block;will-change:transform">
+  <!-- La vraie brochette suspendue du Spot : elle s'allume au doigt -->
+  <img src="/preview/le-spot/skewer-fire.jpg" alt="La brochette flambée suspendue du Spot" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale({{ skScale }}) translateY({{ skY }});transform-origin:50% 35%;filter:brightness({{ skBright }}) saturate({{ skSat }}) contrast(1.05);display:block;will-change:transform,filter">
+  <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 52% 42%,rgba(255,150,50,.55),rgba(255,90,20,.18) 45%,transparent 70%);mix-blend-mode:screen;opacity:{{ skGlow }};animation:spotGlow 1.3s ease-in-out infinite alternate;pointer-events:none"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(ellipse 30% 18% at 52% 62%,rgba(255,120,30,.6),transparent 70%);mix-blend-mode:screen;opacity:{{ skEmber }};animation:spotGlow .9s ease-in-out .3s infinite alternate;pointer-events:none"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,4,.85) 0%,rgba(10,6,4,0) 26%,rgba(10,6,4,0) 48%,rgba(10,6,4,.92) 100%);opacity:{{ skShade }};pointer-events:none"></div>
 
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg,#F39A4A 0%,#D95A2B 50%,#5A1E10 100%);mix-blend-mode:multiply;opacity:{{ sunsetOpacity }};pointer-events:none"></div>
-  <div style="position:absolute;inset:0;background:{{ shadeBg }};opacity:{{ shadeOpacity }};pointer-events:none"></div>
-  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 62% 34% at 50% {{ vigY }},rgba(233,210,166,.55) 0%,rgba(233,210,166,.25) 45%,rgba(233,210,166,0) 75%);opacity:{{ vigOp }};pointer-events:none"></div>
+  <div style="position:absolute;z-index:7;left:50%;top:{{ skLogoTop }};width:{{ skLogoW }};transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 4px 18px rgba(0,0,0,.6))">
+    <img src="/preview/le-spot/logo-cream.png" alt="Le Spot — Seaview bar &amp; restaurant" style="width:100%;height:auto;display:block">
+  </div>
 
-  <div style="position:absolute;left:50%;top:{{ lunchTop }};transform:translateX(-50%);text-align:center;color:#F5E2BE;opacity:{{ lunchOpacity }};pointer-events:none;width:max-content;max-width:92vw">
+  <div style="position:absolute;left:50%;top:{{ skLunchTop }};transform:translateX(-50%);text-align:center;color:#F5E2BE;opacity:{{ lunchOpacity }};pointer-events:none;width:max-content;max-width:92vw;text-shadow:0 2px 12px rgba(0,0,0,.7)">
     <div style="font-family:'Spot Cut','Black Ops One';font-size:clamp(28px,3.6vw,46px);letter-spacing:.02em;line-height:1">LUNCH &amp; DINNER</div>
-    <div style="font-family:'Chakra Petch';font-weight:600;font-size:clamp(15px,1.5vw,20px);letter-spacing:.32em;margin-top:6px">{{ L.everyday }}</div>
+    <div style="font-family:'Chakra Petch';font-weight:600;font-size:clamp(13px,1.5vw,20px);letter-spacing:.28em;margin-top:6px">{{ L.everyday }}</div>
   </div>
 
-  <div style="position:absolute;z-index:7;left:{{ logoX }};top:{{ logoY }};width:{{ logoW }};transform:translate(-50%,-50%) rotate({{ logoRot }});pointer-events:none;filter:drop-shadow(0 {{ logoSh }} 0 rgba({{ logoShRGB }},{{ logoShA }})) drop-shadow(0 0 {{ logoGlow }} rgba(42,16,8,.55))">
-    <img src="/preview/le-spot/logo-cream.png" alt="Le Spot — Seaview bar &amp; restaurant" style="width:100%;height:auto;display:block;opacity:{{ creamOp }}">
-    <img src="/preview/le-spot/logo-red.png" alt="" style="position:absolute;left:0;top:0;width:100%;height:auto;display:block;opacity:{{ redOp }}">
+  <div style="position:absolute;z-index:6;left:0;right:0;bottom:{{ skTagB }};padding:0 22px;text-align:center;color:#F5E2BE;opacity:{{ skTagOp }};pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.8)">
+    <div style="font-family:'Chakra Petch';font-weight:700;font-size:12px;letter-spacing:.32em;color:#FFB15C">{{ L.fireKick }}</div>
+    <div style="font-family:'Spot Cut','Black Ops One';font-size:clamp(34px,9.4vw,64px);line-height:.98;margin-top:10px">{{ L.fire1 }}<br><span style="color:#FF7A2E">{{ L.fire2 }}</span></div>
+    <div style="font-weight:600;font-size:13px;letter-spacing:.3em;margin-top:14px">GRAND CASE · SAINT-MARTIN</div>
   </div>
-
-  <header style="position:relative;z-index:8;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,48px)">
-    <div style="width:1px;height:44px"></div>
-  </header>
-
-  <div style="position:absolute;z-index:5;left:{{ copyLeft }};top:{{ copyTop }};transform:translate({{ copyTx }},{{ copyY }});width:{{ copyW }};text-align:{{ copyAlign }};opacity:{{ copyOpacity }};color:#F5E2BE;pointer-events:none">
-    <div style="height:{{ logoSpace }}"></div>
-    <sc-if value="{{ showHeadline }}" hint-placeholder-val="{{ true }}">
-      <h1 style="margin:28px 0 0;font-family:'Spot Cut','Black Ops One';font-weight:400;font-size:clamp(30px,3.4vw,52px);line-height:1.02;letter-spacing:.01em;text-wrap:balance">{{ L.h1 }}</h1>
-      <p style="margin:16px 0 0;font-size:18px;line-height:1.5;max-width:440px;font-weight:500">{{ L.heroP }}</p>
-    </sc-if>
-    <div style="margin-top:{{ tagMargin }};font-weight:600;font-size:13px;letter-spacing:.3em">GRAND CASE · SAINT-MARTIN</div>
-  </div>
-
-  <div style="position:absolute;z-index:4;left:{{ rodX }};top:0;width:10px;height:{{ rodH }};margin-left:-5px;transform:translateY({{ rodY }});pointer-events:none">
-    <div style="position:absolute;inset:0 0 28px 0;background:linear-gradient(90deg,#6B6B6B,#E8E4DC 40%,#9A958C 70%,#5A5650);border-radius:2px"></div>
-    <div style="position:absolute;left:0;bottom:0;width:10px;height:30px;background:linear-gradient(90deg,#6B6B6B,#E8E4DC 40%,#5A5650);clip-path:polygon(0 0,100% 0,50% 100%)"></div>
-  </div>
-  <div style="position:absolute;z-index:3;left:{{ rodX }};top:{{ flameTop }};width:{{ flameW }};height:{{ flameW }};margin-left:{{ flameML }};opacity:{{ flameOpacity }};mix-blend-mode:screen;pointer-events:none">
-    <div style="position:absolute;left:50%;bottom:0;width:70%;height:100%;margin-left:-35%;transform-origin:50% 100%;animation:flicker 0.32s ease-in-out 0s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 70% 70% 30% 30%;background:radial-gradient(ellipse 50% 60% at 50% 82%,#FFFFFF 0%,#BFF0FF 16%,#6CC8FF 28%,#2F6BFF 52%,rgba(60,60,255,0.35) 70%,rgba(80,40,255,0) 82%);filter:blur(3px)"></div></div>
-    <div style="position:absolute;left:30%;bottom:0;width:40%;height:70%;margin-left:-20%;transform-origin:50% 100%;animation:flicker 0.27s ease-in-out 0.1s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 70% 70% 30% 30%;background:radial-gradient(ellipse 50% 60% at 50% 82%,#6CC8FF 28%,#2F6BFF 52%,rgba(60,60,255,0.35) 70%,rgba(80,40,255,0) 82%);filter:blur(3px)"></div></div>
-    <div style="position:absolute;left:70%;bottom:0;width:40%;height:74%;margin-left:-20%;transform-origin:50% 100%;animation:flicker 0.3s ease-in-out 0.05s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 70% 70% 30% 30%;background:radial-gradient(ellipse 50% 60% at 50% 82%,#6CC8FF 28%,#2F6BFF 52%,rgba(60,60,255,0.35) 70%,rgba(80,40,255,0) 82%);filter:blur(3px)"></div></div>
-    <div style="position:absolute;left:42%;bottom:0;width:30%;height:85%;margin-left:-15%;transform-origin:50% 100%;animation:flicker 0.24s ease-in-out 0.15s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 70% 70% 30% 30%;background:radial-gradient(ellipse 50% 60% at 50% 82%,#FFFFFF 0%,#BFF0FF 16%,#6CC8FF 28%,#2F6BFF 52%,rgba(60,60,255,0.35) 70%,rgba(80,40,255,0) 82%);filter:blur(3px)"></div></div>
-    <div style="position:absolute;left:60%;bottom:0;width:28%;height:80%;margin-left:-14%;transform-origin:50% 100%;animation:flicker 0.29s ease-in-out 0.08s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 70% 70% 30% 30%;background:radial-gradient(ellipse 50% 60% at 50% 82%,#FFFFFF 0%,#BFF0FF 16%,#6CC8FF 28%,#2F6BFF 52%,rgba(60,60,255,0.35) 70%,rgba(80,40,255,0) 82%);filter:blur(3px)"></div></div>
-    <div style="position:absolute;left:10%;right:10%;bottom:-6%;height:24%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(140,220,255,.9),rgba(47,107,255,.4) 50%,rgba(47,107,255,0) 75%);filter:blur(4px)"></div>
-  </div>
-
-  <!-- Tout le pic flambe : flammes le long de la brochette, qui suivent sa descente -->
-  <div aria-hidden="true" style="position:absolute;z-index:5;left:{{ rodX }};top:0;width:0;height:{{ rodH }};transform:translateY({{ rodY }});opacity:{{ fireOp }};pointer-events:none">
-    <div style="position:absolute;left:-60px;width:120px;top:42%;bottom:0;border-radius:70px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,140,40,.45),rgba(255,90,20,.15) 55%,transparent 75%);filter:blur(10px)"></div>
-    <div style="position:absolute;inset:0;mix-blend-mode:screen"><div style="position:absolute;left:50%;top:44.4%;width:82px;height:166px;margin-left:-41px;margin-top:-132px;transform-origin:50% 100%;animation:flicker 0.31s ease-in-out 0.26s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#FFF1B8 12%,#FFC24A 28%,#FF7A1F 50%,rgba(235,60,20,.45) 68%,rgba(200,40,20,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:47.6%;width:82px;height:152px;margin-left:-41px;margin-top:-121px;transform-origin:50% 100%;animation:flicker 0.23s ease-in-out 0.18s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#BFF0FF 14%,#6CC8FF 30%,#2F6BFF 54%,rgba(60,60,255,.3) 72%,rgba(80,40,255,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:50.8%;width:82px;height:157px;margin-left:-41px;margin-top:-125px;transform-origin:50% 100%;animation:flicker 0.21s ease-in-out 0.24s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#FFF1B8 12%,#FFC24A 28%,#FF7A1F 50%,rgba(235,60,20,.45) 68%,rgba(200,40,20,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:53.9%;width:74px;height:123px;margin-left:-37px;margin-top:-98px;transform-origin:50% 100%;animation:flicker 0.32s ease-in-out 0.16s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#FFF1B8 12%,#FFC24A 28%,#FF7A1F 50%,rgba(235,60,20,.45) 68%,rgba(200,40,20,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:57.2%;width:58px;height:110px;margin-left:-29px;margin-top:-88px;transform-origin:50% 100%;animation:flicker 0.26s ease-in-out 0.12s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#FFF1B8 12%,#FFC24A 28%,#FF7A1F 50%,rgba(235,60,20,.45) 68%,rgba(200,40,20,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:60.4%;width:66px;height:126px;margin-left:-33px;margin-top:-100px;transform-origin:50% 100%;animation:flicker 0.21s ease-in-out 0.25s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#BFF0FF 14%,#6CC8FF 30%,#2F6BFF 54%,rgba(60,60,255,.3) 72%,rgba(80,40,255,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:63.7%;width:58px;height:98px;margin-left:-29px;margin-top:-78px;transform-origin:50% 100%;animation:flicker 0.2s ease-in-out 0.07s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#FFF1B8 12%,#FFC24A 28%,#FF7A1F 50%,rgba(235,60,20,.45) 68%,rgba(200,40,20,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:66.8%;width:82px;height:144px;margin-left:-41px;margin-top:-115px;transform-origin:50% 100%;animation:flicker 0.23s ease-in-out 0.18s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#FFF1B8 12%,#FFC24A 28%,#FF7A1F 50%,rgba(235,60,20,.45) 68%,rgba(200,40,20,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:70.0%;width:66px;height:126px;margin-left:-33px;margin-top:-100px;transform-origin:50% 100%;animation:flicker 0.29s ease-in-out 0.15s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#FFF1B8 12%,#FFC24A 28%,#FF7A1F 50%,rgba(235,60,20,.45) 68%,rgba(200,40,20,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:73.2%;width:82px;height:158px;margin-left:-41px;margin-top:-126px;transform-origin:50% 100%;animation:flicker 0.28s ease-in-out 0.12s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#BFF0FF 14%,#6CC8FF 30%,#2F6BFF 54%,rgba(60,60,255,.3) 72%,rgba(80,40,255,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:76.4%;width:58px;height:113px;margin-left:-29px;margin-top:-90px;transform-origin:50% 100%;animation:flicker 0.23s ease-in-out 0.09s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#FFF1B8 12%,#FFC24A 28%,#FF7A1F 50%,rgba(235,60,20,.45) 68%,rgba(200,40,20,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:79.6%;width:74px;height:119px;margin-left:-37px;margin-top:-95px;transform-origin:50% 100%;animation:flicker 0.22s ease-in-out 0.17s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#FFF1B8 12%,#FFC24A 28%,#FF7A1F 50%,rgba(235,60,20,.45) 68%,rgba(200,40,20,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:82.7%;width:58px;height:117px;margin-left:-29px;margin-top:-93px;transform-origin:50% 100%;animation:flicker 0.33s ease-in-out 0.12s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#FFF1B8 12%,#FFC24A 28%,#FF7A1F 50%,rgba(235,60,20,.45) 68%,rgba(200,40,20,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:86.0%;width:58px;height:98px;margin-left:-29px;margin-top:-78px;transform-origin:50% 100%;animation:flicker 0.21s ease-in-out 0.28s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#BFF0FF 14%,#6CC8FF 30%,#2F6BFF 54%,rgba(60,60,255,.3) 72%,rgba(80,40,255,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:89.2%;width:82px;height:171px;margin-left:-41px;margin-top:-136px;transform-origin:50% 100%;animation:flicker 0.21s ease-in-out 0.12s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#FFF1B8 12%,#FFC24A 28%,#FF7A1F 50%,rgba(235,60,20,.45) 68%,rgba(200,40,20,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:92.5%;width:66px;height:131px;margin-left:-33px;margin-top:-104px;transform-origin:50% 100%;animation:flicker 0.21s ease-in-out 0.08s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#FFF1B8 12%,#FFC24A 28%,#FF7A1F 50%,rgba(235,60,20,.45) 68%,rgba(200,40,20,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:95.6%;width:74px;height:118px;margin-left:-37px;margin-top:-94px;transform-origin:50% 100%;animation:flicker 0.33s ease-in-out 0.12s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#FFF1B8 12%,#FFC24A 28%,#FF7A1F 50%,rgba(235,60,20,.45) 68%,rgba(200,40,20,0) 84%);filter:blur(3px)"></div></div><div style="position:absolute;left:50%;top:98.8%;width:66px;height:113px;margin-left:-33px;margin-top:-90px;transform-origin:50% 100%;animation:flicker 0.21s ease-in-out 0.03s infinite alternate"><div style="position:absolute;inset:0;border-radius:50% 50% 45% 45% / 72% 72% 28% 28%;background:radial-gradient(ellipse 50% 62% at 50% 80%,#FFFFFF 0%,#BFF0FF 14%,#6CC8FF 30%,#2F6BFF 54%,rgba(60,60,255,.3) 72%,rgba(80,40,255,0) 84%);filter:blur(3px)"></div></div></div>
-  </div>
-  <nav style="position:absolute;inset:0;z-index:6;pointer-events:none">
-    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="0">
-      <a href="#{{ t.id }}" onClick="{{ t.go }}" style="position:absolute;left:{{ t.x }};top:{{ t.y }};width:{{ t.w }};transform:{{ t.transform }};opacity:{{ t.opacity }};pointer-events:{{ t.pe }};text-decoration:none;display:block;filter:drop-shadow(5px 6px 0 #2A1008)" style-hover="filter:drop-shadow(2px 3px 0 #2A1008) brightness(1.08)">
-        <span style="display:flex;align-items:center;gap:14px;padding:{{ t.pad }};background:{{ t.bg }};color:{{ t.fg }};clip-path:polygon(2% 10%,20% 0,52% 6%,80% 0,98% 6%,100% 48%,97% 90%,74% 100%,40% 94%,14% 100%,0 88%,3% 46%)">
-          <span style="font-family:'Chakra Petch';font-weight:700;font-size:15px;letter-spacing:.1em;opacity:.8">{{ t.num }}</span>
-          <span style="display:flex;flex-direction:column;flex:1;min-width:0">
-            <span style="font-family:'Spot Cut','Black Ops One';font-size:{{ t.fs }};line-height:1;letter-spacing:.02em">{{ t.label }}</span>
-            <sc-if value="{{ t.showSub }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Chakra Petch';font-weight:600;font-size:14px;margin-top:6px;letter-spacing:.04em">{{ t.sub }}</span></sc-if>
-          </span>
-          <span style="font-family:'Spot Cut','Black Ops One';font-size:22px">→</span>
-        </span>
-      </a>
-    </sc-for>
-  </nav>
 
   <button onClick="{{ playAll }}" aria-label="{{ L.hintAria }}" style="position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:7;opacity:{{ hintOpacity }};pointer-events:{{ hintPe }};display:flex;flex-direction:column;align-items:center;gap:10px;background:transparent;border:none;cursor:pointer;color:#F5E2BE;padding:0">
     <span style="font-family:'Chakra Petch';font-weight:600;font-size:13px;letter-spacing:.3em;white-space:nowrap">{{ L.hint }}</span>
@@ -398,7 +358,7 @@ class Component extends DCLogic {
     };
     // Intro pilotée par gestes : la progression suit le doigt en continu (1:1), garde son élan au lâcher
     // et se pose sur l'étape la plus proche avec un ressort amorti ; au-delà de la dernière étape, le même geste fait défiler la page.
-    const STOPS = [0, 0.36, 1], KEY = 'p', DIST = 0.85;  // DIST : fraction de la hauteur d'écran pour parcourir toute l'intro
+    const STOPS = [0, 0.5, 1], KEY = 'p', DIST = 0.85;  // DIST : fraction de la hauteur d'écran pour parcourir toute l'intro
     const G = this.gs = { pos: this.state[KEY] || 0, vel: 0, mode: 'idle', target: 0, raf: 0, drag: null, wheelT: 0, wheelVel: 0, lastWheelAt: 0, scrollVel: 0 };
     const heroEl = () => this.heroRef.current;
     const pinned = () => { const el = heroEl(); if (!el) return false; const t = el.getBoundingClientRect().top; return t >= -2 && window.scrollY <= el.offsetTop + 2; };
@@ -596,6 +556,7 @@ class Component extends DCLogic {
     try { document.documentElement.lang = en ? 'en' : 'fr'; } catch (e) {}
     const L = en ? {
       everyday: 'EVERYDAY · 12:00–14:30 · 17:00–22:30',
+      fireKick: 'OUR SIGNATURE SKEWER', fire1: 'A taste of the world,', fire2: 'served on fire.',
       h1: 'Giant skewers, flambéed at your table.',
       heroP: 'By the sea in Grand Case. Lunch 12:00–14:30, dinner 17:00–22:30 — and the fire lights up at sunset.',
       hint: 'RAISE THE ANCHOR', hintAria: 'Play the intro',
@@ -619,6 +580,7 @@ class Component extends DCLogic {
       subSoir: 'Our signature skewers — flambéed at your table.', subMidi: 'Every day, lunch and dinner'
     } : {
       everyday: 'TOUS LES JOURS · 12:00–14:30 · 17:00–22:30',
+      fireKick: 'NOTRE BROCHETTE SIGNATURE', fire1: 'Le goût du monde,', fire2: 'servi en flammes.',
       h1: 'Brochettes géantes, flambées à table.',
       heroP: 'Face à la mer, à Grand Case. Lunch de 12:00 à 14:30, dinner de 17:00 à 22:30 — et le feu s\'allume au coucher du soleil.',
       hint: 'LEVER L\'ANCRE', hintAria: 'Lancer l\'intro',
@@ -672,6 +634,7 @@ class Component extends DCLogic {
     const sd = dates[this.state.day];
     const sel = (on) => ({ bg: on ? '#3A1A0E' : '#fff', fg: on ? '#F5E2BE' : '#3A1A0E' });
     const isSoir = this.state.menu === 'soir';
+    const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, out = t => 1 - Math.pow(1 - t, 3);
 
     return { find: FIND[this.state.lang === 'en' ? 'en' : 'fr'],
       heroRef: this.heroRef,
@@ -705,6 +668,13 @@ class Component extends DCLogic {
       flameTop: (rodH - flameW * 0.78 - (-(rodH + 40) * (1 - drop)) * -1) + 'px',
       flameW: flameW + 'px', flameML: (-flameW / 2) + 'px',
       flameOpacity: seg(0.5, 0.64), fireOp: seg(0.46, 0.72),
+      skScale: lerp(1.28, 1, out(seg(0, 0.5))) * lerp(1, 1.06, seg(0.5, 1)), skY: (-4 * seg(0.5, 1)).toFixed(2) + '%',
+      skBright: lerp(0.16, 1, ease(seg(0, 0.45))).toFixed(3), skSat: lerp(0.4, 1.12, seg(0, 0.45)).toFixed(3),
+      skGlow: (0.15 + 0.85 * seg(0.05, 0.45)).toFixed(3), skEmber: (0.6 * (1 - seg(0.1, 0.4)) + 0.35 * seg(0.3, 0.5)).toFixed(3),
+      skShade: (0.55 + 0.45 * seg(0.5, 0.9)).toFixed(3),
+      skLogoTop: lerp(40, 11, ease(seg(0.04, 0.5))).toFixed(2) + '%', skLogoW: 'min(' + lerp(68, 36, ease(seg(0.04, 0.5))).toFixed(1) + 'vw,' + lerp(420, 220, ease(seg(0.04, 0.5))).toFixed(0) + 'px)',
+      skLunchTop: lerp(55, 50, seg(0, 0.1)).toFixed(1) + '%',
+      skTagB: lerp(60, 130, ease(seg(0.55, 0.95))).toFixed(1) + 'px', skTagOp: ease(seg(0.6, 0.92)).toFixed(3),
       hintOpacity: (this.props.showHint ?? true) ? 1 - seg(0.02, 0.08) : 0, hintPe: p < 0.05 ? 'auto' : 'none', playAll: () => this.playAll(),
       tabs: [],
       introLabel: done ? "REVOIR L'ARRIVÉE" : "PASSER L'INTRO",
