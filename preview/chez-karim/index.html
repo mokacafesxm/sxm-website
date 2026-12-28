@@ -60,7 +60,7 @@ a{color:#F7B733}
 
   <!-- Intro : la porte s'ouvre (2 gestes, le 3e entre dans le site) -->
   <div ref="{{ heroRef }}" style="position:relative;height:100vh;height:100svh">
-    <section data-screen-label="Intro" style="position:relative;height:100%;overflow:hidden;background:#2A2F57">
+    <section data-screen-label="Intro" style="position:relative;height:100%;overflow:hidden;background:#E6D6BE">
       <!-- La porte en plein écran : mur blanc à la chaux sous la nuit, vantaux rouges cloutés d'or ; elle s'ouvre au doigt -->
       <div style="position:absolute;left:50%;top:50%;width:390px;height:844px;margin:-422px 0 0 -195px;transform:scale({{ kS }});transform-origin:195px 330px">
         <div style="position:absolute;inset:0;clip-path:path('M80 800 V360 C60 336 52 296 60 258 C74 196 128 158 195 140 C262 158 316 196 330 258 C338 296 330 336 310 360 V800 Z');background:radial-gradient(ellipse 60% 40% at 50% 38%,#FFD27A 0%,#F08A2E 30%,#C8331F 62%,#7A160D 100%);overflow:hidden">
@@ -573,15 +573,15 @@ class Component extends DCLogic {
     const vw = (typeof window !== 'undefined' ? window.innerWidth : 390), vh = (typeof window !== 'undefined' ? window.innerHeight : 800);
     const cover = Math.max(vw / 390, vh / 844);
     const intro = {
-      kS: (cover * (1 + 1.6 * eio(ib))).toFixed(4),
+      kS: (Math.max(vw * 1.04 / 286, vh * 0.92 / 660) * (1 + 1.5 * eio(ib))).toFixed(4),
       leafL: (-88 * ia) + 'deg', leafR: (88 * ia) + 'deg', leafB: (1 - 0.5 * ia).toFixed(3),
       raysOp: (0.1 + 0.9 * ia).toFixed(3), spill: (0.6 * ia * (1 - ib)).toFixed(3), wallOp: (1 - sg(0.7, 0.95)).toFixed(3),
-      inLogoS: ((0.86 + 0.14 * ia) / (1 + 1.6 * eio(ib))).toFixed(4), inLogoOp: (sg(0.1, 0.4) * (1 - sg(0.62, 0.78))).toFixed(3),
+      inLogoS: ((0.86 + 0.14 * ia) / (1 + 1.5 * eio(ib))).toFixed(4), inLogoOp: (sg(0.1, 0.4) * (1 - sg(0.62, 0.78))).toFixed(3),
       redOp: sg(0.6, 0.9).toFixed(3),
       logoTop: (39 - 9 * eio(sg(0.6, 1))) + '%', logoS: (0.8 - 0.06 * eio(sg(0.6, 1))).toFixed(3), logoOp: sg(0.62, 0.78).toFixed(3),
       kNav: [['#composer', L.orderBar, 'linear-gradient(180deg,#FFB13D,#E8452A)', '#FFFFFF', 'none', '0 10px 24px rgba(90,10,0,.35)'], ['#carte', L.navMenu, 'rgba(22,26,49,.55)', '#FFE7A6', '1.5px solid rgba(255,231,166,.7)', 'none'], ['#trouver', L.navFind, 'rgba(22,26,49,.55)', '#FFE7A6', '1.5px solid rgba(255,231,166,.7)', 'none']].map(([href, label, bg, fg, bd, sh], i) => ({ href, label, bg, fg, bd, sh, num: '0' + (i + 1) })),
       navTop: '49%', navOp: sg(0.72, 0.95).toFixed(3), navY: (20 * (1 - eio(sg(0.72, 0.95)))).toFixed(1) + 'px', navPe: PP > 0.85 ? 'auto' : 'none',
-      topOp: (1 - ia).toFixed(3), lgBg: onWall ? 'rgba(255,248,236,.75)' : 'rgba(40,10,12,.6)', lgBd: onWall ? 'rgba(122,30,20,.35)' : 'rgba(247,183,51,.85)', hintOp: (1 - sg(0.7, 0.85)).toFixed(3), barOp: this.state.barOn ? 1 : 0, barY: this.state.barOn ? '0px' : '110%', barPe: this.state.barOn ? 'auto' : 'none',
+      topOp: 0, lgBg: onWall ? 'rgba(255,248,236,.75)' : 'rgba(40,10,12,.6)', lgBd: onWall ? 'rgba(122,30,20,.35)' : 'rgba(247,183,51,.85)', hintOp: (1 - sg(0.7, 0.85)).toFixed(3), barOp: this.state.barOn ? 1 : 0, barY: this.state.barOn ? '0px' : '110%', barPe: this.state.barOn ? 'auto' : 'none',
       hintTxt: PP < 0.25 ? L.hintOpen : PP < 0.95 ? L.hintNext : L.hintSite, hintCol: '#FFE7A6'
     };
     return { find: FIND[this.state.lang === 'en' ? 'en' : 'fr'],
