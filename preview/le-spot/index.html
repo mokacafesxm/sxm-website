@@ -480,9 +480,13 @@ class Component extends DCLogic {
     const settle = (vel) => {  // choisit l'étape d'arrivée d'après l'endroit où l'élan emmènerait
       const projected = G.pos + vel * 0.22;
       // un geste = une étape au plus, même lancé fort sur un petit écran
-      const from = G.from != null ? G.from : nearest(G.pos); G.from = null;
-      const lo = [...STOPS].reverse().find(s => s < from - 0.02) ?? STOPS[0], hi = STOPS.find(s => s > from + 0.02) ?? last;
-      if (from >= last - 0.001 && projected > last + 0.18 && vel > 0.4) {  // lancé assez fort vers la suite : on finit l'intro et on glisse dans la page
+      // le doigt peut traverser plusieurs étapes d'un seul glissé ; l'élan au lâcher n'en ajoute qu'une au plus
+      G.from = null;
+      const fwd = vel >= 0;
+      const base = fwd ? ([...STOPS].reverse().find(s => s <= G.pos + 0.001) ?? STOPS[0]) : (STOPS.find(s => s >= G.pos - 0.001) ?? last);
+      const lo = fwd ? base : ([...STOPS].reverse().find(s => s < base - 0.001) ?? STOPS[0]);
+      const hi = fwd ? (STOPS.find(s => s > base + 0.001) ?? last) : base;
+      if (fwd && base >= last - 0.001 && projected > last + 0.18 && vel > 0.4) {  // lancé assez fort vers la suite : on finit l'intro et on glisse dans la page
         springTo(last, vel);
         G.scrollVel = Math.min(2600, vel * span() * 0.9); setTimeout(() => { if (G.mode === 'idle' || G.mode === 'spring') { G.mode = 'coast'; kick(); } }, 260);
         return;
