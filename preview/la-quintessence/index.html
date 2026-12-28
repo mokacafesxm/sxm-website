@@ -41,60 +41,54 @@ a{color:#F5EFE6}
 
 <div style="max-width:480px;margin:0 auto;position:relative;min-height:100vh;background:#0B0B0B">
 
-  <!-- Intro signature SXM Website : 3 gestes, pilotée au doigt -->
-  <div ref="{{ heroRef }}" style="position:relative;height:100vh;height:100svh;overflow:hidden;background:#0B0B0B;touch-action:pan-x pan-y">
-    <img src="/preview/la-quintessence/neon.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:{{ iClip }};transform:scale({{ iPhotoS }});will-change:clip-path,transform">
-    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.1) 35%,rgba(0,0,0,.88) 100%);opacity:{{ iShade }}"></div>
-    <div aria-hidden="true" style="position:absolute;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;background:radial-gradient(circle,#D7262E22 0%,transparent 45%);opacity:{{ iGlow }}"></div>
-    <div style="position:absolute;left:50%;top:{{ iLogoTop }};width:{{ iLogoW }};transform:translate(-50%,-50%) rotate({{ iLogoR }});will-change:transform,top,width"><img src="/preview/la-quintessence/logo.jpg" alt="" style="width:100%;height:auto;aspect-ratio:1;border-radius:50%;display:block;box-shadow:0 18px 50px rgba(0,0,0,.45)"></div>
-    <div style="position:absolute;left:22px;right:22px;bottom:{{ iTagB }};text-align:center;color:#fff;opacity:{{ iTagOp }};transform:translateY({{ iTagY }})">
-      <div style="font-family:'Fraunces';font-weight:900;font-size:clamp(34px,10vw,46px);line-height:1.02;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.35)">{{ iTag1 }}<br><span style="color:#D7262E">{{ iTag2 }}</span></div>
-      <div style="margin-top:18px;opacity:{{ iDecoOp }};transform:scale({{ iDecoS }})"><div style="display:flex;justify-content:center;gap:6px"><span style="width:30px;height:4px;background:#1E8A3C"></span><span style="width:30px;height:4px;background:#F5EFE6"></span><span style="width:30px;height:4px;background:#D7262E"></span></div></div>
+  <!-- Intro signature SXM Website : 3 gestes, pilotée au doigt — la pizza tourne avec le doigt, puis ses parts s'écartent : « don't touch my pizza » -->
+  <div ref="{{ heroRef }}" style="position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 110% 65% at 50% 42%,#1E1714 0%,#0B0B0B 72%)">
+    <img src="/preview/la-quintessence/neon.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:{{ nOp }};transform:scale({{ nS }});filter:brightness({{ nB }})">
+    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.55) 0%,rgba(11,11,11,.2) 35%,rgba(11,11,11,.95) 92%);opacity:{{ nOp }}"></div>
+    <div style="position:absolute;left:50%;top:{{ logoTop }};width:{{ logoW }};transform:translate(-50%,-50%);opacity:{{ logoOp }}"><img src="/preview/la-quintessence/logo.jpg" alt="La Quintessence — Pizza, Bar, SXM" style="width:100%;height:auto;aspect-ratio:1;border-radius:50%;display:block;box-shadow:0 14px 40px rgba(0,0,0,.6)"></div>
+    <div style="position:absolute;left:50%;top:{{ pzTop }};width:min(78vw,340px);transform:translate(-50%,-50%) rotate({{ pzRot }}deg) scale({{ pzS }});will-change:transform"><svg viewBox="-110 -110 220 220" style="width:100%;height:auto;display:block;overflow:visible" aria-hidden="true"><g style="transform:translate({{ pz0x }}px,{{ pz0y }}px) rotate({{ pz0r }}deg);transform-origin:0 0;opacity:{{ pzOp }}"><path d="M0 0 L1.2 -100.0 A100 100 0 0 1 69.9 -71.6 Z" fill="#E2A35A"/><path d="M0 0 L1.2 -86.0 A86 86 0 0 1 59.9 -61.7 Z" fill="#C8371F"/><path d="M0 0 L4.0 -79.9 A80 80 0 0 1 53.7 -59.3 Z" fill="#F6D48A" opacity=".92"/><circle cx="22.2" cy="-53.6" r="10" fill="#B3261E"/><circle cx="19.2" cy="-56.6" r="2.2" fill="#E0573F"/><circle cx="14.7" cy="-26.1" r="7" fill="#B3261E"/><ellipse cx="13.8" cy="-70.7" rx="7" ry="3.6" fill="#1E8A3C" transform="rotate(-28 13.8 -70.7)"/><circle cx="6.3" cy="-43.6" r="3.2" fill="#1b1b1b"/><circle cx="6.3" cy="-43.6" r="1.2" fill="#F6D48A"/></g><g style="transform:translate({{ pz1x }}px,{{ pz1y }}px) rotate({{ pz1r }}deg);transform-origin:0 0;opacity:{{ pzOp }}"><path d="M0 0 L71.6 -69.9 A100 100 0 0 1 100.0 -1.2 Z" fill="#E2A35A"/><path d="M0 0 L61.7 -59.9 A86 86 0 0 1 86.0 -1.2 Z" fill="#C8371F"/><path d="M0 0 L59.3 -53.7 A80 80 0 0 1 79.9 -4.0 Z" fill="#F6D48A" opacity=".92"/><circle cx="53.6" cy="-22.2" r="10" fill="#B3261E"/><circle cx="50.6" cy="-25.2" r="2.2" fill="#E0573F"/><circle cx="28.9" cy="-8.1" r="7" fill="#B3261E"/><ellipse cx="59.7" cy="-40.2" rx="7" ry="3.6" fill="#1E8A3C" transform="rotate(18 59.7 -40.2)"/><circle cx="35.2" cy="-26.4" r="3.2" fill="#1b1b1b"/><circle cx="35.2" cy="-26.4" r="1.2" fill="#F6D48A"/></g><g style="transform:translate({{ pz2x }}px,{{ pz2y }}px) rotate({{ pz2r }}deg);transform-origin:0 0;opacity:{{ pzOp }}"><path d="M0 0 L100.0 1.2 A100 100 0 0 1 71.6 69.9 Z" fill="#E2A35A"/><path d="M0 0 L86.0 1.2 A86 86 0 0 1 61.7 59.9 Z" fill="#C8371F"/><path d="M0 0 L79.9 4.0 A80 80 0 0 1 59.3 53.7 Z" fill="#F6D48A" opacity=".92"/><circle cx="53.6" cy="22.2" r="10" fill="#B3261E"/><circle cx="50.6" cy="19.2" r="2.2" fill="#E0573F"/><circle cx="26.1" cy="14.7" r="7" fill="#B3261E"/><ellipse cx="70.7" cy="13.8" rx="7" ry="3.6" fill="#1E8A3C" transform="rotate(62 70.7 13.8)"/><circle cx="43.6" cy="6.3" r="3.2" fill="#1b1b1b"/><circle cx="43.6" cy="6.3" r="1.2" fill="#F6D48A"/></g><g style="transform:translate({{ pz3x }}px,{{ pz3y }}px) rotate({{ pz3r }}deg);transform-origin:0 0;opacity:{{ pzOp }}"><path d="M0 0 L69.9 71.6 A100 100 0 0 1 1.2 100.0 Z" fill="#E2A35A"/><path d="M0 0 L59.9 61.7 A86 86 0 0 1 1.2 86.0 Z" fill="#C8371F"/><path d="M0 0 L53.7 59.3 A80 80 0 0 1 4.0 79.9 Z" fill="#F6D48A" opacity=".92"/><circle cx="22.2" cy="53.6" r="10" fill="#B3261E"/><circle cx="19.2" cy="50.6" r="2.2" fill="#E0573F"/><circle cx="8.1" cy="28.9" r="7" fill="#B3261E"/><ellipse cx="40.2" cy="59.7" rx="7" ry="3.6" fill="#1E8A3C" transform="rotate(108 40.2 59.7)"/><circle cx="26.4" cy="35.2" r="3.2" fill="#1b1b1b"/><circle cx="26.4" cy="35.2" r="1.2" fill="#F6D48A"/></g><g style="transform:translate({{ pz4x }}px,{{ pz4y }}px) rotate({{ pz4r }}deg);transform-origin:0 0;opacity:{{ pzOp }}"><path d="M0 0 L-1.2 100.0 A100 100 0 0 1 -69.9 71.6 Z" fill="#E2A35A"/><path d="M0 0 L-1.2 86.0 A86 86 0 0 1 -59.9 61.7 Z" fill="#C8371F"/><path d="M0 0 L-4.0 79.9 A80 80 0 0 1 -53.7 59.3 Z" fill="#F6D48A" opacity=".92"/><circle cx="-22.2" cy="53.6" r="10" fill="#B3261E"/><circle cx="-25.2" cy="50.6" r="2.2" fill="#E0573F"/><circle cx="-14.7" cy="26.1" r="7" fill="#B3261E"/><ellipse cx="-13.8" cy="70.7" rx="7" ry="3.6" fill="#1E8A3C" transform="rotate(152 -13.8 70.7)"/><circle cx="-6.3" cy="43.6" r="3.2" fill="#1b1b1b"/><circle cx="-6.3" cy="43.6" r="1.2" fill="#F6D48A"/></g><g style="transform:translate({{ pz5x }}px,{{ pz5y }}px) rotate({{ pz5r }}deg);transform-origin:0 0;opacity:{{ pzOp }}"><path d="M0 0 L-71.6 69.9 A100 100 0 0 1 -100.0 1.2 Z" fill="#E2A35A"/><path d="M0 0 L-61.7 59.9 A86 86 0 0 1 -86.0 1.2 Z" fill="#C8371F"/><path d="M0 0 L-59.3 53.7 A80 80 0 0 1 -79.9 4.0 Z" fill="#F6D48A" opacity=".92"/><circle cx="-53.6" cy="22.2" r="10" fill="#B3261E"/><circle cx="-56.6" cy="19.2" r="2.2" fill="#E0573F"/><circle cx="-28.9" cy="8.1" r="7" fill="#B3261E"/><ellipse cx="-59.7" cy="40.2" rx="7" ry="3.6" fill="#1E8A3C" transform="rotate(198 -59.7 40.2)"/><circle cx="-35.2" cy="26.4" r="3.2" fill="#1b1b1b"/><circle cx="-35.2" cy="26.4" r="1.2" fill="#F6D48A"/></g><g style="transform:translate({{ pz6x }}px,{{ pz6y }}px) rotate({{ pz6r }}deg);transform-origin:0 0;opacity:{{ pzOp }}"><path d="M0 0 L-100.0 -1.2 A100 100 0 0 1 -71.6 -69.9 Z" fill="#E2A35A"/><path d="M0 0 L-86.0 -1.2 A86 86 0 0 1 -61.7 -59.9 Z" fill="#C8371F"/><path d="M0 0 L-79.9 -4.0 A80 80 0 0 1 -59.3 -53.7 Z" fill="#F6D48A" opacity=".92"/><circle cx="-53.6" cy="-22.2" r="10" fill="#B3261E"/><circle cx="-56.6" cy="-25.2" r="2.2" fill="#E0573F"/><circle cx="-26.1" cy="-14.7" r="7" fill="#B3261E"/><ellipse cx="-70.7" cy="-13.8" rx="7" ry="3.6" fill="#1E8A3C" transform="rotate(242 -70.7 -13.8)"/><circle cx="-43.6" cy="-6.3" r="3.2" fill="#1b1b1b"/><circle cx="-43.6" cy="-6.3" r="1.2" fill="#F6D48A"/></g><g style="transform:translate({{ pz7x }}px,{{ pz7y }}px) rotate({{ pz7r }}deg);transform-origin:0 0;opacity:{{ pzOp }}"><path d="M0 0 L-69.9 -71.6 A100 100 0 0 1 -1.2 -100.0 Z" fill="#E2A35A"/><path d="M0 0 L-59.9 -61.7 A86 86 0 0 1 -1.2 -86.0 Z" fill="#C8371F"/><path d="M0 0 L-53.7 -59.3 A80 80 0 0 1 -4.0 -79.9 Z" fill="#F6D48A" opacity=".92"/><circle cx="-22.2" cy="-53.6" r="10" fill="#B3261E"/><circle cx="-25.2" cy="-56.6" r="2.2" fill="#E0573F"/><circle cx="-8.1" cy="-28.9" r="7" fill="#B3261E"/><ellipse cx="-40.2" cy="-59.7" rx="7" ry="3.6" fill="#1E8A3C" transform="rotate(288 -40.2 -59.7)"/><circle cx="-26.4" cy="-35.2" r="3.2" fill="#1b1b1b"/><circle cx="-26.4" cy="-35.2" r="1.2" fill="#F6D48A"/></g></svg></div>
+    <div style="position:absolute;left:20px;right:20px;top:{{ t1Top }};text-align:center;opacity:{{ t1Op }};transform:translateY({{ t1Y }})">
+      <div style="font-family:'Fraunces';font-weight:900;font-size:clamp(34px,10vw,44px);line-height:1;color:#F5EFE6">{{ L.t1 }}</div>
     </div>
-    <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;opacity:{{ iHint }};pointer-events:none">
+    <div style="position:absolute;left:20px;right:20px;bottom:15%;text-align:center;opacity:{{ t2Op }};transform:translateY({{ t2Y }})">
+      <div style="font-family:'Fraunces';font-weight:900;font-size:clamp(34px,10vw,46px);line-height:1.02;color:#F5EFE6;text-shadow:0 4px 30px rgba(0,0,0,.6)">{{ L.t1 }}<br><span style="color:#FFF1EC;text-shadow:0 0 6px rgba(255,60,50,1),0 0 18px rgba(255,40,40,.95),0 0 42px rgba(255,30,30,.7);animation:flick 5s linear infinite">{{ L.t2 }}</span></div>
+      <div aria-hidden="true" style="display:flex;justify-content:center;gap:6px;margin-top:16px"><span style="width:30px;height:4px;background:#1E8A3C"></span><span style="width:30px;height:4px;background:#F5EFE6"></span><span style="width:30px;height:4px;background:#D7262E"></span></div>
+    </div>
+    <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;color:#F5EFE6;opacity:{{ iHint }};pointer-events:none">
       <span style="font-family:'Inter',sans-serif;font-weight:700;font-size:12px;letter-spacing:.3em">{{ iHintT }}</span>
-      <span style="width:2px;height:26px;background:linear-gradient(#fff,transparent);animation:sxHint 1.6s ease-in-out infinite"></span>
+      <span style="width:2px;height:26px;background:linear-gradient(#F5EFE6,transparent);animation:sxHint 1.6s ease-in-out infinite"></span>
     </div>
-  </div>
-
-  <!-- Hero -->
-  <section id="top" data-screen-label="Hero" style="position:relative;padding:58px 22px 30px;text-align:center;background:radial-gradient(ellipse 100% 60% at 50% 28%,#1C1C1C 0%,#0B0B0B 70%)">
-    <div style="position:absolute;top:12px;right:12px;display:flex;border:1.5px solid rgba(245,239,230,.6);border-radius:99px;padding:2px">
+    <div style="position:absolute;top:12px;right:12px;z-index:5;display:flex;border:1.5px solid rgba(245,239,230,.5);border-radius:99px;padding:2px;background:rgba(11,11,11,.5)">
       <sc-for list="{{ langs }}" as="lg" hint-placeholder-count="2">
         <button onClick="{{ lg.pick }}" aria-pressed="{{ lg.on }}" aria-label="{{ lg.aria }}" style="font-family:'Inter';font-weight:700;font-size:12px;letter-spacing:.08em;min-width:40px;min-height:32px;border:none;border-radius:99px;cursor:pointer;background:{{ lg.bg }};color:{{ lg.fg }}">{{ lg.label }}</button>
       </sc-for>
     </div>
-    <img src="/preview/la-quintessence/logo.jpg" alt="La Quintessence — Pizza, Bar, SXM" style="width:210px;height:210px;border-radius:50%;display:block;margin:0 auto;animation:logoIn 1s cubic-bezier(.2,.7,.2,1) both">
-    <h1 style="margin:22px 0 0;font-family:'Fraunces';font-weight:900;font-size:36px;line-height:1.02;letter-spacing:-.01em;animation:heroIn .8s ease .4s both">I love you,<br>but <span style="color:#D7262E">don’t touch</span><br>my pizza.</h1>
-    <p style="margin:14px auto 0;max-width:320px;font-size:15px;line-height:1.5;color:rgba(245,239,230,.78);animation:heroIn .7s ease .6s both">{{ L.heroP }}</p>
-    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px;animation:heroIn .7s ease .75s both">
+  </div>
+
+  <!-- Hero (sans doublon : logo et slogan sont dans l'intro) -->
+  <section id="top" data-screen-label="Hero" style="padding:28px 22px 30px;text-align:center">
+    <p style="margin:0 auto;max-width:330px;font-size:15px;line-height:1.55;color:rgba(245,239,230,.78)">{{ L.heroP }}</p>
+    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px">
       <span style="padding:8px 12px;border-radius:99px;border:1px solid rgba(245,239,230,.3);font-size:13px;font-weight:600"><span style="color:#D7262E">★ 4,8</span> Google · 119 {{ L.reviews }}</span>
       <span style="padding:8px 12px;border-radius:99px;border:1px solid rgba(245,239,230,.3);font-size:13px;font-weight:600">{{ L.open }}</span>
     </div>
-    <div aria-hidden="true" style="display:flex;justify-content:center;gap:6px;margin-top:20px"><span style="width:26px;height:3px;background:#1E8A3C"></span><span style="width:26px;height:3px;background:#F5EFE6"></span><span style="width:26px;height:3px;background:#D7262E"></span></div>
   </section>
 
-  <div class="q-check" aria-hidden="true"></div>
-
-  <!-- Néon -->
-  <section data-screen-label="Neon" style="position:relative;background:#000">
-    <img src="/preview/la-quintessence/neon.jpg" alt="Néon rouge Don't touch my pizza, deux personnes trinquent" style="width:100%;height:auto;display:block;animation:flick 7s linear infinite">
-  </section>
-
-  <!-- Le tour de l'île -->
-  <section id="ile" data-screen-label="Pizzas de l'île" style="padding:40px 0 36px">
-    <div class="rv" style="padding:0 18px">
+  <!-- Le tour de l'île : un itinéraire, une pizza par étape -->
+  <section id="ile" data-screen-label="Pizzas de l'île" style="padding:36px 18px 34px">
+    <div class="rv">
       <div style="font-weight:700;font-size:12px;letter-spacing:.26em;color:#D7262E">{{ L.islandKicker }}</div>
       <h2 style="margin:6px 0 0;font-family:'Fraunces';font-weight:900;font-size:32px;line-height:1.05">{{ L.islandH }}</h2>
       <p style="margin:10px 0 0;font-size:15px;line-height:1.5;color:rgba(245,239,230,.75)">{{ L.islandP }}</p>
     </div>
-    <div class="q-row rv" style="margin-top:18px">
-      <sc-for list="{{ island }}" as="p" hint-placeholder-count="6">
-        <div style="flex:none;width:236px;scroll-snap-align:start;padding:18px 16px;border-radius:16px;background:#151515;border:1px solid rgba(245,239,230,.12);display:flex;flex-direction:column;gap:8px;min-height:210px">
-          <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.18em;color:#1E8A3C"><span style="width:7px;height:7px;border-radius:50%;background:#D7262E"></span>{{ p.where }}</div>
-          <div style="font-family:'Cormorant Garamond';font-weight:700;font-size:28px;line-height:1">{{ p.name }}</div>
-          <div style="font-size:13px;line-height:1.45;color:rgba(245,239,230,.7)">{{ p.desc }}</div>
-          <div style="margin-top:auto;font-family:'Fraunces';font-weight:900;font-size:22px;color:#F5EFE6">{{ p.price }}</div>
+    <div class="rv" style="position:relative;margin-top:20px;padding-left:28px">
+      <div aria-hidden="true" style="position:absolute;left:8px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(180deg,rgba(245,239,230,.35) 0 6px,transparent 6px 12px)"></div>
+      <sc-for list="{{ island }}" as="p" hint-placeholder-count="7">
+        <div style="position:relative;padding:12px 0 14px;border-bottom:1px solid rgba(245,239,230,.1)">
+          <span aria-hidden="true" style="position:absolute;left:-26px;top:16px;width:14px;height:14px;border-radius:50%;background:#D7262E;box-shadow:0 0 0 4px #0B0B0B,0 0 0 5px rgba(215,38,46,.5)"></span>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.2em;color:#4CC37A">{{ p.where }}</div>
+          <div style="display:flex;align-items:baseline;gap:10px;margin-top:3px"><span style="font-family:'Cormorant Garamond';font-weight:700;font-size:26px;line-height:1">{{ p.name }}</span><span style="flex:1"></span><span style="font-family:'Fraunces';font-weight:900;font-size:19px;white-space:nowrap">{{ p.price }}</span></div>
+          <div style="margin-top:4px;font-size:13px;line-height:1.45;color:rgba(245,239,230,.68)">{{ p.desc }}</div>
         </div>
       </sc-for>
     </div>
@@ -113,7 +107,7 @@ a{color:#F5EFE6}
   </section>
 
   <!-- Carte -->
-  <section id="carte" data-screen-label="Carte" style="padding:36px 18px;background:#F5EFE6;color:#141414">
+  <section id="carte" data-screen-label="Carte" style="padding:6px 14px 34px"><div style="border-radius:20px;overflow:hidden;background:#F5EFE6;color:#141414;box-shadow:0 18px 50px rgba(0,0,0,.45)"><div class="q-check" aria-hidden="true"></div><div style="padding:26px 18px 22px">
     <div class="rv">
       <div style="font-weight:700;font-size:12px;letter-spacing:.26em;color:#D7262E">{{ L.menuKicker }}</div>
       <h2 style="margin:6px 0 0;font-family:'Fraunces';font-weight:900;font-size:32px;line-height:1.05">{{ L.menuH }}</h2>
@@ -136,9 +130,8 @@ a{color:#F5EFE6}
       </sc-for>
     </div>
     <p style="margin:16px 0 0;font-size:12px;color:rgba(20,20,20,.55)">{{ L.menuNote }}</p>
-  </section>
+  </div></div></section>
 
-  <div class="q-check" aria-hidden="true"></div>
 
   <!-- Programme -->
   <section id="programme" data-screen-label="Programme" style="padding:40px 18px 36px">
@@ -422,20 +415,30 @@ class Component extends DCLogic {
     const p = this.state.p || 0, en = this.state.lang === 'en';
     const cl = (x) => Math.max(0, Math.min(1, x)), seg = (a, b) => cl((p - a) / (b - a));
     const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    const a = ease(seg(0, 0.5)), b = ease(seg(0.5, 1)), pre = Math.min(0, p);  // pre < 0 : petit élastique avant le début
-    const T = TAGS[en ? 'en' : 'fr'];
-    return {
-      iLogoTop: (50 - 22 * a - 8 * b + pre * 30) + '%', iLogoW: (64 - 22 * a - 14 * b) + 'vmin', iLogoR: (-4 * (1 - a) + pre * 20) + 'deg',
-      iTagOp: seg(0.12, 0.42), iTagY: ((1 - seg(0.12, 0.5)) * 30) + 'px', iTagB: (14 + 6 * b) + '%', iTag1: T[0], iTag2: T[1],
-      iDecoOp: seg(0.3, 0.55), iDecoS: 0.6 + 0.4 * ease(seg(0.3, 0.6)),
-      iClip: `circle(${(b * 150).toFixed(2)}% at 50% 62%)`, iPhotoS: 1.18 - 0.18 * b, iShade: b, iGlow: 1 - b,
+    const out = (x) => 1 - Math.pow(1 - x, 3);
+    const a = ease(seg(0, 0.5)), b = seg(0.5, 1), bo = out(b), pre = Math.min(0, p);
+    const v = {};
+    // les 8 parts s'écartent du centre (chacune dans sa direction), en tournant un peu : « don't touch my pizza »
+    for (let k = 0; k < 8; k++) {
+      const am = -Math.PI / 2 + (k + 0.5) * Math.PI / 4, d = 6 * a + 230 * bo + (k % 2 ? 18 : 0) * bo;
+      v['pz' + k + 'x'] = (Math.cos(am) * d).toFixed(1); v['pz' + k + 'y'] = (Math.sin(am) * d).toFixed(1);
+      v['pz' + k + 'r'] = ((k % 2 ? 1 : -1) * 28 * bo).toFixed(1);
+    }
+    return { ...v,
+      pzRot: (200 * a + 60 * bo + pre * 90).toFixed(2), pzS: (0.86 + 0.14 * a - 0.1 * bo).toFixed(3), pzTop: (50 + 4 * a) + '%', pzOp: (1 - seg(0.75, 1)).toFixed(3),
+      logoTop: (22 - 8 * bo) + '%', logoW: (40 - 14 * bo) + 'vmin', logoOp: seg(0.12, 0.42),
+      t1Op: seg(0.18, 0.45) * (1 - seg(0.55, 0.7)), t1Top: '78%', t1Y: ((1 - seg(0.18, 0.5)) * 20) + 'px',
+      t2Op: seg(0.7, 0.95), t2Y: ((1 - seg(0.7, 1)) * 24) + 'px',
+      nOp: seg(0.55, 0.9), nS: (1.15 - 0.15 * bo).toFixed(3), nB: 0.42 + 0.18 * bo,
       iHint: 1 - seg(0.02, 0.1), iHintT: en ? 'SWIPE OR TAP' : 'GLISSEZ OU TOUCHEZ'
     };
   }
+
   renderVals() {
     const en = this.state.lang === 'en';
     try { document.documentElement.lang = en ? 'en' : 'fr'; } catch (e) {}
     const L = en ? {
+      t1: 'I love you,', t2: 'but don’t touch my pizza.',
       heroP: 'Pizza · Bar · SXM in Grand Case — wood-fired pizzas, Italian pasta and fresh salads, on a cosy patio.',
       reviews: 'reviews', open: 'Open 7 days · 4pm–10:30pm',
       islandKicker: 'AROUND THE ISLAND', islandH: 'One pizza for every corner of SXM', islandP: 'Grand Case, Marigot, Savane, Baie Nettle… each one named after a spot on the island.',
@@ -446,6 +449,7 @@ class Component extends DCLogic {
       where: 'WHERE', route: 'Directions', when: 'OPENING HOURS', whenA: 'Every day · 4pm – 10:30pm', contact: 'TAKEAWAY & BOOKINGS',
       orderBar: 'Order', call: 'Call', callAria: 'Call La Quintessence'
     } : {
+      t1: 'I love you,', t2: 'but don’t touch my pizza.',
       heroP: 'Pizza · Bar · SXM à Grand Case — pizzas, pâtes italiennes et salades fraîches, dans un patio chaleureux.',
       reviews: 'avis', open: 'Ouvert 7j/7 · 16h–22h30',
       islandKicker: 'LE TOUR DE L’ÎLE', islandH: 'Une pizza pour chaque coin de SXM', islandP: 'Grand Case, Marigot, Savane, Baie Nettle… chacune porte le nom d’un coin de l’île.',
