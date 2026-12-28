@@ -59,7 +59,7 @@ iframe{display:block;width:390px;height:790px;border:0;background:#3A1A0C}
 </head>
 <body>
 <main>
-  <div class="tete"><h1><span data-nom></span>, voici ton site</h1><p class="aide">Touche l’écran et fais glisser vers le haut.</p></div>
+  <div class="tete"><h1><span data-nom></span>, voici ton site</h1><p class="aide">Fais glisser dans l’écran pour l’explorer.</p></div>
   <div class="zone" id="zone"><div class="tel"><div class="ecran">
     <div class="haut" aria-hidden="true"><span>12:00</span><span>5G</span></div><div class="ile" aria-hidden="true"></div>
     <iframe id="site" src="/preview/le-spot/?full" title="Aperçu du site"></iframe>
@@ -79,6 +79,21 @@ iframe{display:block;width:390px;height:790px;border:0;background:#3A1A0C}
   taille();addEventListener('resize',taille);
   document.getElementById('grand').onclick=function(){b.classList.add('plein');document.getElementById('reduire').focus();};
   document.getElementById('reduire').onclick=function(){b.classList.remove('plein');taille();document.getElementById('grand').focus();};
+  // L'intro se joue toute seule en boucle dans l'iPhone ; elle s'arrête dès qu'on touche l'écran
+  var f=document.getElementById('site'),stop=false,t;
+  function touche(k){try{f.contentWindow.dispatchEvent(new f.contentWindow.KeyboardEvent('keydown',{key:k,cancelable:true}));}catch(e){}}
+  var suite=[['ArrowDown',1900],['ArrowDown',5500],['ArrowUp',1300],['ArrowUp',1800]];
+  function jouer(n){if(stop)return;touche(suite[n][0]);t=setTimeout(function(){jouer((n+1)%suite.length);},suite[n][1]);}
+  function pret(){
+    if(f.dataset.pret)return;
+    var d;try{d=f.contentDocument;}catch(e){return;}
+    var img=d&&d.querySelector('[data-screen-label="Hero"] img');
+    if(!img||!img.complete||!img.naturalWidth){setTimeout(pret,200);return;}
+    f.dataset.pret=1;
+    ['touchstart','mousedown','wheel','keydown'].forEach(function(e){f.contentWindow.addEventListener(e,function(ev){if(ev.isTrusted){stop=true;clearTimeout(t);}},{capture:true,passive:true});});
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setTimeout(function(){jouer(0);},1200);
+  }
+  pret();
 })();
 </script>
 <script>/* SXM Website : récap + paiement, ouverts par les boutons [data-veux]. Lit window.SXM_OFFRE. */
