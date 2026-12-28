@@ -24,7 +24,7 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:26px;line-h
 .ecran{position:relative;width:390px;height:844px;border-radius:52px;overflow:hidden;background:#3A1A0C}
 .haut{height:54px;display:flex;justify-content:space-between;align-items:center;padding:4px 32px 0 40px;color:#fff;font:600 16px -apple-system,system-ui,sans-serif}
 .ile{position:absolute;top:12px;left:50%;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#000}
-#intro,#intro img{display:block;width:390px;height:790px}[hidden]{display:none!important}iframe{display:block;width:390px;height:790px;border:0;background:#3A1A0C}
+#intro{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#intro,#intro img,#intro canvas{display:block;width:390px;height:790px}[hidden]{display:none!important}iframe{display:block;width:390px;height:790px;border:0;background:#3A1A0C}
 .pied{width:100%;max-width:400px;text-align:center}
 .veux{width:100%;min-height:56px;border-radius:99px;background:#A44E32;color:#fff;font-weight:700;font-size:18px}
 .veux:hover{background:#8E4229}
@@ -69,14 +69,67 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:26px;line-h
   taille();addEventListener('resize',taille);
   document.getElementById('grand').onclick=function(){b.classList.add('plein');document.getElementById('reduire').focus();};
   document.getElementById('reduire').onclick=function(){b.classList.remove('plein');taille();document.getElementById('grand').focus();};
+  // Lecteur tactile : l'intro et la suite du site, image par image, suivent le doigt (rien à charger dans un cadre)
+  function lecteur(a){
+    var P=[0];for(var i=0;i<40;i++)P.push(.02+.32*i/39);P.push(.36);for(i=0;i<24;i++)P.push(.38+.34*i/23);P.push(.76,.8,.84,.88,.93,1);
+    var FEU=14,INTRO=671,ETAPES=[0,.36*INTRO,INTRO],cv=document.createElement('canvas'),x=cv.getContext('2d'),im=[],fin=INTRO;
+    cv.width=468;cv.height=948;
+    var y=0,v=0,but=null,k=210,doigt=null,auto=true,minuteur,raf=0,avant=0,dessine='';
+    function dessiner(t){
+      var p=Math.max(0,Math.min(1,y/INTRO)),n=0;
+      if(y>=INTRO-1)n=P.length+Math.floor(t/72)%FEU;else{while(n<P.length-1&&P[n+1]<=p+.0001)n++;if(n<P.length-1&&p-P[n]>P[n+1]-p)n++;}
+      var s=Math.round(Math.max(0,y-INTRO)*1.2),cle=n+'/'+s;if(cle===dessine)return;dessine=cle;
+      if(s<948)x.drawImage(im[n],0,-s);
+      if(s>0)x.drawImage(im[im.length-1],0,948-s);
+    }
+    function image(t){
+      raf=requestAnimationFrame(image);var dt=Math.min(.032,(t-avant)/1000||.016);avant=t;
+      if(!doigt){
+        if(but!==null){for(var q=0;q<4;q++){var h=dt/4;v+=(-k*(y-but)-2*Math.sqrt(k)*.95*v)*h;y+=v*h;}if(Math.abs(y-but)<.4&&Math.abs(v)<4){y=but;v=0;but=null;}}
+        else if(v){y+=v*dt;v*=Math.exp(-dt/.32);if(y>fin||y<INTRO){y=Math.max(INTRO,Math.min(fin,y));v=0;}if(Math.abs(v)<12)v=0;}
+      }
+      dessiner(t);
+    }
+    var suite=[[1,1900],[2,4200],[0,1900]];
+    function seul(n){if(!auto)return;k=45;but=ETAPES[suite[n][0]];minuteur=setTimeout(function(){seul((n+1)%3);},suite[n][1]);}
+    function brancher(){
+      a.addEventListener('touchstart',function(e){if(e.touches.length>1)return;auto=false;clearTimeout(minuteur);var t=e.touches[0];doigt={y:t.clientY,y0:y,bouge:false,s:[[e.timeStamp,y]]};but=null;v=0;},{passive:true});
+      a.addEventListener('touchmove',function(e){
+        e.preventDefault();if(!doigt)return;var d=doigt.y-e.touches[0].clientY;if(!doigt.bouge&&Math.abs(d)<5)return;doigt.bouge=true;
+        var e1=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--e'))||.6;
+        y=doigt.y0+d/e1;if(y<0)y=y*.2;if(y>fin)y=fin;y=Math.max(-60,y);
+        doigt.s.push([e.timeStamp,y]);while(doigt.s.length>2&&e.timeStamp-doigt.s[0][0]>90)doigt.s.shift();
+      },{passive:false});
+      function lacher(e){
+        if(!doigt)return;var s=doigt.s,p=s[0],q=s[s.length-1],b=doigt.bouge,d0=doigt.y0;doigt=null;
+        if(!b){if(y<INTRO-1){k=60;but=ETAPES.find(function(z){return z>y+5;});}else if(e.type==='touchend')location.href=a.href;if(e.cancelable)e.preventDefault();return;}
+        var dt=(q[0]-p[0])/1000;v=e.timeStamp-q[0]<80&&dt>.008?Math.max(-4500,Math.min(4500,(q[1]-p[1])/dt)):0;
+        if(y>=INTRO)return; // dans la page : l'élan continue
+        var but1=y+v*.22;k=110;
+        if(v>250)but=ETAPES.find(function(z){return z>y+2;});
+        else if(v<-250)but=ETAPES.slice().reverse().find(function(z){return z<y-2;})||0;
+        else but=ETAPES.reduce(function(m,z){return Math.abs(z-but1)<Math.abs(m-but1)?z:m;});
+      }
+      a.addEventListener('touchend',lacher);a.addEventListener('touchcancel',lacher);
+    }
+    fetch('intro.bin').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){
+      var d=new DataView(b),n=d.getUint32(0,true),o=4+4*n,l=[];
+      for(var i=0;i<n;i++){var t=d.getUint32(4+4*i,true);l.push(URL.createObjectURL(new Blob([new Uint8Array(b,o,t)],{type:'image/webp'})));o+=t;}
+      return Promise.all(l.map(function(u,i){return new Promise(function(ok,non){var m=im[i]=new Image();m.onload=ok;m.onerror=non;m.src=u;});}));
+    }).then(function(){
+      fin=INTRO+im[im.length-1].naturalHeight/1.2;a.dataset.pret=1;
+      x.drawImage(im[0],0,0);a.replaceChild(cv,a.firstChild);brancher();raf=requestAnimationFrame(image);
+      minuteur=setTimeout(function(){seul(0);},900);
+    }).catch(function(){a.firstChild.src='intro.webp';});
+  }
   // L'intro se joue toute seule en boucle dans l'iPhone ; elle s'arrête dès qu'on touche l'écran
   var f=document.getElementById('site'),stop=false,t;
   // Téléphone : une animation enregistrée joue dans l'iPhone, un toucher ouvre le vrai site en grand (sans cadre)
   if(matchMedia('(hover:none),(pointer:coarse)').matches){
-    var a=document.getElementById('intro'),im=a.firstChild,anim=new Image();a.hidden=false;
-    anim.onload=function(){im.src=anim.src;};anim.src='intro.webp';
-    document.getElementById('aide').textContent='Touche l’iPhone pour essayer le site.';
-    var g=document.getElementById('grand');g.textContent='Essayer le site en grand';g.onclick=function(){location.href=a.href;};
+    var a=document.getElementById('intro');a.hidden=false;
+    document.getElementById('aide').textContent='Fais glisser ton doigt sur l’iPhone.';
+    var g=document.getElementById('grand');g.textContent='Ouvrir le site en grand';g.onclick=function(){location.href=a.href;};
+    lecteur(a);
     return;
   }
   f.hidden=false;f.src='/preview/le-spot/?full';
