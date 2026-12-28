@@ -55,23 +55,24 @@ html{scroll-behavior:smooth}
     </div>
   </div>
 
-  <!-- Intro signature SXM Website : 3 gestes, pilotée au doigt -->
-  <div ref="{{ heroRef }}" style="position:relative;height:100vh;height:100svh;overflow:hidden;background:#05070C;touch-action:pan-x pan-y">
-    <img src="/preview/blue-martini/neon.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:{{ iClip }};transform:scale({{ iPhotoS }});will-change:clip-path,transform">
-    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.1) 35%,rgba(0,0,0,.88) 100%);opacity:{{ iShade }}"></div>
-    <div aria-hidden="true" style="position:absolute;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;background:radial-gradient(circle,#82CEE822 0%,transparent 45%);opacity:{{ iGlow }}"></div>
-    <div style="position:absolute;left:50%;top:{{ iLogoTop }};width:{{ iLogoW }};transform:translate(-50%,-50%) rotate({{ iLogoR }});will-change:transform,top,width"><img src="/preview/blue-martini/logo-line.png" alt="" style="width:100%;height:auto;display:block;filter:drop-shadow(0 0 18px #82CEE866)"></div>
-    <div style="position:absolute;left:22px;right:22px;bottom:{{ iTagB }};text-align:center;color:#fff;opacity:{{ iTagOp }};transform:translateY({{ iTagY }})">
-      <div style="font-family:'Oswald';font-weight:600;font-size:clamp(34px,10vw,46px);line-height:1.02;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 4px 30px rgba(0,0,0,.35)">{{ iTag1 }}<br><span style="color:#82CEE8">{{ iTag2 }}</span></div>
-      <div style="margin-top:18px;opacity:{{ iDecoOp }};transform:scale({{ iDecoS }})"><div style="display:flex;justify-content:center;align-items:flex-end;gap:5px;height:26px"><span style="width:12px;height:8px;background:#E94B3C"></span><span style="width:12px;height:12px;background:#F39C33"></span><span style="width:12px;height:16px;background:#F4D03F"></span><span style="width:12px;height:20px;background:#4CAF7A"></span><span style="width:12px;height:25px;background:#3B82C4"></span><span style="width:12px;height:30px;background:#8E5BD0"></span></div></div>
+  <!-- Intro signature SXM Website : 3 gestes, pilotée au doigt — le néon s'allume, les marches arc-en-ciel montent avec le doigt, puis la terrasse s'ouvre -->
+  <div ref="{{ heroRef }}" style="position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 120% 60% at 50% 30%,#13203A 0%,#05070C 70%)">
+    <img src="/preview/blue-martini/terrace.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:{{ bmClip }};transform:scale({{ bmPhS }})">
+    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,12,.6) 0%,rgba(5,7,12,.15) 35%,rgba(5,7,12,.9) 100%);opacity:{{ bmShade }}"></div>
+    <div style="position:absolute;left:50%;top:{{ bmLogoTop }};width:{{ bmLogoW }};transform:translate(-50%,-50%)">
+      <img src="/preview/blue-martini/logo-line.png" alt="Blue Martini Grand-Case" style="width:100%;height:auto;display:block;opacity:{{ bmNeon }};filter:drop-shadow(0 0 {{ bmGlow }} #82CEE8) drop-shadow(0 0 {{ bmGlow2 }} #3FA9E0) brightness({{ bmBright }})">
     </div>
-    <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;opacity:{{ iHint }};pointer-events:none">
-      <span style="font-family:'Inter',sans-serif;font-weight:700;font-size:12px;letter-spacing:.3em">{{ iHintT }}</span>
-      <span style="width:2px;height:26px;background:linear-gradient(#fff,transparent);animation:sxHint 1.6s ease-in-out infinite"></span>
+    <div style="position:absolute;left:24px;right:24px;bottom:{{ bmStepsB }};height:100px;display:flex;align-items:flex-end;gap:6px;opacity:{{ bmStepsOp }}"><div style="flex:1;height:{{ st0 }};background:#E94B3C;box-shadow:0 0 18px #E94B3C66;border-radius:3px 3px 0 0"></div><div style="flex:1;height:{{ st1 }};background:#F39C33;box-shadow:0 0 18px #F39C3366;border-radius:3px 3px 0 0"></div><div style="flex:1;height:{{ st2 }};background:#F4D03F;box-shadow:0 0 18px #F4D03F66;border-radius:3px 3px 0 0"></div><div style="flex:1;height:{{ st3 }};background:#4CAF7A;box-shadow:0 0 18px #4CAF7A66;border-radius:3px 3px 0 0"></div><div style="flex:1;height:{{ st4 }};background:#3B82C4;box-shadow:0 0 18px #3B82C466;border-radius:3px 3px 0 0"></div><div style="flex:1;height:{{ st5 }};background:#8E5BD0;box-shadow:0 0 18px #8E5BD066;border-radius:3px 3px 0 0"></div></div>
+    <div style="position:absolute;left:20px;right:20px;bottom:{{ bmTagB }};text-align:center;opacity:{{ bmTagOp }};transform:translateY({{ bmTagY }})">
+      <div style="font-family:'Oswald';font-weight:600;font-size:clamp(36px,11vw,48px);line-height:1;text-transform:uppercase;color:#F2EFE8">Eat, drink, party.</div>
+      <div style="font-family:'Oswald';font-weight:600;font-size:clamp(36px,11vw,48px);line-height:1.1;text-transform:uppercase;color:#82CEE8;text-shadow:0 0 14px rgba(130,206,232,.9),0 0 34px rgba(63,169,224,.6);opacity:{{ bmRepOp }}">Repeat.</div>
+    </div>
+    <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;color:#82CEE8;opacity:{{ iHint }};pointer-events:none">
+      <span style="font-family:'Oswald';font-weight:500;font-size:13px;letter-spacing:.3em">{{ iHintT }}</span>
+      <span style="width:2px;height:26px;background:linear-gradient(#82CEE8,transparent);animation:sxHint 1.6s ease-in-out infinite"></span>
     </div>
   </div>
 
-  <div style="background:radial-gradient(ellipse 130% 38% at 50% 10%,#16294A 0%,#0C1628 55%,rgba(12,22,40,0) 100%),radial-gradient(ellipse 120% 40% at 50% 72%,#122544 0%,#0A1224 55%,#05070C 100%),#05070C">
   <!-- Hero -->
   <section id="top" data-screen-label="Hero" style="position:relative;padding:34px 24px 40px;text-align:center;background:transparent;overflow:hidden">
     <img src="/preview/blue-martini/logo-line.png" alt="Blue Martini Grand-Case" style="width:min(230px,60vw);height:auto;display:block;margin:0 auto;animation:logoIn 1.1s cubic-bezier(.2,.7,.2,1) both,glow 4s ease-in-out 1.2s infinite">
@@ -501,16 +502,24 @@ class Component extends DCLogic {
     const p = this.state.p || 0, en = this.state.lang === 'en';
     const cl = (x) => Math.max(0, Math.min(1, x)), seg = (a, b) => cl((p - a) / (b - a));
     const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    const a = ease(seg(0, 0.5)), b = ease(seg(0.5, 1)), pre = Math.min(0, p);  // pre < 0 : petit élastique avant le début
-    const T = TAGS[en ? 'en' : 'fr'];
-    return {
-      iLogoTop: (50 - 22 * a - 8 * b + pre * 30) + '%', iLogoW: (64 - 22 * a - 14 * b) + 'vmin', iLogoR: (-4 * (1 - a) + pre * 20) + 'deg',
-      iTagOp: seg(0.12, 0.42), iTagY: ((1 - seg(0.12, 0.5)) * 30) + 'px', iTagB: (14 + 6 * b) + '%', iTag1: T[0], iTag2: T[1],
-      iDecoOp: seg(0.3, 0.55), iDecoS: 0.6 + 0.4 * ease(seg(0.3, 0.6)),
-      iClip: `circle(${(b * 150).toFixed(2)}% at 50% 62%)`, iPhotoS: 1.18 - 0.18 * b, iShade: b, iGlow: 1 - b,
+    const out = (x) => 1 - Math.pow(1 - x, 3);
+    const b = ease(seg(0.5, 1)), pre = Math.min(0, p);
+    // néon : s'allume par à-coups (grésillement) au fil du doigt, puis reste allumé
+    const on = seg(0.02, 0.4), flick = on > 0 && on < 1 ? (Math.sin(p * 260) > 0.2 ? 1 : 0.35) : 1;
+    const neon = 0.18 + 0.82 * on * flick;
+    const v = {};
+    const H = [16, 30, 46, 62, 80, 100];
+    for (let k = 0; k < 6; k++) v['st' + k] = (H[k] * out(seg(0.08 + k * 0.05, 0.3 + k * 0.05))).toFixed(1) + 'px';
+    return { ...v,
+      bmNeon: neon.toFixed(3), bmBright: (0.6 + 0.5 * on).toFixed(3), bmGlow: (2 + 10 * on * flick).toFixed(1) + 'px', bmGlow2: (4 + 26 * on * flick).toFixed(1) + 'px',
+      bmLogoTop: (40 - 7 * ease(seg(0.2, 0.5)) - 17 * b + pre * 30) + '%', bmLogoW: (62 - 12 * ease(seg(0.2, 0.5)) - 20 * b) + 'vmin',
+      bmStepsB: (128 - 30 * b) + 'px', bmStepsOp: (1 - seg(0.7, 0.95)).toFixed(3),
+      bmTagOp: seg(0.25, 0.5), bmTagY: ((1 - seg(0.25, 0.55)) * 20) + 'px', bmTagB: (252 - 82 * b) + 'px', bmRepOp: seg(0.8, 1) * (Math.sin(p * 300) > -0.6 || p > 0.97 ? 1 : 0.4),
+      bmClip: `inset(${(100 - 100 * out(seg(0.5, 0.95))).toFixed(2)}% 0 0 0)`, bmPhS: (1.1 - 0.1 * b).toFixed(3), bmShade: b,
       iHint: 1 - seg(0.02, 0.1), iHintT: en ? 'SWIPE OR TAP' : 'GLISSEZ OU TOUCHEZ'
     };
   }
+
   renderVals() {
     const en = this.state.lang === 'en';
     try { document.documentElement.lang = en ? 'en' : 'fr'; } catch (e) {}
