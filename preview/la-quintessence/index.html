@@ -433,7 +433,7 @@ class Component extends DCLogic {
     v.slX = (Math.cos(0.68) * dd).toFixed(1) + '%'; v.slY = (Math.sin(0.68) * dd * 0.9).toFixed(1) + '%';
     v.slR = (9 * sp).toFixed(2); v.slS = (1 + 0.07 * sp).toFixed(3); v.slSh = (6 + 22 * sp).toFixed(1) + 'px'; v.slBl = (10 + 22 * sp).toFixed(1) + 'px';
     return { ...v,
-      pzRot: (-330 + 360 * a + pre * 90).toFixed(2), pzS: (0.86 + 0.14 * a - 0.06 * bo).toFixed(3), pzTop: (50 + 4 * a) + '%', pzOp: (1 - seg(0.82, 1)).toFixed(3),
+      pzRot: (-60 + 90 * a + pre * 30).toFixed(2), pzS: (0.86 + 0.14 * a - 0.06 * bo).toFixed(3), pzTop: (50 + 4 * a) + '%', pzOp: (1 - seg(0.82, 1)).toFixed(3),
       logoTop: (22 - 12 * bo) + '%', logoW: (40 - 18 * bo) + 'vmin', logoOp: seg(0.12, 0.42),
       t1Op: seg(0.18, 0.45) * (1 - seg(0.55, 0.7)), t1Top: '83%', t1Y: ((1 - seg(0.18, 0.5)) * 20) + 'px',
       t2Op: seg(0.7, 0.95), t2Y: ((1 - seg(0.7, 1)) * 24) + 'px',
