@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La Quintessence — Preview SXM Website</title>
 <meta name="robots" content="noindex">
-<meta property="og:title" content="La Quintessence — votre futur site">
-<meta property="og:description" content="Preview réalisée par SXM Website. Ouvrez-la sur votre téléphone.">
+<meta property="og:title" content="La Quintessence, ton nouveau site">
+<meta property="og:description" content="Une proposition de site faite pour La Quintessence.">
+<meta property="og:image" content="https://www.sxmwebsite.com/preview/la-quintessence/apercu.jpg">
 <meta property="og:site_name" content="SXM Website">
 <link rel="icon" href="/logo.png">
-<script>if(window.top===window.self&&window.innerWidth>760&&!/[?&]full\b/.test(location.search))location.replace('/preview/la-quintessence/frame.html');</script>
+<script>if(window.top===window.self&&!/[?&]full\b/.test(location.search))location.replace('/preview/la-quintessence/frame.html');</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,11 +43,11 @@ a{color:#F5EFE6}
 <div style="max-width:480px;margin:0 auto;position:relative;min-height:100vh;background:#0B0B0B">
 
   <!-- Intro signature SXM Website : 3 gestes, pilotée au doigt — la pizza tourne avec le doigt, puis ses parts s'écartent : « don't touch my pizza » -->
-  <div ref="{{ heroRef }}" style="position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 110% 65% at 50% 42%,#1E1714 0%,#0B0B0B 72%)">
+  <div ref="{{ heroRef }}" style="position:relative;height:calc(100vh - var(--sxm-bar,0px));height:calc(100svh - var(--sxm-bar,0px));overflow:hidden;background:radial-gradient(ellipse 110% 65% at 50% 42%,#1E1714 0%,#0B0B0B 72%)">
     <img src="/preview/la-quintessence/neon.jpg" alt="" style="position:absolute;left:0;top:19%;width:100%;height:auto;aspect-ratio:1;display:block;opacity:{{ nOp }};transform:scale({{ nS }});filter:brightness({{ nB }});-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 70%,transparent 100%)">
     <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,0) 60%,rgba(11,11,11,.85) 88%);opacity:{{ nOp }}"></div>
     <div style="position:absolute;left:50%;top:{{ logoTop }};width:{{ logoW }};transform:translate(-50%,-50%);opacity:{{ logoOp }}"><img src="/preview/la-quintessence/logo.jpg" alt="La Quintessence — Pizza, Bar, SXM" style="width:100%;height:auto;aspect-ratio:1;border-radius:50%;display:block;box-shadow:0 14px 40px rgba(0,0,0,.6)"></div>
-    <div style="position:absolute;left:50%;top:{{ pzTop }};width:min(86vw,370px);aspect-ratio:1;transform:translate(-50%,-50%) rotate({{ pzRot }}deg) scale({{ pzS }});opacity:{{ pzOp }};will-change:transform">
+    <div style="position:absolute;left:50%;top:{{ pzTop }};width:min(86vw,370px,46vh);aspect-ratio:1;transform:translate(-50%,-50%) rotate({{ pzRot }}deg) scale({{ pzS }});opacity:{{ pzOp }};will-change:transform">
       <img src="/preview/la-quintessence/pizza-base.webp" alt="La pizza burrata de La Quintessence" style="position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))">
       <img src="/preview/la-quintessence/pizza-slice.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;transform:translate({{ slX }},{{ slY }}) rotate({{ slR }}deg) scale({{ slS }});transform-origin:62% 58%;filter:drop-shadow(0 {{ slSh }} {{ slBl }} rgba(0,0,0,.6))">
     </div>
@@ -137,7 +138,7 @@ a{color:#F5EFE6}
 
 
   <!-- Programme -->
-  <section id="programme" data-screen-label="Programme" style="padding:40px 18px 36px">
+  <section id="programme" data-screen-label="Programme" style="display:{{ progD }};padding:40px 18px 36px">
     <div class="rv">
       <div style="font-weight:700;font-size:12px;letter-spacing:.26em;color:#D7262E">{{ L.progKicker }}</div>
       <h2 style="margin:6px 0 0;font-family:'Fraunces';font-weight:900;font-size:32px;line-height:1.05">{{ L.progH }}</h2>
@@ -202,7 +203,7 @@ a{color:#F5EFE6}
   </section>
 
   <!-- Barre du bas -->
-  <div style="position:sticky;bottom:0;z-index:40;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,11,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(245,239,230,.12)">
+  <div style="position:sticky;bottom:var(--sxm-bar,0px);z-index:40;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,11,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(245,239,230,.12)">
     <a href="https://www.delifood-sxm.com/d-fr/restaurant/la-quintessence" target="_blank" rel="noopener" style="flex:2;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#D7262E;color:#fff;text-decoration:none;font-weight:700;font-size:16px;animation:ring 2.4s ease-in-out infinite">{{ L.orderBar }}</a>
     <a href="tel:+590690668500" aria-label="{{ L.callAria }}" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1.5px solid rgba(245,239,230,.5);color:#F5EFE6;text-decoration:none;font-weight:700;font-size:15px">{{ L.call }}</a>
   </div>
@@ -435,7 +436,7 @@ class Component extends DCLogic {
     return { ...v,
       pzRot: (-60 + 90 * a + pre * 30).toFixed(2), pzS: (0.86 + 0.14 * a - 0.06 * bo).toFixed(3), pzTop: (50 + 4 * a) + '%', pzOp: (1 - seg(0.82, 1)).toFixed(3),
       logoTop: (22 - 12 * bo) + '%', logoW: (40 - 18 * bo) + 'vmin', logoOp: seg(0.12, 0.42),
-      t1Op: seg(0.18, 0.45) * (1 - seg(0.55, 0.7)), t1Top: '83%', t1Y: ((1 - seg(0.18, 0.5)) * 20) + 'px',
+      t1Op: seg(0.18, 0.45) * (1 - seg(0.55, 0.7)), t1Top: 'min(83%, calc(100% - 128px))', t1Y: ((1 - seg(0.18, 0.5)) * 20) + 'px',
       t2Op: seg(0.7, 0.95), t2Y: ((1 - seg(0.7, 1)) * 24) + 'px',
       nOp: seg(0.55, 0.9), nS: (1.06 - 0.06 * bo).toFixed(3), nB: 0.6 + 0.3 * bo,
       iHint: 1 - seg(0.02, 0.1), iHintT: en ? 'SWIPE OR TAP' : 'GLISSEZ OU TOUCHEZ'
@@ -548,10 +549,11 @@ class Component extends DCLogic {
     const events = upcoming.map(([d, title, sub], i) => { const dt = new Date(d + 'T12:00:00'); const nx = i === 0; return { date: `${dows[dt.getDay()]} ${String(dt.getDate()).padStart(2, '0')}.${String(dt.getMonth() + 1).padStart(2, '0')}`, title, sub, next: nx, line: nx ? '#D7262E' : 'rgba(245,239,230,.2)', dayC: nx ? '#F5EFE6' : 'rgba(245,239,230,.6)' }; });
 
     const langs = [['fr', 'FR', 'Français'], ['en', 'EN', 'English']].map(([k, l, a]) => ({ label: l, aria: a, on: this.state.lang === k, bg: this.state.lang === k ? '#F5EFE6' : 'transparent', fg: this.state.lang === k ? '#0B0B0B' : '#F5EFE6', pick: () => this.setState({ lang: k }) }));
-    return { ...this.introVals(), heroRef: this.heroRef, find: FIND[this.state.lang === 'en' ? 'en' : 'fr'], L, langs, cats, items, island, shots, events };
+    return { ...this.introVals(), heroRef: this.heroRef, find: FIND[this.state.lang === 'en' ? 'en' : 'fr'], L, langs, cats, items, island, shots, events, progD: events.length ? 'block' : 'none' };
   }
 }
 
 </script>
+<script>if(window.top===window.self){document.documentElement.style.setProperty('--sxm-bar','69px');var s=document.createElement('script');s.src='/preview/la-quintessence/offre.js';document.body.appendChild(s);}</script>
 </body>
 </html>
