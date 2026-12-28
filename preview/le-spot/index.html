@@ -110,7 +110,7 @@ a{color:#B8312A}a:hover{color:#E06A2A}
     </sc-for>
   </nav>
 
-  <button onClick="{{ playAll }}" aria-label="{{ L.hintAria }}" style="position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:7;opacity:{{ hintOpacity }};pointer-events:{{ hintPe }};display:flex;flex-direction:column;align-items:center;gap:10px;background:transparent;border:none;cursor:pointer;color:#F5E2BE;padding:0">
+  <button onClick="{{ playAll }}" aria-label="{{ L.hintAria }}" style="position:absolute;left:50%;bottom:calc(var(--sxm-bar,0px) + 28px);transform:translateX(-50%);z-index:7;opacity:{{ hintOpacity }};pointer-events:{{ hintPe }};display:flex;flex-direction:column;align-items:center;gap:10px;background:transparent;border:none;cursor:pointer;color:#F5E2BE;padding:0">
     <span style="font-family:'Chakra Petch';font-weight:600;font-size:13px;letter-spacing:.3em;white-space:nowrap">{{ L.hint }}</span>
     <span style="width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:#B8312A;color:#F5E2BE;font-family:'Spot Cut','Black Ops One';font-size:28px;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);animation:bob .8s ease-in-out infinite alternate"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F5E2BE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2.2"></circle><line x1="12" y1="6.7" x2="12" y2="21"></line><line x1="7.5" y1="10" x2="16.5" y2="10"></line><path d="M4 13.5c0 4.2 3.6 7.5 8 7.5s8-3.3 8-7.5"></path><polyline points="2.2,15.3 4,13.2 5.8,15.3"></polyline><polyline points="18.2,15.3 20,13.2 21.8,15.3"></polyline></svg></span>
   </button>
@@ -627,8 +627,8 @@ class Component extends DCLogic {
     const overSea = Math.min(cl(zoom * 1.6), 1 - cl(sunset * 1.8));
     const mixC = (c1, c2, t) => '#' + [0, 2, 4].map(i => Math.round(lerp(parseInt(c1.substr(i + 1, 2), 16), parseInt(c2.substr(i + 1, 2), 16), t)).toString(16).padStart(2, '0')).join('');
 
-    const size = Math.min(vw * (narrow ? 0.86 : 0.6), vh * 0.56, vh - 330);
-    const cy0 = vh * 0.43, cy = cy0 + (vh / 2 - cy0) * zoom;
+    const barH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sxm-bar')) || 0, libre = vh - barH - 330; const size = Math.min(vw * (narrow ? 0.86 : 0.6), vh * 0.56, libre);
+    const cy0 = barH ? (narrow ? 114 : 80) + size / 2 + Math.max(0, (libre - size) / 2) : vh * 0.43, cy = cy0 + (vh / 2 - cy0) * zoom;
     const holeRx = size * 0.287, holeRy = size * 0.31;
     const need = Math.sqrt(Math.pow((vw / 2) / holeRx, 2) + Math.pow((vh / 2) / holeRy, 2)) * 1.08;
     const portScale = 1 + (need - 1) * zoom;
@@ -739,7 +739,7 @@ class Component extends DCLogic {
       sunsetOpacity: sunsetOn ? 0.82 * sunset : 0,
             shadeBg: narrow ? 'linear-gradient(180deg,rgba(42,16,8,.9) 0%,rgba(42,16,8,.55) 30%,rgba(42,16,8,.25) 50%,rgba(42,16,8,.55) 100%)' : 'linear-gradient(90deg,rgba(42,16,8,.85) 0%,rgba(42,16,8,.35) 50%,rgba(42,16,8,.15) 100%)',
       shadeOpacity: copyIn,
-      lunchTop: (vh * 0.43 + size / 2 + 18) + 'px', lunchOpacity: 1 - seg(0.02, 0.1),
+      lunchTop: (cy0 + size / 2 + 18) + 'px', lunchOpacity: 1 - seg(0.02, 0.1),
       logoX: lx + 'px', logoY: ly + 'px', logoW: lw + 'px',
       logoRot: (Math.sin(zoom * Math.PI) * -3 * (1 - settle)) + 'deg',
       logoSh: (5 * Math.max(settle, overSea)) + 'px', logoShA: (0.75 * Math.max(settle, overSea)).toFixed(2),
@@ -826,5 +826,6 @@ class Component extends DCLogic {
 }
 
 </script>
+<script>if(window.top===window.self){document.documentElement.style.setProperty('--sxm-bar','69px');var s=document.createElement('script');s.src='/preview/le-spot/offre.js';document.body.appendChild(s);}</script>
 </body>
 </html>
