@@ -68,46 +68,34 @@ a{color:#C1121F}
     <div aria-hidden="true" style="position:absolute;left:50%;top:52%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:#C1121F;transform:scale({{ discS }})"></div>
     <div aria-hidden="true" style="position:absolute;left:50%;top:52%;width:300px;height:0">
       <!-- la feuille : riz sur nori, garniture en bas ; elle raccourcit à mesure qu'elle s'enroule -->
-      <div style="position:absolute;left:-140px;width:280px;top:{{ shTop }};height:{{ shH }};background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 7px),linear-gradient(180deg,#25362A,#162219);border-radius:6px 6px 0 0;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.18)">
-        <div style="position:absolute;left:10px;right:10px;top:10px;bottom:-10px;background:radial-gradient(circle at 20% 30%,#E9E2D3 0 1.6px,transparent 2px) 0 0/14px 12px,radial-gradient(circle at 70% 70%,#E3DBC9 0 1.4px,transparent 1.8px) 0 0/11px 13px,#FBF8F1;border-radius:3px"></div>
-      </div>
-      <div style="position:absolute;left:-118px;width:236px;top:{{ fillT }};height:28px;opacity:{{ fillOp }}">
-        <div style="height:14px;border-radius:7px;background:linear-gradient(180deg,#FFA77A,#EE6234)"></div>
-        <div style="height:12px;margin-top:2px;border-radius:6px;background:linear-gradient(180deg,#B7DB7B,#6E9E3A)"></div>
-      </div>
+      <div style="position:absolute;left:-130px;width:260px;top:{{ shTop }};height:{{ shH }};background:url(/preview/le-samurai/sheet.jpg) center top/260px auto no-repeat;border-radius:4px 4px 0 0;overflow:hidden;box-shadow:0 14px 28px rgba(0,0,0,.18)"></div>
       <!-- le rouleau qui grossit en remontant -->
-      <div style="position:absolute;left:-142px;width:284px;top:{{ rlT }};height:{{ rlD }};border-radius:999px;background:linear-gradient(180deg,#3A5240 0%,#1C2A20 45%,#0E1711 100%);box-shadow:0 12px 24px rgba(0,0,0,.28);opacity:{{ rlOp }}"></div>
+      <div style="position:absolute;left:-132px;width:264px;top:{{ rlT }};height:{{ rlD }};border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%),url(/preview/le-samurai/nori.jpg) center/264px 100%;box-shadow:0 12px 24px rgba(0,0,0,.28);opacity:{{ rlOp }}"></div>
     </div>
     <div aria-hidden="true" style="position:absolute;left:50%;top:52%;width:0;height:0">
-      <div style="position:absolute;left:50%;top:50%;width:{{ mk0w }};height:{{ mk0h }};border-radius:{{ mk0r }};transform:translate(-50%,-50%) translate({{ mk0x }},{{ mk0y }}) rotate({{ mk0a }});background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 7px),linear-gradient(180deg,#25362A,#162219);box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOp }};overflow:hidden">
-        <div style="position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 20% 30%,#E9E2D3 0 1.6px,transparent 2px) 0 0/14px 12px,radial-gradient(circle at 70% 70%,#E3DBC9 0 1.4px,transparent 1.8px) 0 0/11px 13px,#FBF8F1;opacity:{{ mkIn }}"></div>
-        <div style="position:absolute;left:30%;top:28%;width:30%;height:34%;border-radius:40%;background:linear-gradient(135deg,#FF9A6B,#F0663A);opacity:{{ mkIn }}"></div>
-        <div style="position:absolute;left:50%;top:44%;width:24%;height:28%;border-radius:45%;background:linear-gradient(135deg,#A6CF6A,#6E9E3A);opacity:{{ mkIn }}"></div>
+      <div style="position:absolute;left:50%;top:50%;width:{{ mk0w }};height:{{ mk0h }};transform:translate(-50%,-50%) translate({{ mk0x }},{{ mk0y }}) rotate({{ mk0a }});opacity:{{ mkOp }}">
+        <div style="position:absolute;inset:0;border-radius:{{ mk0r }};background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,0) 35%,rgba(0,0,0,.5)),url(/preview/le-samurai/nori.jpg) center/cover;box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOut }}"></div>
+        <img src="/preview/le-samurai/maki-a.png" alt="" style="position:absolute;left:50%;top:50%;width:122%;height:auto;transform:translate(-50%,-50%);opacity:{{ mkIn }};filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">
       </div>
-      <div style="position:absolute;left:50%;top:50%;width:{{ mk1w }};height:{{ mk1h }};border-radius:{{ mk1r }};transform:translate(-50%,-50%) translate({{ mk1x }},{{ mk1y }}) rotate({{ mk1a }});background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 7px),linear-gradient(180deg,#25362A,#162219);box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOp }};overflow:hidden">
-        <div style="position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 20% 30%,#E9E2D3 0 1.6px,transparent 2px) 0 0/14px 12px,radial-gradient(circle at 70% 70%,#E3DBC9 0 1.4px,transparent 1.8px) 0 0/11px 13px,#FBF8F1;opacity:{{ mkIn }}"></div>
-        <div style="position:absolute;left:30%;top:28%;width:30%;height:34%;border-radius:40%;background:linear-gradient(135deg,#FF9A6B,#F0663A);opacity:{{ mkIn }}"></div>
-        <div style="position:absolute;left:50%;top:44%;width:24%;height:28%;border-radius:45%;background:linear-gradient(135deg,#A6CF6A,#6E9E3A);opacity:{{ mkIn }}"></div>
+      <div style="position:absolute;left:50%;top:50%;width:{{ mk1w }};height:{{ mk1h }};transform:translate(-50%,-50%) translate({{ mk1x }},{{ mk1y }}) rotate({{ mk1a }});opacity:{{ mkOp }}">
+        <div style="position:absolute;inset:0;border-radius:{{ mk1r }};background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,0) 35%,rgba(0,0,0,.5)),url(/preview/le-samurai/nori.jpg) center/cover;box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOut }}"></div>
+        <img src="/preview/le-samurai/maki-b.png" alt="" style="position:absolute;left:50%;top:50%;width:122%;height:auto;transform:translate(-50%,-50%);opacity:{{ mkIn }};filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">
       </div>
-      <div style="position:absolute;left:50%;top:50%;width:{{ mk2w }};height:{{ mk2h }};border-radius:{{ mk2r }};transform:translate(-50%,-50%) translate({{ mk2x }},{{ mk2y }}) rotate({{ mk2a }});background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 7px),linear-gradient(180deg,#25362A,#162219);box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOp }};overflow:hidden">
-        <div style="position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 20% 30%,#E9E2D3 0 1.6px,transparent 2px) 0 0/14px 12px,radial-gradient(circle at 70% 70%,#E3DBC9 0 1.4px,transparent 1.8px) 0 0/11px 13px,#FBF8F1;opacity:{{ mkIn }}"></div>
-        <div style="position:absolute;left:30%;top:28%;width:30%;height:34%;border-radius:40%;background:linear-gradient(135deg,#FF9A6B,#F0663A);opacity:{{ mkIn }}"></div>
-        <div style="position:absolute;left:50%;top:44%;width:24%;height:28%;border-radius:45%;background:linear-gradient(135deg,#A6CF6A,#6E9E3A);opacity:{{ mkIn }}"></div>
+      <div style="position:absolute;left:50%;top:50%;width:{{ mk2w }};height:{{ mk2h }};transform:translate(-50%,-50%) translate({{ mk2x }},{{ mk2y }}) rotate({{ mk2a }});opacity:{{ mkOp }}">
+        <div style="position:absolute;inset:0;border-radius:{{ mk2r }};background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,0) 35%,rgba(0,0,0,.5)),url(/preview/le-samurai/nori.jpg) center/cover;box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOut }}"></div>
+        <img src="/preview/le-samurai/maki-a.png" alt="" style="position:absolute;left:50%;top:50%;width:122%;height:auto;transform:translate(-50%,-50%) scaleX(-1);opacity:{{ mkIn }};filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">
       </div>
-      <div style="position:absolute;left:50%;top:50%;width:{{ mk3w }};height:{{ mk3h }};border-radius:{{ mk3r }};transform:translate(-50%,-50%) translate({{ mk3x }},{{ mk3y }}) rotate({{ mk3a }});background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 7px),linear-gradient(180deg,#25362A,#162219);box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOp }};overflow:hidden">
-        <div style="position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 20% 30%,#E9E2D3 0 1.6px,transparent 2px) 0 0/14px 12px,radial-gradient(circle at 70% 70%,#E3DBC9 0 1.4px,transparent 1.8px) 0 0/11px 13px,#FBF8F1;opacity:{{ mkIn }}"></div>
-        <div style="position:absolute;left:30%;top:28%;width:30%;height:34%;border-radius:40%;background:linear-gradient(135deg,#FF9A6B,#F0663A);opacity:{{ mkIn }}"></div>
-        <div style="position:absolute;left:50%;top:44%;width:24%;height:28%;border-radius:45%;background:linear-gradient(135deg,#A6CF6A,#6E9E3A);opacity:{{ mkIn }}"></div>
+      <div style="position:absolute;left:50%;top:50%;width:{{ mk3w }};height:{{ mk3h }};transform:translate(-50%,-50%) translate({{ mk3x }},{{ mk3y }}) rotate({{ mk3a }});opacity:{{ mkOp }}">
+        <div style="position:absolute;inset:0;border-radius:{{ mk3r }};background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,0) 35%,rgba(0,0,0,.5)),url(/preview/le-samurai/nori.jpg) center/cover;box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOut }}"></div>
+        <img src="/preview/le-samurai/maki-b.png" alt="" style="position:absolute;left:50%;top:50%;width:122%;height:auto;transform:translate(-50%,-50%) scaleX(-1);opacity:{{ mkIn }};filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">
       </div>
-      <div style="position:absolute;left:50%;top:50%;width:{{ mk4w }};height:{{ mk4h }};border-radius:{{ mk4r }};transform:translate(-50%,-50%) translate({{ mk4x }},{{ mk4y }}) rotate({{ mk4a }});background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 7px),linear-gradient(180deg,#25362A,#162219);box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOp }};overflow:hidden">
-        <div style="position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 20% 30%,#E9E2D3 0 1.6px,transparent 2px) 0 0/14px 12px,radial-gradient(circle at 70% 70%,#E3DBC9 0 1.4px,transparent 1.8px) 0 0/11px 13px,#FBF8F1;opacity:{{ mkIn }}"></div>
-        <div style="position:absolute;left:30%;top:28%;width:30%;height:34%;border-radius:40%;background:linear-gradient(135deg,#FF9A6B,#F0663A);opacity:{{ mkIn }}"></div>
-        <div style="position:absolute;left:50%;top:44%;width:24%;height:28%;border-radius:45%;background:linear-gradient(135deg,#A6CF6A,#6E9E3A);opacity:{{ mkIn }}"></div>
+      <div style="position:absolute;left:50%;top:50%;width:{{ mk4w }};height:{{ mk4h }};transform:translate(-50%,-50%) translate({{ mk4x }},{{ mk4y }}) rotate({{ mk4a }});opacity:{{ mkOp }}">
+        <div style="position:absolute;inset:0;border-radius:{{ mk4r }};background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,0) 35%,rgba(0,0,0,.5)),url(/preview/le-samurai/nori.jpg) center/cover;box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOut }}"></div>
+        <img src="/preview/le-samurai/maki-a.png" alt="" style="position:absolute;left:50%;top:50%;width:122%;height:auto;transform:translate(-50%,-50%);opacity:{{ mkIn }};filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">
       </div>
-      <div style="position:absolute;left:50%;top:50%;width:{{ mk5w }};height:{{ mk5h }};border-radius:{{ mk5r }};transform:translate(-50%,-50%) translate({{ mk5x }},{{ mk5y }}) rotate({{ mk5a }});background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 7px),linear-gradient(180deg,#25362A,#162219);box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOp }};overflow:hidden">
-        <div style="position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 20% 30%,#E9E2D3 0 1.6px,transparent 2px) 0 0/14px 12px,radial-gradient(circle at 70% 70%,#E3DBC9 0 1.4px,transparent 1.8px) 0 0/11px 13px,#FBF8F1;opacity:{{ mkIn }}"></div>
-        <div style="position:absolute;left:30%;top:28%;width:30%;height:34%;border-radius:40%;background:linear-gradient(135deg,#FF9A6B,#F0663A);opacity:{{ mkIn }}"></div>
-        <div style="position:absolute;left:50%;top:44%;width:24%;height:28%;border-radius:45%;background:linear-gradient(135deg,#A6CF6A,#6E9E3A);opacity:{{ mkIn }}"></div>
+      <div style="position:absolute;left:50%;top:50%;width:{{ mk5w }};height:{{ mk5h }};transform:translate(-50%,-50%) translate({{ mk5x }},{{ mk5y }}) rotate({{ mk5a }});opacity:{{ mkOp }}">
+        <div style="position:absolute;inset:0;border-radius:{{ mk5r }};background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,0) 35%,rgba(0,0,0,.5)),url(/preview/le-samurai/nori.jpg) center/cover;box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOut }}"></div>
+        <img src="/preview/le-samurai/maki-b.png" alt="" style="position:absolute;left:50%;top:50%;width:122%;height:auto;transform:translate(-50%,-50%);opacity:{{ mkIn }};filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">
       </div>
     </div>
     <div style="position:absolute;left:22px;right:22px;bottom:15%;text-align:center;opacity:{{ iTagOp }};transform:translateY({{ iTagY }})">
@@ -506,19 +494,19 @@ class Component extends DCLogic {
     const out = (x) => 1 - Math.pow(1 - x, 3), lerp = (a, b, t) => a + (b - a) * t;
     const pre = Math.min(0, p);
     // 1er geste : la feuille (Y0 → Y1) s'enroule depuis le bas ; le rouleau grossit en remontant jusqu'en haut de la feuille
-    const r = ease(cl(p / 0.5)), Y0 = -70 + pre * 80, H = 220, Y1 = Y0 + H, D0 = 26, D1 = 62;
+    const r = ease(cl(p / 0.5)), Y0 = -70 + pre * 80, H = 287, Y1 = Y0 + H, D0 = 26, D1 = 62;
     const yc = Y1 - H * r, dia = lerp(D0, D1, out(cl(p / 0.5)));
     // 2e geste : le rouleau est coupé en 6 makis qui se retournent face à vous sur le disque rouge
     const c = seg(0.5, 0.95);
-    const FX = [-92, 0, 92, -92, 0, 92], FY = [-58, -58, -58, 58, 58, 58];
+    const FX = [-98, 0, 98, -98, 0, 98], FY = [-60, -60, -60, 60, 60, 60];
     const v = {};
     for (let k = 0; k < 6; k++) {
-      const sx = -118 + k * 47.2, sy = yc;
+      const sx = -110 + k * 44, sy = yc;
       const e = ease(cl((c - k * 0.05) / 0.75));
       v['mk' + k + 'x'] = lerp(sx, FX[k], e).toFixed(1) + 'px';
       v['mk' + k + 'y'] = lerp(sy, FY[k], e).toFixed(1) + 'px';
-      v['mk' + k + 'w'] = lerp(46, 80, e).toFixed(1) + 'px';
-      v['mk' + k + 'h'] = lerp(dia, 80, e).toFixed(1) + 'px';
+      v['mk' + k + 'w'] = lerp(44, 90, e).toFixed(1) + 'px';
+      v['mk' + k + 'h'] = lerp(dia, 90, e).toFixed(1) + 'px';
       v['mk' + k + 'r'] = lerp(10, 40, e).toFixed(1) + 'px';
       v['mk' + k + 'a'] = lerp(0, (k % 2 ? 1 : -1) * 8, e).toFixed(1) + 'deg';
     }
@@ -527,7 +515,7 @@ class Component extends DCLogic {
       shTop: Y0.toFixed(1) + 'px', shH: Math.max(0, yc - Y0).toFixed(1) + 'px',
       fillT: (Y1 - 44).toFixed(1) + 'px', fillOp: (1 - seg(0.02, 0.1)).toFixed(3),
       rlT: (yc - dia / 2).toFixed(1) + 'px', rlD: dia.toFixed(1) + 'px', rlOp: p < 0.5 && p > 0.005 ? 1 : 0,
-      mkOp: p >= 0.5 ? 1 : 0, mkIn: seg(0.6, 0.85).toFixed(3),
+      mkOp: p >= 0.5 ? 1 : 0, mkIn: seg(0.6, 0.85).toFixed(3), mkOut: (1 - seg(0.62, 0.8)).toFixed(3),
       discS: out(seg(0.55, 0.95)).toFixed(3),
       lgTop: (17 - 3 * out(seg(0.5, 1))) + '%', lgW: (44 - 14 * out(seg(0.5, 1))) + 'vmin', lgOp: seg(0.15, 0.45),
       iTagOp: seg(0.78, 1), iTagY: ((1 - seg(0.78, 1)) * 22) + 'px', iTag1: T[0], iTag2: T[1],
