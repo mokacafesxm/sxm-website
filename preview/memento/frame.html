@@ -1,13 +1,155 @@
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Memento — Preview SXM Website</title><meta name="robots" content="noindex"><link rel="icon" href="/logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@500;600&display=swap" rel="stylesheet">
-<style>body{margin:0;min-height:100vh;background:#F4EEE4;color:#2E241B;font-family:Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:64px;padding:32px;box-sizing:border-box}
-.l{max-width:340px}.l img{height:48px}.k{margin-top:28px;font-size:13px;font-weight:600;letter-spacing:.28em;color:#B45A3C}h1{margin:10px 0 0;font-family:Montserrat;font-weight:900;font-size:44px;line-height:1;letter-spacing:-.03em}p{font-size:16px;line-height:1.55;color:rgba(46,36,27,.7)}
-a.b{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;background:#B45A3C;color:#fff;text-decoration:none;font-weight:700}
-.ph{width:414px;height:868px;padding:12px;border-radius:58px;background:#111;box-shadow:0 0 0 2px #3a3a3a,0 40px 100px rgba(46,36,27,.35);position:relative;flex:none;box-sizing:border-box}
-.ph:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000;z-index:2}
-.ph iframe{width:390px;height:844px;border:0;border-radius:46px;display:block;background:#fff}
-.ph{transform-origin:center}</style></head>
-<body><div class="l"><a href="/"><img src="/logo.png" alt="SXM Website"></a><div class="k">PREVIEW</div><h1>Memento</h1><p>Voici à quoi ressemblera votre site sur le téléphone de vos clients. Scrollez dans l'écran, tout est cliquable.</p><a class="b" href="https://wa.me/590690693538" target="_blank" rel="noopener">Je le veux · 450 €</a></div>
-<div class="ph"><iframe src="/preview/memento/?full" title="Memento"></iframe></div><script>function fit(){var s=Math.min(1,(innerHeight-48)/868),p=document.querySelector(".ph");p.style.transform="scale("+s+")";p.style.margin=(-(868*(1-s))/2)+"px "+(-(414*(1-s))/2)+"px"}fit();addEventListener("resize",fit)</script></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EEE4">
+<title>Memento, ton nouveau site</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#F4EEE4;color:#2E241B;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #D98B6A;outline-offset:3px}
+main{height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));gap:12px}
+.tete{text-align:center}
+h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:26px;line-height:1.1;letter-spacing:-.03em}
+.aide{font-size:14px;line-height:1.4;color:#6B5B4C;margin-top:4px}
+.zone{flex:1;min-height:0;width:100%;position:relative}
+/* iPhone dessiné à taille réelle (414 x 868) puis réduit pour tenir dans l'écran */
+.tel{position:absolute;left:50%;top:50%;width:414px;height:868px;margin:-434px 0 0 -207px;transform:scale(var(--e,.6));padding:12px;border-radius:64px;background:#0B0B0C;box-shadow:0 0 0 2px #55504A,0 34px 60px -20px rgba(46,36,27,.55)}
+.ecran{position:relative;width:390px;height:844px;border-radius:52px;overflow:hidden;background:#3358B5}
+.haut{height:54px;display:flex;justify-content:space-between;align-items:center;padding:4px 32px 0 40px;color:#fff;font:600 16px -apple-system,system-ui,sans-serif}
+.ile{position:absolute;top:12px;left:50%;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#000}
+#intro{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#intro,#intro img,#intro canvas{display:block;width:390px;height:790px}[hidden]{display:none!important}iframe{display:block;width:390px;height:790px;border:0;background:#3358B5}
+.pied{width:100%;max-width:400px;text-align:center}
+.veux{width:100%;min-height:56px;border-radius:99px;background:#A44E32;color:#fff;font-weight:700;font-size:18px}
+.veux:hover{background:#8E4229}
+.lien{min-height:44px;padding:0 12px;background:none;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fin span{white-space:nowrap}.fin{font-size:13px;color:#6B5B4C;margin-top:8px}
+.reduire{display:none}
+/* plein écran : le même site, sans le cadre */
+.plein main{padding:0;gap:0}
+.plein .tete,.plein .lien.grand,.plein .fin,.plein .haut,.plein .ile{display:none}
+.plein .tel{inset:0;width:auto;height:auto;margin:0;transform:none;padding:0;border-radius:0;box-shadow:none}
+.plein .ecran,.plein iframe{width:100%;height:100%;border-radius:0}
+.plein .pied{max-width:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(46,36,27,.15)}
+.plein .reduire{display:block}.plein .veux{width:auto;flex:1;max-width:300px;min-height:48px;font-size:16px}
+@media(min-width:900px){
+ body:not(.plein) main{display:grid;grid-template-columns:auto 380px;grid-template-rows:1fr auto auto 1fr;justify-content:center;column-gap:72px;padding:28px}
+ body:not(.plein) .zone{grid-row:1/5;align-self:stretch;width:calc((100vh - 56px)*.477)}
+ body:not(.plein) .tete{grid-column:2;grid-row:2;text-align:left}
+ body:not(.plein) .pied{grid-column:2;grid-row:3;text-align:left;margin-top:16px}
+ body:not(.plein) h1{font-size:46px}.aide{font-size:16px;margin-top:10px}.lien.grand{padding:0}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="tete"><h1><span data-nom></span>, <span style="white-space:nowrap">voici ton site</span></h1><p class="aide"><span id="aide">Fais glisser dans l’écran pour l’explorer.</span></p></div>
+  <div class="zone" id="zone"><div class="tel"><div class="ecran">
+    <div class="haut" aria-hidden="true"><span>12:00</span><span>5G</span></div><div class="ile" aria-hidden="true"></div>
+    <a id="intro" href="/preview/memento/?full" aria-label="Ouvrir le site en grand" hidden><img src="intro.jpg" alt="Aperçu animé du site de Memento"></a><iframe id="site" title="Aperçu du site" hidden></iframe>
+  </div></div></div>
+  <div class="pied">
+    <button class="lien reduire" id="reduire">Réduire</button>
+    <button class="veux" data-veux>Je le veux</button>
+    <p class="fin">Proposition de site, gardée jusqu’à <span data-fin></span></p>
+    <button class="lien grand" id="grand">Voir en plein écran</button>
+  </div>
+</main>
+
+<script src="offre.js"></script>
+<script>
+(function(){
+  var z=document.getElementById('zone'),b=document.body;
+  function taille(){document.documentElement.style.setProperty('--e',Math.min(1,z.clientHeight/876,z.clientWidth/422));}
+  taille();addEventListener('resize',taille);
+  document.getElementById('grand').onclick=function(){b.classList.add('plein');document.getElementById('reduire').focus();};
+  document.getElementById('reduire').onclick=function(){b.classList.remove('plein');taille();document.getElementById('grand').focus();};
+  // Lecteur tactile : l'intro et la suite du site, image par image, suivent le doigt (rien à charger dans un cadre)
+  function lecteur(a){
+    var J=window.SXM_OFFRE.intro,P=J.p;
+    var FEU=J.feu,INTRO=671,ETAPES=J.etapes.map(function(z){return z*INTRO;}),SUITE=P.length+FEU,cv=document.createElement('canvas'),x=cv.getContext('2d'),im=[],fin=INTRO;
+    cv.width=468;cv.height=948;
+    var y=0,v=0,but=null,k=210,doigt=null,auto=true,minuteur,raf=0,avant=0,dessine='';
+    function dessiner(t){
+      var p=Math.max(0,Math.min(1,y/INTRO)),n=0;
+      if(y>=INTRO-1)n=P.length+Math.floor(t/72)%FEU;else{while(n<P.length-1&&P[n+1]<=p+.0001)n++;if(n<P.length-1&&p-P[n]>P[n+1]-p)n++;}
+      var s=Math.round(Math.max(0,y-INTRO)*1.2),cle=n+'/'+s;if(cle===dessine)return;dessine=cle;
+      if(s<948)x.drawImage(im[n],0,-s);
+      if(s>0)x.drawImage(im[SUITE],0,948-s);
+      if(J.barre)x.drawImage(im[SUITE+1],0,948-im[SUITE+1].naturalHeight);
+    }
+    function image(t){
+      raf=requestAnimationFrame(image);var dt=Math.min(.032,(t-avant)/1000||.016);avant=t;
+      if(!doigt){
+        if(but!==null){for(var q=0;q<4;q++){var h=dt/4;v+=(-k*(y-but)-2*Math.sqrt(k)*.95*v)*h;y+=v*h;}if(Math.abs(y-but)<.4&&Math.abs(v)<4){y=but;v=0;but=null;}}
+        else if(v){y+=v*dt;v*=Math.exp(-dt/.32);if(y>fin||y<INTRO){y=Math.max(INTRO,Math.min(fin,y));v=0;}if(Math.abs(v)<12)v=0;}
+      }
+      dessiner(t);
+    }
+    var suite=[[1,1900],[2,4200],[0,1900]];
+    function seul(n){if(!auto)return;k=45;but=ETAPES[suite[n][0]];minuteur=setTimeout(function(){seul((n+1)%3);},suite[n][1]);}
+    function brancher(){
+      a.addEventListener('touchstart',function(e){if(e.touches.length>1)return;auto=false;clearTimeout(minuteur);var t=e.touches[0];doigt={y:t.clientY,y0:y,bouge:false,s:[[e.timeStamp,y]]};but=null;v=0;},{passive:true});
+      a.addEventListener('touchmove',function(e){
+        e.preventDefault();if(!doigt)return;var d=doigt.y-e.touches[0].clientY;if(!doigt.bouge&&Math.abs(d)<5)return;doigt.bouge=true;
+        var e1=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--e'))||.6;
+        y=doigt.y0+d/e1;if(y<0)y=y*.2;if(y>fin)y=fin;y=Math.max(-60,y);
+        doigt.s.push([e.timeStamp,y]);while(doigt.s.length>2&&e.timeStamp-doigt.s[0][0]>90)doigt.s.shift();
+      },{passive:false});
+      function lacher(e){
+        if(!doigt)return;var s=doigt.s,p=s[0],q=s[s.length-1],b=doigt.bouge,d0=doigt.y0;doigt=null;
+        if(!b){if(y<INTRO-1){k=60;but=ETAPES.find(function(z){return z>y+5;});}else if(e.type==='touchend')location.href=a.href;if(e.cancelable)e.preventDefault();return;}
+        var dt=(q[0]-p[0])/1000;v=e.timeStamp-q[0]<80&&dt>.008?Math.max(-4500,Math.min(4500,(q[1]-p[1])/dt)):0;
+        if(y>=INTRO)return; // dans la page : l'élan continue
+        var but1=y+v*.22;k=110;
+        if(v>250)but=ETAPES.find(function(z){return z>y+2;});
+        else if(v<-250)but=ETAPES.slice().reverse().find(function(z){return z<y-2;})||0;
+        else but=ETAPES.reduce(function(m,z){return Math.abs(z-but1)<Math.abs(m-but1)?z:m;});
+      }
+      a.addEventListener('touchend',lacher);a.addEventListener('touchcancel',lacher);
+    }
+    fetch('intro.bin').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){
+      var d=new DataView(b),n=d.getUint32(0,true),o=4+4*n,l=[];
+      for(var i=0;i<n;i++){var t=d.getUint32(4+4*i,true);l.push(URL.createObjectURL(new Blob([new Uint8Array(b,o,t)],{type:'image/webp'})));o+=t;}
+      return Promise.all(l.map(function(u,i){return new Promise(function(ok,non){var m=im[i]=new Image();m.onload=ok;m.onerror=non;m.src=u;});}));
+    }).then(function(){
+      fin=INTRO+im[SUITE].naturalHeight/1.2;a.dataset.pret=1;
+      x.drawImage(im[0],0,0);a.replaceChild(cv,a.firstChild);brancher();raf=requestAnimationFrame(image);
+      minuteur=setTimeout(function(){seul(0);},900);
+    }).catch(function(){});
+  }
+  // L'intro se joue toute seule en boucle dans l'iPhone ; elle s'arrête dès qu'on touche l'écran
+  var f=document.getElementById('site'),stop=false,t;
+  // Téléphone : une animation enregistrée joue dans l'iPhone, un toucher ouvre le vrai site en grand (sans cadre)
+  if(matchMedia('(hover:none),(pointer:coarse)').matches){
+    var a=document.getElementById('intro');a.hidden=false;
+    document.getElementById('aide').textContent='Fais glisser ton doigt sur l’iPhone.';
+    var g=document.getElementById('grand');g.textContent='Ouvrir le site en grand';g.onclick=function(){location.href=a.href;};
+    lecteur(a);
+    return;
+  }
+  f.hidden=false;f.src='/preview/memento/?full';
+  function touche(k){try{f.contentWindow.dispatchEvent(new f.contentWindow.KeyboardEvent('keydown',{key:k,cancelable:true}));}catch(e){}}
+  var suite=[['ArrowDown',1900],['ArrowDown',5500],['ArrowUp',1300],['ArrowUp',1800]];
+  function jouer(n){if(stop)return;touche(suite[n][0]);t=setTimeout(function(){jouer((n+1)%suite.length);},suite[n][1]);}
+  function pret(){
+    if(f.dataset.pret)return;
+    var d;try{d=f.contentDocument;}catch(e){return;}
+    var img=d&&(d.querySelector('[data-screen-label="Hero"] img')||d.querySelector('#app img'));
+    if(!img||!img.complete||!img.naturalWidth){setTimeout(pret,200);return;}
+    f.dataset.pret=1;
+    ['touchstart','mousedown','wheel','keydown'].forEach(function(e){f.contentWindow.addEventListener(e,function(ev){if(ev.isTrusted){stop=true;clearTimeout(t);}},{capture:true,passive:true});});
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setTimeout(function(){jouer(0);},1200);
+  }
+  pret();
+})();
+</script>
+
+</body>
+</html>

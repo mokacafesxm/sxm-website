@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Memento — Preview SXM Website</title>
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Memento — votre futur site">
-<meta property="og:description" content="Preview réalisée par SXM Website. Ouvrez-la sur votre téléphone.">
+<meta property="og:title" content="Memento, ton nouveau site">
+<meta property="og:description" content="Une proposition de site faite pour Memento.">
+<meta property="og:image" content="https://www.sxmwebsite.com/preview/memento/apercu.jpg">
 <meta property="og:site_name" content="SXM Website">
 <link rel="icon" href="/logo.png">
-<script>if(window.top===window.self&&window.innerWidth>760&&!/[?&]full\b/.test(location.search))location.replace('/preview/memento/frame.html');</script>
+<script>if(window.top===window.self&&!/[?&]full\b/.test(location.search))location.replace('/preview/memento/frame.html');</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -37,8 +38,8 @@ a{color:#2D52A8}a:hover{color:#E5533C}
 </div>
 </div>
 
-<div ref="{{ heroRef }}" style="position:relative;height:100vh;height:100svh;background:#3358B5">
-<section data-screen-label="Hero" style="position:sticky;top:0;height:100vh;background:#3358B5;overflow:hidden;display:flex;flex-direction:column">
+<div ref="{{ heroRef }}" style="position:relative;height:calc(100vh - var(--sxm-bar,0px));height:calc(100svh - var(--sxm-bar,0px));background:#3358B5">
+<section data-screen-label="Hero" style="position:sticky;top:0;height:calc(100vh - var(--sxm-bar,0px));height:calc(100svh - var(--sxm-bar,0px));background:#3358B5;overflow:hidden;display:flex;flex-direction:column">
   <header style="position:relative;z-index:7;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,48px)">
     <img src="/preview/memento/logo-round.png" alt="Memento" style="width:92px;height:92px;border-radius:50%;box-shadow:4px 4px 0 #1B2A5C;transform:rotate(-8deg);display:block">
   </header>
@@ -510,7 +511,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const { p, vw, vh: vh0 } = this.state;
-    const vh = vh0;
+    const vh = vh0 - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sxm-bar')) || 0);
     const narrow = vw < 960;
     const cl = (x) => Math.max(0, Math.min(1, x));
     const seg = (a, b) => cl((p - a) / (b - a));
@@ -542,7 +543,7 @@ class Component extends DCLogic {
       bookKicker: '02 — BOOK', bookH: 'Save me a seat.',
       bookP: 'A few rattan stools, and that\'s it. They go fast.', open: 'open 11:30 am — 9:30 pm',
       day: 'WHICH DAY', time: 'WHAT TIME', seats: 'HOW MANY SEATS', namePh: 'Your name', phonePh: 'Phone',
-      err: 'We need a name and a number.', noted: 'got it,', edit: 'Edit',
+      err: 'We need a name and a number.', noted: 'sample confirmation', edit: 'Edit',
       contactKicker: '03 — CONTACT', contactH: 'We don\'t move much, for a truck.',
       where: 'where', whereSub: 'On the Grand Case parking lot. Look for the yellow.', when: 'when', hoursA: '11:30 am — 9:30 pm', hoursB: '11h30 — 21h30',
       call: 'call', callSub: 'Or just drop by.', footer: 'Don\'t swipe right. Come by.',
@@ -561,7 +562,7 @@ class Component extends DCLogic {
       bookKicker: '02 — RÉSERVER', bookH: 'Gardez-moi une chaise.',
       bookP: 'Quelques tabourets en rotin, et c\'est tout. Ils partent vite.', open: 'ouvert 11h30 — 21h30',
       day: 'QUEL JOUR', time: 'QUELLE HEURE', seats: 'COMBIEN DE CHAISES', namePh: 'Votre nom', phonePh: 'Téléphone',
-      err: 'Il nous faut un nom et un numéro.', noted: 'c\'est noté,', edit: 'Modifier',
+      err: 'Il nous faut un nom et un numéro.', noted: 'exemple de confirmation', edit: 'Modifier',
       contactKicker: '03 — CONTACTER', contactH: 'On ne bouge pas beaucoup, pour un camion.',
       where: 'où', whereSub: 'Sur le parking de Grand Case. Cherchez le jaune.', when: 'quand', hoursA: '11h30 — 21h30', hoursB: '11:30 am — 9:30 pm',
       call: 'appeler', callSub: 'Ou passez, tout simplement.', footer: 'Don\'t swipe right. Venez.',
@@ -646,5 +647,6 @@ class Component extends DCLogic {
 }
 
 </script>
+<script>if(window.top===window.self){document.documentElement.style.setProperty('--sxm-bar','69px');var s=document.createElement('script');s.src='/preview/memento/offre.js';document.body.appendChild(s);}</script>
 </body>
 </html>
