@@ -60,7 +60,7 @@ a{color:#F7B733}
 
   <!-- Intro : la porte s'ouvre (2 gestes, le 3e entre dans le site) -->
   <div ref="{{ heroRef }}" style="position:relative;height:100vh;height:100svh">
-    <section data-screen-label="Intro" style="position:relative;height:100%;overflow:hidden;background:#E6D6BE">
+    <section data-screen-label="Intro" style="position:relative;height:100%;overflow:hidden;background:#161A31">
       <!-- La porte en plein écran : mur blanc à la chaux sous la nuit, vantaux rouges cloutés d'or ; elle s'ouvre au doigt -->
       <div style="position:absolute;left:50%;top:50%;width:390px;height:844px;margin:-422px 0 0 -195px;transform:scale({{ kS }});transform-origin:195px 330px">
         <div style="position:absolute;inset:0;clip-path:path('M80 800 V360 C60 336 52 296 60 258 C74 196 128 158 195 140 C262 158 316 196 330 258 C338 296 330 336 310 360 V800 Z');background:radial-gradient(ellipse 60% 40% at 50% 38%,#FFD27A 0%,#F08A2E 30%,#C8331F 62%,#7A160D 100%);overflow:hidden">
@@ -563,7 +563,7 @@ class Component extends DCLogic {
     const catItems = P[cat] ? list(P[cat]) : extra[cat].map(([n, p]) => ({ name: n, price: eur(p) }));
 
     const stars = [['8%', '14%', '14px', '2.2s', '0s'], ['88%', '10%', '12px', '2.8s', '.6s'], ['18%', '44%', '10px', '2.5s', '1.1s'], ['82%', '38%', '16px', '3s', '.3s'], ['6%', '66%', '12px', '2.6s', '.9s'], ['92%', '62%', '10px', '2.3s', '1.4s']].map(([x, y, s, d, delay]) => ({ x, y, s, d, delay }));
-    const onWall = this.state.p < 0.6;
+    const onWall = false;
     const langs = [['fr', 'FR', 'Français'], ['en', 'EN', 'English']].map(([k, l, a]) => ({ label: l, aria: a, on: this.state.lang === k, bg: this.state.lang === k ? (onWall ? '#7A1E14' : '#F7B733') : 'transparent', fg: this.state.lang === k ? (onWall ? '#FFF4E2' : '#1B1530') : (onWall ? '#7A1E14' : '#F7B733'), pick: () => this.setState({ lang: k }) }));
 
     // Intro : (a) la porte s'ouvre, (b) on la traverse et on arrive dans le rouge
