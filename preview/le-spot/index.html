@@ -20,7 +20,7 @@ a{color:#B8312A}a:hover{color:#E06A2A}
 *{box-sizing:border-box}
 .spot-row{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 40px 2px 0;margin-right:-4px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
 .spot-row::-webkit-scrollbar{display:none}
-.spot-stage{height:100vh}@supports (height:100svh){.spot-stage{height:100svh}}@supports (height:100lvh){.spot-stage{height:100lvh}}html{background:#5A2C17}
+.spot-stage{height:100vh}@supports (height:100svh){.spot-stage{height:100svh}}@supports (height:100lvh){.spot-stage{height:100lvh}}html{background:#3A1A0C}
 @keyframes skFlick{0%{transform:translateX(-50%) scale(1,1)}100%{transform:translateX(-50%) scale(1.03,1.05)}}
 @keyframes spotGlow{0%{filter:blur(14px) brightness(.8)}100%{filter:blur(14px) brightness(1.3)}}
 @keyframes flicker{0%{transform:scaleY(1) scaleX(1)}50%{transform:scaleY(1.08) scaleX(.97)}100%{transform:scaleY(.96) scaleX(1.02)}}
@@ -40,8 +40,8 @@ a{color:#B8312A}a:hover{color:#E06A2A}
 </div>
 </div>
 
-<div ref="{{ heroRef }}" style="position:relative;height:100vh;height:100lvh;background:#5A2C17">
-<section data-screen-label="Hero" class="spot-stage" style="position:sticky;top:0;overflow:hidden;background:radial-gradient(ellipse 120% 80% at 50% 45%,#86502F 0%,#6A3620 55%,#5A2C17 100%)">
+<div ref="{{ heroRef }}" style="position:relative;height:100vh;height:100lvh;background:#3A1A0C">
+<section data-screen-label="Hero" class="spot-stage" style="position:sticky;top:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#86502F 0%,#6A3620 45%,#3A1A0C 100%)">
 
   <img src="/preview/le-spot/porthole-full.png" alt="Le hublot du Spot, vue mer" style="position:absolute;left:50%;top:{{ portTop }};width:{{ portSize }};height:{{ portSize }};transform:translate(-50%,-50%) scale({{ portScale }});transform-origin:50% 50%;display:block;will-change:transform">
 
@@ -76,9 +76,10 @@ a{color:#B8312A}a:hover{color:#E06A2A}
   <div aria-hidden="true" style="position:absolute;z-index:4;left:{{ rodX }};top:0;width:0;height:{{ rodH }};transform:translateY({{ rodY }});pointer-events:none;opacity:{{ skVis }}">
     <div style="position:absolute;left:-120px;width:240px;top:30%;bottom:-80px;border-radius:120px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,140,40,.35),rgba(255,90,20,.1) 55%,transparent 75%);filter:blur(16px);opacity:{{ fireOp }};animation:spotGlow 1.1s ease-in-out infinite alternate"></div>
     <div style="position:absolute;left:0;bottom:-120px;height:calc(100% - 10px);width:0">
+      <canvas ref="{{ fireRef }}" aria-hidden="true" style="position:absolute;left:-170px;width:340px;bottom:0;height:100%;display:block"></canvas>
       <img src="/preview/le-spot/skewer-meat.png" alt="" style="position:absolute;left:50%;bottom:0;height:100%;width:auto;transform:translateX(-50%);display:block;filter:brightness({{ skB }}) saturate({{ skS }}) drop-shadow(0 20px 26px rgba(0,0,0,.5))">
       <div style="position:absolute;left:0;bottom:0;height:100%;width:0;opacity:{{ fireOp }};transform:scaleY({{ skFl }});transform-origin:50% 100%">
-        <img src="/preview/le-spot/skewer-flames.png" alt="" style="position:absolute;left:50%;bottom:0;height:100%;width:auto;transform:translateX(-50%);transform-origin:50% 100%;display:block;animation:skFlick .22s ease-in-out infinite alternate">
+        <img src="/preview/le-spot/skewer-flames.png" alt="" style="position:absolute;left:50%;bottom:0;height:100%;width:auto;transform:translateX(-50%);transform-origin:50% 100%;display:block;opacity:.55;mix-blend-mode:screen">
       </div>
     </div>
   </div>
@@ -385,7 +386,44 @@ const FIND = { fr: { k: 'NOUS TROUVER', open: 'Ouvrir dans Google Maps', route: 
 class Component extends DCLogic {
   state = { p: 0, vw: typeof window !== 'undefined' ? window.innerWidth : 1200, vh: typeof window !== 'undefined' ? window.innerHeight : 800, menu: 'midi', service: 'soir', day: 0, slot: '19:30', guests: 2, name: '', phone: '', sent: false, error: '', lang: 'fr' };
   heroRef = React.createRef();
+  fireRef = React.createRef();
+  // Flambage réaliste : particules de feu (bleu à la base, orange au-dessus) dessinées derrière la vraie brochette
+  startFire() {
+    const cv = this.fireRef.current; if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext('2d'); const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const sprite = (stops) => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); stops.forEach(([o, col]) => gr.addColorStop(o, col)); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return c; };
+    const BLUE = sprite([[0, 'rgba(120,170,255,.7)'], [0.4, 'rgba(50,90,255,.35)'], [1, 'rgba(30,50,255,0)']]);
+    const CORE = sprite([[0, 'rgba(255,200,110,.8)'], [0.3, 'rgba(255,140,40,.55)'], [1, 'rgba(255,90,10,0)']]);
+    const ORANGE = sprite([[0, 'rgba(255,170,60,.85)'], [0.4, 'rgba(255,100,20,.45)'], [1, 'rgba(220,40,0,0)']]);
+    const P = []; let last = performance.now(), acc = 0;
+    const loop = (t) => {
+      this._fireRaf = requestAnimationFrame(loop);
+      const dt = Math.min(0.05, (t - last) / 1000); last = t;
+      const lvl = this._fireLvl || 0, w = cv.clientWidth, h = cv.clientHeight;
+      if (!w || !h) return;
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+      if (lvl < 0.01 && !P.length) return;
+      acc += lvl * 520 * dt;
+      while (acc >= 1) { acc -= 1;
+        const side = Math.random();
+        P.push({ x: w / 2 + (side < 0.55 ? 45 + Math.random() * 50 : (side < 0.8 ? -95 + Math.random() * 30 : -60 + Math.random() * 110)), y: h * (0.22 + Math.random() * 0.6),
+          vx: (Math.random() - 0.5) * 18, vy: -(90 + Math.random() * 160), age: 0, life: 0.5 + Math.random() * 0.7, s: 26 + Math.random() * 34, ph: Math.random() * 6.28 });
+      }
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = P.length - 1; i >= 0; i--) {
+        const q = P[i]; q.age += dt / q.life; if (q.age >= 1) { P.splice(i, 1); continue; }
+        q.x += (q.vx + Math.sin(t / 120 + q.ph) * 22) * dt; q.y += q.vy * dt; q.vy -= 40 * dt;
+        const a = 0.5 * Math.pow(1 - q.age, 1.6) * Math.min(1, lvl * 1.4), sz = q.s * (1 - q.age * 0.55);
+        const sp = q.age < 0.3 ? BLUE : (q.age < 0.5 ? CORE : ORANGE);
+        ctx.globalAlpha = a; ctx.drawImage(sp, q.x - sz * 0.4, q.y - sz, sz * 0.8, sz * 2);
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    };
+    this._fireRaf = requestAnimationFrame(loop);
+  }
   componentDidMount() {
+    this.startFire();
     // Langue par défaut : celle du navigateur (français sinon anglais)
     try { const nl = (navigator.language || 'fr').toLowerCase(); if (!nl.startsWith('fr')) this.setState({ lang: 'en' }); } catch (e) {}
     this.stageH = () => { const el = this.heroRef.current; const s = el && el.querySelector('section'); return (s && s.clientHeight) || window.innerHeight; };
@@ -532,6 +570,7 @@ class Component extends DCLogic {
     this.onResize();
   }
   componentWillUnmount() {
+    cancelAnimationFrame(this._fireRaf);
     window.removeEventListener('resize', this.onResize);
     window.removeEventListener('scroll', this.onScroll);
     cancelAnimationFrame(this.gs && this.gs.raf); window.removeEventListener('wheel', this.onWheel); window.removeEventListener('touchstart', this.onTouchStart); window.removeEventListener('touchmove', this.onTouchMove); window.removeEventListener('touchend', this.onTouchEnd); window.removeEventListener('touchcancel', this.onTouchEnd); window.removeEventListener('keydown', this.onKey); if (this.heroRef.current) this.heroRef.current.removeEventListener('click', this.onTap);
@@ -680,6 +719,7 @@ class Component extends DCLogic {
     const sel = (on) => ({ bg: on ? '#3A1A0E' : '#fff', fg: on ? '#F5E2BE' : '#3A1A0E' });
     const isSoir = this.state.menu === 'soir';
 
+    this._fireLvl = Math.max(0, Math.min(1, (p - 0.46) / 0.26));
     return { find: FIND[this.state.lang === 'en' ? 'en' : 'fr'],
       heroRef: this.heroRef,
       L,
@@ -711,7 +751,7 @@ class Component extends DCLogic {
       rodX: rodX + 'px', rodH: rodH + 'px', rodY: (-(rodH + 40) * (1 - drop)) + 'px',
       flameTop: (rodH - flameW * 0.78 - (-(rodH + 40) * (1 - drop)) * -1) + 'px',
       flameW: flameW + 'px', flameML: (-flameW / 2) + 'px',
-      flameOpacity: seg(0.5, 0.64), fireOp: seg(0.46, 0.72),
+      flameOpacity: seg(0.5, 0.64), fireOp: seg(0.46, 0.72), fireRef: this.fireRef,
       skVis: Math.max(0, Math.min(1, (p - 0.37) / 0.06)).toFixed(3), skFl: (0.4 + 0.6 * Math.max(0, Math.min(1, (p - 0.46) / 0.26))).toFixed(3), skB: (0.42 + 0.63 * Math.max(0, Math.min(1, (p - 0.46) / 0.26))).toFixed(3), skS: (0.7 + 0.35 * Math.max(0, Math.min(1, (p - 0.46) / 0.26))).toFixed(3),
       spNav: [['menu', L.nav1, '#B8312A', '#F5E2BE'], ['reserver', L.nav2, '#F5E2BE', '#3A1A0E'], ['trouver', L.nav3, '#F5E2BE', '#3A1A0E']].map(([id, label, bg, fg], i) => ({ id, label, bg, fg, num: '0' + (i + 1), go: (ev) => this.goTo(id, ev) })),
       spNavOp: Math.max(0, Math.min(1, (p - 0.62) / 0.2)).toFixed(3), spNavX: (-24 * (1 - Math.max(0, Math.min(1, (p - 0.62) / 0.2)))).toFixed(1) + 'px', spNavPe: p > 0.8 ? 'auto' : 'none', spNavTop: '44%',
