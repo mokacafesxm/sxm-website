@@ -382,12 +382,19 @@ class Component extends DCLogic {
     const springTo = (target, vel) => { G.target = target; if (vel != null) G.vel = vel; G.mode = 'spring'; kick(); };
     const settle = (vel) => {  // choisit l'étape d'arrivée d'après l'endroit où l'élan emmènerait
       const projected = G.pos + vel * 0.22;
-      if (projected > last + 0.18 && vel > 0.4) {  // lancé assez fort vers la suite : on finit l'intro et on glisse dans la page
+      // un geste = une étape au plus, même lancé fort sur un petit écran
+      // le doigt peut traverser plusieurs étapes d'un seul glissé ; l'élan au lâcher n'en ajoute qu'une au plus
+      G.from = null;
+      const fwd = vel >= 0;
+      const base = fwd ? ([...STOPS].reverse().find(s => s <= G.pos + 0.001) ?? STOPS[0]) : (STOPS.find(s => s >= G.pos - 0.001) ?? last);
+      const lo = fwd ? base : ([...STOPS].reverse().find(s => s < base - 0.001) ?? STOPS[0]);
+      const hi = fwd ? (STOPS.find(s => s > base + 0.001) ?? last) : base;
+      if (fwd && base >= last - 0.001 && projected > last + 0.18 && vel > 0.4) {  // lancé assez fort vers la suite : on finit l'intro et on glisse dans la page
         springTo(last, vel);
         G.scrollVel = Math.min(2600, vel * span() * 0.9); setTimeout(() => { if (G.mode === 'idle' || G.mode === 'spring') { G.mode = 'coast'; kick(); } }, 260);
         return;
       }
-      springTo(nearest(Math.min(last, Math.max(STOPS[0], projected))), vel);
+      springTo(Math.min(hi, Math.max(lo, nearest(Math.min(last, Math.max(STOPS[0], projected))))), vel);
     };
     this.stepGo = (dir) => {
       const n = nextStop(G.mode === 'spring' ? G.target : G.pos, dir);
@@ -411,7 +418,7 @@ class Component extends DCLogic {
         const forward = Math.abs(dy) >= Math.abs(dx) ? dy > 0 : dx > 0;
         d.own = !(G.pos >= last - 0.001 && forward);
         if (!d.own) { G.drag = null; return; }
-        G.mode = 'drag'; G.vel = 0; d.pos0 = G.pos;
+        G.from = nearest(G.mode === 'spring' ? G.target : G.pos); G.mode = 'drag'; G.vel = 0; d.pos0 = G.pos;
       }
       e.preventDefault();
       // vers le haut ou vers la gauche = avance, vers le bas ou la droite = recule : on peut bouger dans tous les sens
