@@ -45,19 +45,27 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:26px;line-h
  body:not(.plein) .pied{grid-column:2;grid-row:3;text-align:left;margin-top:16px}
  body:not(.plein) h1{font-size:46px}.aide{font-size:16px;margin-top:10px}.lien.grand{padding:0}
 }
+
+/* repère « swipe » à côté de l’iPhone, chrono */
+.swipe{position:absolute;z-index:2;top:50%;left:calc(50% + 207px * var(--e,.6) + 6px);width:44px;margin-top:-44px;display:none;flex-direction:column;align-items:center;gap:4px;font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#A44E32;transition:opacity .4s}
+.swipe svg{width:34px;height:56px}.swipe .doigt{animation:sw 1.8s ease-in-out infinite}.swipe .chev{animation:sc 1.8s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:translateY(6px)}50%{transform:translateY(-6px)}}
+@keyframes sc{0%,100%{opacity:.35;transform:translateY(4px)}50%{opacity:1;transform:translateY(-3px)}}
+.tactile .swipe{display:flex}.tactile .aide-pc{display:none}.swipe.off{opacity:0}
+.fin{font-size:14px;color:#6B5B4C;margin-top:10px}.fin .tm{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:18px;color:#2E241B;font-variant-numeric:tabular-nums;margin-left:4px}
 </style>
 </head>
 <body>
 <main>
-  <div class="tete"><h1><span data-nom></span>, <span style="white-space:nowrap">voici ton site</span></h1><p class="aide"><span id="aide">Fais glisser dans l’écran pour l’explorer.</span></p></div>
-  <div class="zone" id="zone"><div class="tel"><div class="ecran">
+  <div class="tete"><h1><span data-nom></span>, <span style="white-space:nowrap">voici ton site</span></h1><p class="aide aide-pc"><span id="aide">Fais glisser dans l’écran pour l’explorer.</span></p></div>
+  <div class="zone" id="zone"><div class="swipe" id="swipe" aria-hidden="true"><svg viewBox="0 0 40 64" fill="none"><path class="chev" d="M12 14l8-8 8 8M12 24l8-8 8 8" stroke="#A44E32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path class="doigt" d="M17 60V36a3 3 0 016 0v10l7 1.6c2 .5 3.2 2.4 2.9 4.4L31.5 60" stroke="#2E241B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Swipe</span></div><div class="tel"><div class="ecran">
     <div class="haut" aria-hidden="true"><span>12:00</span><span>5G</span></div><div class="ile" aria-hidden="true"></div>
     <a id="intro" href="/preview/blue-martini/?full" aria-label="Ouvrir le site en grand" hidden><img src="intro.jpg" alt="Le site du Blue Martini : le néon s’allume, puis la terrasse apparaît"></a><iframe id="site" title="Aperçu du site" hidden></iframe>
   </div></div></div>
   <div class="pied">
     <button class="lien reduire" id="reduire">Réduire</button>
     <button class="veux" data-veux>Je le veux</button>
-    <p class="fin">Proposition de site, gardée jusqu’à <span data-fin></span></p>
+    <p class="fin">Offre réservée encore <b class="tm" data-tm>--:--:--</b></p>
     <button class="lien grand" id="grand">Voir en plein écran</button>
   </div>
 </main>
@@ -66,7 +74,7 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:26px;line-h
 <script>
 (function(){
   var z=document.getElementById('zone'),b=document.body;
-  function taille(){document.documentElement.style.setProperty('--e',Math.min(1,z.clientHeight/876,z.clientWidth/422));}
+  function taille(){document.documentElement.style.setProperty('--e',Math.min(1,z.clientHeight/876,(z.clientWidth-(matchMedia('(hover:none),(pointer:coarse)').matches?104:0))/422));}
   taille();addEventListener('resize',taille);
   document.getElementById('grand').onclick=function(){b.classList.add('plein');document.getElementById('reduire').focus();};
   document.getElementById('reduire').onclick=function(){b.classList.remove('plein');taille();document.getElementById('grand').focus();};
@@ -151,5 +159,18 @@ h1{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:26px;line-h
 })();
 </script>
 
+
+<script>
+(function(){
+  var fin=new Date(window.SXM_OFFRE.fin).getTime(),off=0,els=document.querySelectorAll('[data-tm]');
+  fetch('/logo.png?'+Date.now(),{method:'HEAD',cache:'no-store'}).then(function(r){var d=Date.parse(r.headers.get('date'));if(d)off=d-Date.now();}).catch(function(){});
+  function p(n){return(n<10?'0':'')+n}
+  function t(){var l=Math.max(0,fin-(Date.now()+off)),s=Math.floor(l/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);s%=60;var v=p(h)+':'+p(m)+':'+p(s);els.forEach(function(e){e.textContent=v});}
+  t();setInterval(t,1000);
+  if(matchMedia('(hover:none),(pointer:coarse)').matches){document.body.classList.add('tactile');
+    var i=document.getElementById('intro'),w=document.getElementById('swipe');
+    i&&i.addEventListener('touchstart',function(){w.classList.add('off')},{passive:true,once:true});}
+})();
+</script>
 </body>
 </html>
