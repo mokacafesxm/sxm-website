@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Le Samouraï — Preview SXM Website</title>
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Le Samouraï — votre futur site">
-<meta property="og:description" content="Preview réalisée par SXM Website. Ouvrez-la sur votre téléphone.">
+<meta property="og:title" content="Le Samouraï, ton nouveau site">
+<meta property="og:description" content="Une proposition de site faite pour Le Samouraï.">
+<meta property="og:image" content="https://www.sxmwebsite.com/preview/le-samurai/apercu.jpg?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:site_name" content="SXM Website">
 <link rel="icon" href="/logo.png">
-<script>if(window.top===window.self&&window.innerWidth>760&&!/[?&]full\b/.test(location.search))location.replace('/preview/le-samurai/frame.html');</script>
+<script>if(window.top===window.self&&!/[?&]full\b/.test(location.search))location.replace('/preview/le-samurai/frame.html');</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -68,7 +70,7 @@ a{color:#C1121F}
 <div style="max-width:480px;margin:0 auto;position:relative;min-height:100vh;background:#FFFFFF">
 
   <!-- Intro signature SXM Website : 3 gestes, pilotée au doigt — la lanterne rouge s’allume, puis on arrive sur l’accueil -->
-  <div ref="{{ heroRef }}" style="position:relative;height:100vh;height:100svh;overflow:hidden;background:#FFFFFF">
+  <div ref="{{ heroRef }}" style="position:relative;height:calc(100vh - var(--sxm-bar,0px));height:calc(100svh - var(--sxm-bar,0px));overflow:hidden;background:#FFFFFF">
     <img src="/preview/le-samurai/logo-cut.png" alt="Restaurant Le Samuraï — Sushi, Wok, Grill" style="position:absolute;z-index:3;left:50%;top:{{ lgTop }};width:{{ lgW }};height:auto;transform:translate(-50%,-50%);opacity:{{ lgOp }}">
     <!-- Lanternes : la grande s'allume au 1er geste (営業中 = « ouvert »), deux petites descendent ; au 2e geste elle se pose sous le logo -->
     <div aria-hidden="true" style="position:absolute;left:{{ lLX }};top:0;width:0;height:0;transform:rotate({{ lLRot }});transform-origin:0 0;opacity:{{ lLOp }}">
@@ -278,7 +280,7 @@ a{color:#C1121F}
   </section>
 
   <!-- Barre du bas -->
-  <div style="position:sticky;bottom:0;z-index:40;opacity:{{ barOp }};transform:translateY({{ barY }});pointer-events:{{ barPe }};transition:opacity .35s ease,transform .35s ease;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(193,18,31,.16)">
+  <div style="position:sticky;bottom:var(--sxm-bar,0px);z-index:40;opacity:{{ barOp }};transform:translateY({{ barY }});pointer-events:{{ barPe }};transition:opacity .35s ease,transform .35s ease;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(193,18,31,.16)">
     <a href="tel:+590690447219" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#C1121F;color:#fff;text-decoration:none;font-weight:700;font-size:16px;animation:ring 2.4s ease-in-out infinite">{{ L.bookBar }}</a>
     <button onClick="{{ openCart }}" style="flex:1.4;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;border:1.5px solid #C1121F;background:{{ cartBg }};color:{{ cartFg }};font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap">{{ cartBtn }}</button>
   </div>
@@ -286,7 +288,7 @@ a{color:#C1121F}
   <!-- Commande : panier, à emporter / livraison, envoi WhatsApp au restaurant -->
   <sc-if value="{{ cartOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeBg }}" style="position:fixed;inset:0;z-index:2147482990;background:rgba(20,8,8,.55);display:flex;align-items:flex-end;justify-content:center">
-      <div data-sheet="1" style="width:100%;max-width:480px;max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;background:#FFFFFF;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));color:#1A1A1A">
+      <div data-sheet="1" style="width:100%;max-width:480px;max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;background:#FFFFFF;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + var(--sxm-bar,0px) + env(safe-area-inset-bottom));color:#1A1A1A">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
           <h2 style="margin:0;font-family:'Shippori Mincho';font-weight:800;font-size:26px">{{ C.title }}</h2>
           <button onClick="{{ closeCart }}" aria-label="{{ C.close }}" style="width:44px;height:44px;margin-right:-8px;border:none;background:none;font-size:26px;cursor:pointer;color:#1A1A1A">×</button>
@@ -558,7 +560,7 @@ class Component extends DCLogic {
     const pre = Math.min(0, p);
     // 1er geste : la grande lanterne s'allume et se balance, deux petites descendent ; 2e geste : elle se pose sous le logo
     const lit = ease(seg(0.06, 0.42)), arr = ease(seg(0.5, 0.92)), drop = out(seg(0.14, 0.46)), up = ease(seg(0.5, 0.8));
-    const vhh = (this.state.vh || window.innerHeight) / 100;
+    const vhh = ((this.state.vh || window.innerHeight) - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sxm-bar')) || 0)) / 100;
     const LR = 748 / 448;
     const lw = lerp(200, 118, arr), lc = lerp(lerp(50, 48, cl(p / 0.5)), 35, arr) * vhh + pre * 60;
     const v = {
@@ -680,5 +682,6 @@ class Component extends DCLogic {
 }
 
 </script>
+<script>if(window.top===window.self){document.documentElement.style.setProperty('--sxm-bar','69px');var s=document.createElement('script');s.src='/preview/le-samurai/offre.js';document.body.appendChild(s);}</script>
 </body>
 </html>
