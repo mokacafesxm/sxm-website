@@ -108,7 +108,7 @@ body.hide .veil{display:flex}
 
 <script>
 (function(){
-var C={"slug": "blue-martini", "name": "Blue Martini", "deadline": 1798813027986, "wa": "590690693538", "price": 450}, off=0, done=false;
+var C={"slug": "blue-martini", "name": "Blue Martini", "deadline": 1798813027986, "wa": "590690693538", "price": 450, "pay": "https://pay.sumup.com/r/s/QHPODQZE"}, off=0, done=false;
 function wa(t){return "https://wa.me/"+C.wa+"?text="+encodeURIComponent(t)}
 document.getElementById("re").href=wa("Bonjour ! La preview du site "+C.name+" a expiré, est-ce que je peux la revoir ?");
 // heure du serveur (évite la triche en changeant l'heure du téléphone)
@@ -133,8 +133,10 @@ document.getElementById("cl").onclick=function(){sh.classList.remove("on")};
 sh.onclick=function(e){if(e.target===sh)sh.classList.remove("on")};
 document.getElementById("go").onclick=function(){
  var f=document.querySelector("input[name=f]:checked").value;
- var txt="Bonjour ! Je veux le site "+C.name+" 🙌 Formule "+(f==="abonnement"?"sérénité (29,99 €/mois)":"autonome")+".";
+ var txt="Bonjour ! Je viens de valider le site "+C.name+" 🙌 Formule "+(f==="abonnement"?"sérénité (29,99 €/mois)":"autonome")+".";
  window.open(C.pay||wa(txt),"_blank");
+ var c=document.querySelector(".card");
+ c.innerHTML='<h2>Merci !</h2><p class="sub">Une fois le paiement fait, envoyez-nous un petit message pour lancer la mise en ligne de votre site.</p><a class="btn" target="_blank" rel="noopener" href="'+wa(txt)+'">Confirmer sur WhatsApp</a><a class="x" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="'+C.pay+'">Rouvrir le paiement</a>';
 };
 // anti-capture (dissuasif : un téléphone ne peut pas être empêché à 100 %)
 function hide(){document.body.classList.add("hide")} function show(){document.body.classList.remove("hide")}
