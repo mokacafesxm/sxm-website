@@ -54,6 +54,11 @@ a{color:#C1121F}
 @keyframes stamp{0%{opacity:0;transform:scale(1.6) rotate(-14deg)}60%{opacity:1;transform:scale(.94) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
 @keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(193,18,31,.45)}50%{box-shadow:0 0 0 7px rgba(193,18,31,0)}}
 @media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+.lnSway{animation:lnSw 4.2s ease-in-out infinite}
+@keyframes lnSw{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.lnHalo{animation:lnFl 2.6s ease-in-out infinite}
+@keyframes lnFl{0%,100%{filter:brightness(1)}40%{filter:brightness(1.12)}70%{filter:brightness(.94)}}
+@media(prefers-reduced-motion:reduce){.lnSway,.lnHalo{animation:none}}
 </style>
 
 </head>
@@ -62,40 +67,38 @@ a{color:#C1121F}
 
 <div style="max-width:480px;margin:0 auto;position:relative;min-height:100vh;background:#FFFFFF">
 
-  <!-- Intro signature SXM Website : 3 gestes, pilotée au doigt — la feuille de nori se roule avec le doigt, puis le rouleau se coupe en makis -->
+  <!-- Intro signature SXM Website : 3 gestes, pilotée au doigt — la lanterne rouge s’allume, puis on arrive sur l’accueil -->
   <div ref="{{ heroRef }}" style="position:relative;height:100vh;height:100svh;overflow:hidden;background:#FFFFFF">
-    <img src="/preview/le-samurai/logo-cut.png" alt="Restaurant Le Samuraï — Sushi, Wok, Grill" style="position:absolute;left:50%;top:{{ lgTop }};width:{{ lgW }};height:auto;transform:translate(-50%,-50%);opacity:{{ lgOp }}">
-    <div aria-hidden="true" style="position:absolute;left:50%;top:{{ gTop }};width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:#C1121F;transform:scale({{ discS }})"></div>
-    <div aria-hidden="true" style="position:absolute;left:50%;top:52%;width:300px;height:0">
-      <!-- la feuille : riz sur nori, garniture en bas ; elle raccourcit à mesure qu'elle s'enroule -->
-      <div style="position:absolute;left:-130px;width:260px;top:{{ shTop }};height:{{ shH }};background:url(/preview/le-samurai/sheet.jpg) center top/260px auto no-repeat;border-radius:4px 4px 0 0;overflow:hidden;box-shadow:0 14px 28px rgba(0,0,0,.18)"></div>
-      <!-- le rouleau qui grossit en remontant -->
-      <div style="position:absolute;left:-132px;width:264px;top:{{ rlT }};height:{{ rlD }};border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%),url(/preview/le-samurai/nori.jpg) center/264px 100%;box-shadow:0 12px 24px rgba(0,0,0,.28);opacity:{{ rlOp }}"></div>
+    <img src="/preview/le-samurai/logo-cut.png" alt="Restaurant Le Samuraï — Sushi, Wok, Grill" style="position:absolute;z-index:3;left:50%;top:{{ lgTop }};width:{{ lgW }};height:auto;transform:translate(-50%,-50%);opacity:{{ lgOp }}">
+    <!-- Lanternes : la grande s'allume au 1er geste (営業中 = « ouvert »), deux petites descendent ; au 2e geste elle se pose sous le logo -->
+    <div aria-hidden="true" style="position:absolute;left:{{ lLX }};top:0;width:0;height:0;transform:rotate({{ lLRot }});transform-origin:0 0;opacity:{{ lLOp }}">
+      <div class="lnSway" style="position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;animation-delay:{{ lLDl }}">
+        <span style="position:absolute;left:-1px;top:-20px;width:2px;height:calc({{ lLCord }} + 22px);background:linear-gradient(#2a1a14,#4a2e24)"></span>
+        <div style="position:absolute;left:calc({{ lLW }} / -2);top:{{ lLCord }};width:{{ lLW }}">
+          <span style="position:absolute;left:50%;top:50%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,96,40,.55) 0%,rgba(255,60,30,.22) 32%,rgba(255,60,30,0) 62%);opacity:1;pointer-events:none" class="lnHalo"></span>
+          <img src="/preview/le-samurai/lantern-off.webp" alt="" style="position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 18px 22px rgba(0,0,0,.22))">
+          <img src="/preview/le-samurai/lantern-on.webp" alt="" style="position:absolute;left:0;top:0;width:100%;height:auto;opacity:1">
+        </div>
+      </div>
     </div>
-    <div aria-hidden="true" style="position:absolute;left:50%;top:{{ gTop }};width:0;height:0;transform:scale({{ gS }})">
-      <div style="position:absolute;left:50%;top:50%;width:{{ mk0w }};height:{{ mk0h }};transform:translate(-50%,-50%) translate({{ mk0x }},{{ mk0y }}) rotate({{ mk0a }});opacity:{{ mkOp }}">
-        <div style="position:absolute;inset:0;border-radius:{{ mk0r }};background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,0) 35%,rgba(0,0,0,.5)),url(/preview/le-samurai/nori.jpg) center/cover;box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOut }}"></div>
-        <img src="/preview/le-samurai/maki-a.png" alt="" style="position:absolute;left:50%;top:50%;width:122%;height:auto;transform:translate(-50%,-50%);opacity:{{ mkIn }};filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">
+    <div aria-hidden="true" style="position:absolute;left:{{ lRX }};top:0;width:0;height:0;transform:rotate({{ lRRot }});transform-origin:0 0;opacity:{{ lROp }}">
+      <div class="lnSway" style="position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;animation-delay:{{ lRDl }}">
+        <span style="position:absolute;left:-1px;top:-20px;width:2px;height:calc({{ lRCord }} + 22px);background:linear-gradient(#2a1a14,#4a2e24)"></span>
+        <div style="position:absolute;left:calc({{ lRW }} / -2);top:{{ lRCord }};width:{{ lRW }}">
+          <span style="position:absolute;left:50%;top:50%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,96,40,.55) 0%,rgba(255,60,30,.22) 32%,rgba(255,60,30,0) 62%);opacity:1;pointer-events:none" class="lnHalo"></span>
+          <img src="/preview/le-samurai/lantern-off.webp" alt="" style="position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 18px 22px rgba(0,0,0,.22))">
+          <img src="/preview/le-samurai/lantern-on.webp" alt="" style="position:absolute;left:0;top:0;width:100%;height:auto;opacity:1">
+        </div>
       </div>
-      <div style="position:absolute;left:50%;top:50%;width:{{ mk1w }};height:{{ mk1h }};transform:translate(-50%,-50%) translate({{ mk1x }},{{ mk1y }}) rotate({{ mk1a }});opacity:{{ mkOp }}">
-        <div style="position:absolute;inset:0;border-radius:{{ mk1r }};background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,0) 35%,rgba(0,0,0,.5)),url(/preview/le-samurai/nori.jpg) center/cover;box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOut }}"></div>
-        <img src="/preview/le-samurai/maki-b.png" alt="" style="position:absolute;left:50%;top:50%;width:122%;height:auto;transform:translate(-50%,-50%);opacity:{{ mkIn }};filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">
-      </div>
-      <div style="position:absolute;left:50%;top:50%;width:{{ mk2w }};height:{{ mk2h }};transform:translate(-50%,-50%) translate({{ mk2x }},{{ mk2y }}) rotate({{ mk2a }});opacity:{{ mkOp }}">
-        <div style="position:absolute;inset:0;border-radius:{{ mk2r }};background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,0) 35%,rgba(0,0,0,.5)),url(/preview/le-samurai/nori.jpg) center/cover;box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOut }}"></div>
-        <img src="/preview/le-samurai/maki-a.png" alt="" style="position:absolute;left:50%;top:50%;width:122%;height:auto;transform:translate(-50%,-50%) scaleX(-1);opacity:{{ mkIn }};filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">
-      </div>
-      <div style="position:absolute;left:50%;top:50%;width:{{ mk3w }};height:{{ mk3h }};transform:translate(-50%,-50%) translate({{ mk3x }},{{ mk3y }}) rotate({{ mk3a }});opacity:{{ mkOp }}">
-        <div style="position:absolute;inset:0;border-radius:{{ mk3r }};background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,0) 35%,rgba(0,0,0,.5)),url(/preview/le-samurai/nori.jpg) center/cover;box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOut }}"></div>
-        <img src="/preview/le-samurai/maki-b.png" alt="" style="position:absolute;left:50%;top:50%;width:122%;height:auto;transform:translate(-50%,-50%) scaleX(-1);opacity:{{ mkIn }};filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">
-      </div>
-      <div style="position:absolute;left:50%;top:50%;width:{{ mk4w }};height:{{ mk4h }};transform:translate(-50%,-50%) translate({{ mk4x }},{{ mk4y }}) rotate({{ mk4a }});opacity:{{ mkOp }}">
-        <div style="position:absolute;inset:0;border-radius:{{ mk4r }};background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,0) 35%,rgba(0,0,0,.5)),url(/preview/le-samurai/nori.jpg) center/cover;box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOut }}"></div>
-        <img src="/preview/le-samurai/maki-a.png" alt="" style="position:absolute;left:50%;top:50%;width:122%;height:auto;transform:translate(-50%,-50%);opacity:{{ mkIn }};filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">
-      </div>
-      <div style="position:absolute;left:50%;top:50%;width:{{ mk5w }};height:{{ mk5h }};transform:translate(-50%,-50%) translate({{ mk5x }},{{ mk5y }}) rotate({{ mk5a }});opacity:{{ mkOp }}">
-        <div style="position:absolute;inset:0;border-radius:{{ mk5r }};background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,0) 35%,rgba(0,0,0,.5)),url(/preview/le-samurai/nori.jpg) center/cover;box-shadow:0 8px 18px rgba(0,0,0,.25);opacity:{{ mkOut }}"></div>
-        <img src="/preview/le-samurai/maki-b.png" alt="" style="position:absolute;left:50%;top:50%;width:122%;height:auto;transform:translate(-50%,-50%);opacity:{{ mkIn }};filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))">
+    </div>
+    <div aria-hidden="true" style="position:absolute;left:{{ lnX }};top:0;width:0;height:0;transform:rotate({{ lnRot }});transform-origin:0 0;opacity:{{ lnOp }}">
+      <div class="lnSway" style="position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;animation-delay:{{ lnDl }}">
+        <span style="position:absolute;left:-1px;top:-20px;width:2px;height:calc({{ lnCord }} + 22px);background:linear-gradient(#2a1a14,#4a2e24)"></span>
+        <div style="position:absolute;left:calc({{ lnW }} / -2);top:{{ lnCord }};width:{{ lnW }}">
+          <span style="position:absolute;left:50%;top:50%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,96,40,.55) 0%,rgba(255,60,30,.22) 32%,rgba(255,60,30,0) 62%);opacity:{{ lnOn }};pointer-events:none" class="lnHalo"></span>
+          <img src="/preview/le-samurai/lantern-off.webp" alt="" style="position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 18px 22px rgba(0,0,0,.22))">
+          <img src="/preview/le-samurai/lantern-on.webp" alt="" style="position:absolute;left:0;top:0;width:100%;height:auto;opacity:{{ lnOn }}">
+        </div>
       </div>
     </div>
     <div style="position:absolute;left:22px;right:22px;top:53%;text-align:center;opacity:{{ iTagOp }};transform:translateY({{ iTagY }});pointer-events:none">
@@ -502,30 +505,21 @@ class Component extends DCLogic {
     const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
     const out = (x) => 1 - Math.pow(1 - x, 3), lerp = (a, b, t) => a + (b - a) * t;
     const pre = Math.min(0, p);
-    // 1er geste : la feuille (Y0 → Y1) s'enroule depuis le bas ; le rouleau grossit en remontant jusqu'en haut de la feuille
-    const r = ease(cl(p / 0.25)), Y0 = -70 + pre * 80, H = 287, Y1 = Y0 + H, D0 = 26, D1 = 62;
-    const yc = Y1 - H * r, dia = lerp(D0, D1, out(cl(p / 0.25)));
-    // 2e geste : le rouleau est coupé en 6 makis qui se retournent face à vous sur le disque rouge
-    const c = seg(0.25, 0.5);
-    const FX = [-98, 0, 98, -98, 0, 98], FY = [-60, -60, -60, 60, 60, 60];
-    const v = {};
-    for (let k = 0; k < 6; k++) {
-      const sx = -110 + k * 44, sy = yc;
-      const e = ease(cl((c - k * 0.05) / 0.75));
-      v['mk' + k + 'x'] = lerp(sx, FX[k], e).toFixed(1) + 'px';
-      v['mk' + k + 'y'] = lerp(sy, FY[k], e).toFixed(1) + 'px';
-      v['mk' + k + 'w'] = lerp(44, 90, e).toFixed(1) + 'px';
-      v['mk' + k + 'h'] = lerp(dia, 90, e).toFixed(1) + 'px';
-      v['mk' + k + 'r'] = lerp(10, 40, e).toFixed(1) + 'px';
-      v['mk' + k + 'a'] = lerp(0, (k % 2 ? 1 : -1) * 8, e).toFixed(1) + 'deg';
-    }
+    // 1er geste : la grande lanterne s'allume et se balance, deux petites descendent ; 2e geste : elle se pose sous le logo
+    const lit = ease(seg(0.06, 0.42)), arr = ease(seg(0.5, 0.92)), drop = out(seg(0.14, 0.46)), up = ease(seg(0.5, 0.8));
+    const vhh = (this.state.vh || window.innerHeight) / 100;
+    const LR = 748 / 448;
+    const lw = lerp(200, 118, arr), lc = lerp(lerp(50, 48, cl(p / 0.5)), 35, arr) * vhh + pre * 60;
+    const v = {
+      lnX: '50%', lnW: lw.toFixed(1) + 'px', lnCord: (lc - lw * LR / 2).toFixed(1) + 'px', lnOn: lit.toFixed(3), lnOp: 1, lnDl: '0s',
+      lnRot: (Math.sin(cl(p / 0.5) * Math.PI * 2) * 5 * (1 - arr)).toFixed(2) + 'deg',
+      lLX: '17%', lLW: '84px', lLCord: ((lerp(-30, 41, drop) - lerp(0, 75, up)) * vhh - 70).toFixed(1) + 'px', lLOp: (drop * (1 - up)).toFixed(3), lLDl: '-1.3s',
+      lLRot: (Math.sin(cl((p - 0.14) / 0.36) * Math.PI) * -6).toFixed(2) + 'deg',
+      lRX: '80%', lRW: '72px', lRCord: ((lerp(-30, 47, out(seg(0.2, 0.5))) - lerp(0, 80, up)) * vhh - 60).toFixed(1) + 'px', lROp: (out(seg(0.2, 0.5)) * (1 - up)).toFixed(3), lRDl: '-2.6s',
+      lRRot: (Math.sin(cl((p - 0.2) / 0.3) * Math.PI) * 6).toFixed(2) + 'deg'
+    };
     const T = TAGS[en ? 'en' : 'fr'];
     return { ...v,
-      shTop: Y0.toFixed(1) + 'px', shH: Math.max(0, yc - Y0).toFixed(1) + 'px',
-      fillT: (Y1 - 44).toFixed(1) + 'px', fillOp: (1 - seg(0.02, 0.1)).toFixed(3),
-      rlT: (yc - dia / 2).toFixed(1) + 'px', rlD: dia.toFixed(1) + 'px', rlOp: p < 0.25 && p > 0.005 ? 1 : 0,
-      mkOp: p >= 0.25 ? 1 : 0, mkIn: seg(0.3, 0.46).toFixed(3), mkOut: (1 - seg(0.31, 0.44)).toFixed(3),
-      discS: (out(seg(0.27, 0.48)) * (1 - 0.34 * out(seg(0.5, 0.9)))).toFixed(3), gS: (1 - 0.34 * out(seg(0.5, 0.9))).toFixed(3), gTop: (52 - 17 * out(seg(0.5, 0.9))).toFixed(2) + '%',
       lgTop: (17 - 7 * out(seg(0.5, 0.9))) + '%', lgW: (44 - 20 * out(seg(0.5, 0.9))) + 'vmin', lgOp: seg(0.15, 0.45),
       barOp: this.state.barOn ? 1 : 0, barY: this.state.barOn ? '0px' : '110%', barPe: this.state.barOn ? 'auto' : 'none', iTagOp: seg(0.62, 0.85), iTagY: ((1 - seg(0.62, 0.85)) * 18) + 'px', nvOp: seg(0.72, 0.95).toFixed(3), nvY: ((1 - seg(0.72, 0.95)) * 18).toFixed(1) + 'px', nvPe: p > 0.85 ? 'auto' : 'none', nvBook: en ? 'Book a table' : 'Réserver une table', nvMenu: en ? 'The menu' : 'La carte', nvFind: en ? 'Find us' : 'Nous trouver', iTag1: T[0], iTag2: T[1],
       iHint: 1 - seg(0.02, 0.1), iHintT: en ? 'SWIPE OR TAP' : 'GLISSEZ OU TOUCHEZ'
